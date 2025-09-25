@@ -1,0 +1,1079 @@
+,Subject_ID,Age,Sex,Research Group,MMSE,SS MRI Location
+2,127_S_4645,76.4,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/127_S_4645.nii.gz
+5,098_S_4506,71.6,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/098_S_4506.nii.gz
+8,032_S_4277,71.5,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/032_S_4277.nii.gz
+9,073_S_4559,67.5,Female,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4559.nii.gz
+12,007_S_4516,71.4,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/007_S_4516.nii.gz
+15,137_S_4482,77.3,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/137_S_4482.nii.gz
+16,082_S_4208,78.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/082_S_4208.nii.gz
+19,002_S_4213,78.1,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/002_S_4213.nii.gz
+20,016_S_4097,70.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/016_S_4097.nii.gz
+21,082_S_4428,72.6,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/082_S_4428.nii.gz
+31,941_S_4066,78.8,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/941_S_4066.nii.gz
+33,094_S_4234,70.2,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/094_S_4234.nii.gz
+35,137_S_4466,79.9,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/137_S_4466.nii.gz
+39,007_S_4637,70.9,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/007_S_4637.nii.gz
+40,072_S_4103,71.1,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/072_S_4103.nii.gz
+45,098_S_4275,72.9,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/098_S_4275.nii.gz
+62,127_S_4604,65.1,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/127_S_4604.nii.gz
+63,003_S_4081,72.8,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4081.nii.gz
+67,014_S_4080,78.7,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/014_S_4080.nii.gz
+70,137_S_4587,65.8,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/137_S_4587.nii.gz
+74,014_S_4577,84.7,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/014_S_4577.nii.gz
+79,007_S_4620,77.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/007_S_4620.nii.gz
+81,041_S_4041,78.0,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/041_S_4041.nii.gz
+88,033_S_4508,77.2,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/033_S_4508.nii.gz
+90,941_S_4100,78.6,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/941_S_4100.nii.gz
+106,100_S_4469,66.2,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/100_S_4469.nii.gz
+107,007_S_4387,76.2,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/007_S_4387.nii.gz
+111,116_S_4453,66.0,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/116_S_4453.nii.gz
+112,003_S_4872,68.6,Female,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4872.nii.gz
+113,941_S_4376,76.1,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/941_S_4376.nii.gz
+115,041_S_4427,71.4,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/041_S_4427.nii.gz
+118,127_S_4198,78.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/127_S_4198.nii.gz
+122,116_S_4483,69.6,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/116_S_4483.nii.gz
+123,029_S_4385,68.4,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/029_S_4385.nii.gz
+127,094_S_4560,70.4,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/094_S_4560.nii.gz
+130,153_S_4125,75.9,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/153_S_4125.nii.gz
+131,023_S_4020,66.6,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/023_S_4020.nii.gz
+133,127_S_4843,73.4,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/127_S_4843.nii.gz
+134,072_S_4391,74.6,Male,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/072_S_4391.nii.gz
+141,024_S_4158,84.4,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/024_S_4158.nii.gz
+144,068_S_4340,66.8,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/068_S_4340.nii.gz
+147,116_S_4010,70.8,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/116_S_4010.nii.gz
+150,021_S_4335,71.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/021_S_4335.nii.gz
+151,135_S_4446,68.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/135_S_4446.nii.gz
+152,013_S_4579,85.1,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/013_S_4579.nii.gz
+156,031_S_4496,76.2,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/031_S_4496.nii.gz
+160,003_S_4900,59.9,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4900.nii.gz
+162,003_S_4441,68.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4441.nii.gz
+165,022_S_4173,70.0,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/022_S_4173.nii.gz
+167,128_S_4832,69.8,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/128_S_4832.nii.gz
+168,002_S_4270,74.7,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/002_S_4270.nii.gz
+176,035_S_4464,70.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/035_S_4464.nii.gz
+178,128_S_4609,81.8,Female,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/128_S_4609.nii.gz
+183,032_S_4921,66.8,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/032_S_4921.nii.gz
+185,021_S_4558,70.1,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/021_S_4558.nii.gz
+197,041_S_4060,84.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/041_S_4060.nii.gz
+206,941_S_4365,80.4,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/941_S_4365.nii.gz
+208,082_S_4339,84.4,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/082_S_4339.nii.gz
+211,016_S_4951,72.0,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/016_S_4951.nii.gz
+216,007_S_4488,72.7,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/007_S_4488.nii.gz
+217,003_S_4119,79.4,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4119.nii.gz
+218,023_S_4164,72.7,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/023_S_4164.nii.gz
+223,099_S_4086,81.9,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/099_S_4086.nii.gz
+226,013_S_4580,69.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/013_S_4580.nii.gz
+227,033_S_4179,83.0,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/033_S_4179.nii.gz
+231,116_S_4043,82.1,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/116_S_4043.nii.gz
+232,032_S_4348,66.2,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/032_S_4348.nii.gz
+233,116_S_4855,83.9,Male,CN,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/116_S_4855.nii.gz
+234,021_S_4421,75.2,Female,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/021_S_4421.nii.gz
+236,019_S_4367,65.2,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/019_S_4367.nii.gz
+238,941_S_4292,71.1,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/941_S_4292.nii.gz
+241,053_S_4578,69.3,Female,CN,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/053_S_4578.nii.gz
+250,094_S_4503,71.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/094_S_4503.nii.gz
+254,068_S_4174,73.8,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/068_S_4174.nii.gz
+256,073_S_4382,75.9,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4382.nii.gz
+263,029_S_4652,79.4,Male,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/029_S_4652.nii.gz
+264,129_S_4396,78.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/129_S_4396.nii.gz
+274,023_S_4448,63.9,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/023_S_4448.nii.gz
+282,019_S_4835,79.4,Male,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/019_S_4835.nii.gz
+283,098_S_4003,72.4,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/098_S_4003.nii.gz
+284,016_S_4688,81.9,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/016_S_4688.nii.gz
+294,003_S_4555,65.9,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4555.nii.gz
+296,136_S_4433,76.9,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/136_S_4433.nii.gz
+298,073_S_4552,63.2,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4552.nii.gz
+300,029_S_4585,65.5,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/029_S_4585.nii.gz
+312,128_S_4586,76.1,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/128_S_4586.nii.gz
+314,130_S_4343,79.7,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/130_S_4343.nii.gz
+315,099_S_4076,72.7,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/099_S_4076.nii.gz
+318,012_S_4643,65.2,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/012_S_4643.nii.gz
+322,006_S_4150,74.0,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/006_S_4150.nii.gz
+323,029_S_4279,83.9,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/029_S_4279.nii.gz
+324,011_S_4278,75.1,Male,CN,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/011_S_4278.nii.gz
+326,070_S_5040,76.0,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/070_S_5040.nii.gz
+333,013_S_4616,85.0,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/013_S_4616.nii.gz
+338,098_S_4018,76.2,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/098_S_4018.nii.gz
+343,009_S_4612,68.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/009_S_4612.nii.gz
+350,003_S_4350,73.0,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4350.nii.gz
+353,130_S_4352,83.7,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/130_S_4352.nii.gz
+359,018_S_4399,78.0,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/018_S_4399.nii.gz
+361,003_S_4644,67.7,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4644.nii.gz
+363,033_S_4177,85.1,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/033_S_4177.nii.gz
+369,014_S_4401,67.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/014_S_4401.nii.gz
+370,116_S_4092,81.6,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/116_S_4092.nii.gz
+372,018_S_4313,77.2,Female,CN,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/018_S_4313.nii.gz
+373,129_S_4422,70.9,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/129_S_4422.nii.gz
+374,073_S_4762,73.8,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4762.nii.gz
+375,099_S_4104,72.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/099_S_4104.nii.gz
+376,035_S_4082,75.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/035_S_4082.nii.gz
+377,082_S_4224,75.2,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/082_S_4224.nii.gz
+389,029_S_4384,62.4,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/029_S_4384.nii.gz
+403,037_S_4028,63.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/037_S_4028.nii.gz
+405,022_S_4266,70.0,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/022_S_4266.nii.gz
+408,153_S_4151,72.4,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/153_S_4151.nii.gz
+410,136_S_4269,65.7,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/136_S_4269.nii.gz
+411,129_S_4371,67.8,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/129_S_4371.nii.gz
+412,011_S_4120,81.9,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/011_S_4120.nii.gz
+415,021_S_4276,74.0,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/021_S_4276.nii.gz
+418,003_S_4288,72.5,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/003_S_4288.nii.gz
+419,006_S_4485,73.4,Male,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/006_S_4485.nii.gz
+421,094_S_4649,65.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/094_S_4649.nii.gz
+425,137_S_4632,67.8,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/137_S_4632.nii.gz
+446,073_S_4155,77.7,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4155.nii.gz
+447,011_S_4222,82.4,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/011_S_4222.nii.gz
+458,032_S_4386,84.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/032_S_4386.nii.gz
+463,135_S_4598,65.1,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/135_S_4598.nii.gz
+464,128_S_4607,56.3,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/128_S_4607.nii.gz
+465,018_S_4400,71.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/018_S_4400.nii.gz
+466,031_S_4021,66.6,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/031_S_4021.nii.gz
+471,153_S_4139,70.7,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/153_S_4139.nii.gz
+483,016_S_4952,69.4,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/016_S_4952.nii.gz
+484,022_S_4196,78.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/022_S_4196.nii.gz
+486,153_S_4372,70.1,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/153_S_4372.nii.gz
+488,073_S_4393,73.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4393.nii.gz
+492,033_S_4176,84.1,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/033_S_4176.nii.gz
+494,011_S_4105,70.9,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/011_S_4105.nii.gz
+496,022_S_4291,75.7,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/022_S_4291.nii.gz
+502,002_S_4225,70.0,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/002_S_4225.nii.gz
+505,031_S_4218,80.8,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/031_S_4218.nii.gz
+506,022_S_4320,70.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/022_S_4320.nii.gz
+513,073_S_4739,65.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4739.nii.gz
+514,073_S_5023,63.6,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_5023.nii.gz
+515,128_S_4599,60.0,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/128_S_4599.nii.gz
+517,012_S_4026,73.6,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/012_S_4026.nii.gz
+523,014_S_4576,70.6,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/014_S_4576.nii.gz
+525,011_S_4075,73.5,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/011_S_4075.nii.gz
+526,006_S_4357,73.8,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/006_S_4357.nii.gz
+530,031_S_4474,85.7,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/031_S_4474.nii.gz
+531,029_S_4290,73.6,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/029_S_4290.nii.gz
+533,010_S_4345,70.0,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/010_S_4345.nii.gz
+535,024_S_4084,68.5,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/024_S_4084.nii.gz
+537,036_S_4491,84.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/036_S_4491.nii.gz
+546,016_S_4121,89.1,Male,CN,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/016_S_4121.nii.gz
+549,098_S_4050,77.1,Male,CN,24.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/098_S_4050.nii.gz
+555,037_S_4410,69.2,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/037_S_4410.nii.gz
+559,109_S_4499,84.0,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/109_S_4499.nii.gz
+562,127_S_4148,73.1,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/127_S_4148.nii.gz
+563,068_S_4424,66.2,Female,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/068_S_4424.nii.gz
+565,135_S_4566,83.5,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/135_S_4566.nii.gz
+566,129_S_4369,68.4,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/129_S_4369.nii.gz
+571,031_S_4032,70.3,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/031_S_4032.nii.gz
+580,032_S_4429,77.1,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/032_S_4429.nii.gz
+585,009_S_4388,66.9,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/009_S_4388.nii.gz
+590,082_S_4090,71.5,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/082_S_4090.nii.gz
+600,073_S_4795,61.3,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/073_S_4795.nii.gz
+602,014_S_4093,70.1,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/014_S_4093.nii.gz
+606,002_S_4262,72.9,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/002_S_4262.nii.gz
+607,009_S_4337,72.0,Male,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/009_S_4337.nii.gz
+614,012_S_4545,67.1,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/012_S_4545.nii.gz
+617,137_S_4520,68.0,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/137_S_4520.nii.gz
+619,033_S_4505,80.5,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/033_S_4505.nii.gz
+623,036_S_4389,81.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/036_S_4389.nii.gz
+626,041_S_4037,75.8,Male,CN,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/041_S_4037.nii.gz
+627,021_S_4254,86.0,Female,CN,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/021_S_4254.nii.gz
+629,041_S_4200,70.3,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/041_S_4200.nii.gz
+632,036_S_4878,72.9,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/036_S_4878.nii.gz
+634,006_S_4449,67.0,Female,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/006_S_4449.nii.gz
+635,070_S_4856,65.1,Female,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/070_S_4856.nii.gz
+639,016_S_4638,74.3,Male,CN,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/016_S_4638.nii.gz
+650,018_S_4349,71.5,Female,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/018_S_4349.nii.gz
+652,941_S_4255,72.5,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/941_S_4255.nii.gz
+657,037_S_4308,74.2,Male,CN,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/037_S_4308.nii.gz
+661,041_S_4014,80.8,Male,CN,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/041_S_4014.nii.gz
+0,63847,67.96440794,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63847.nii.gz
+1,22334,69.5687885,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/22334.nii.gz
+2,65825,68.91170431,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65825.nii.gz
+3,25176,73.07323751,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25176.nii.gz
+4,63917,70.46406571,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63917.nii.gz
+5,63185,89.34154689,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63185.nii.gz
+7,64331,71.9835729,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64331.nii.gz
+8,62934,71.24982888,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62934.nii.gz
+9,68604,73.4072553,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68604.nii.gz
+10,66143,61.54962355,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66143.nii.gz
+12,65824,70.35181383,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65824.nii.gz
+16,64559,60.41341547,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64559.nii.gz
+17,86001,72.03832991,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/86001.nii.gz
+20,62869,64.0164271,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62869.nii.gz
+21,67168,61.99041752,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67168.nii.gz
+22,63585,66.78986995,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63585.nii.gz
+23,68316,78.32717317,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68316.nii.gz
+24,65706,74.99520876,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65706.nii.gz
+25,64262,72.03285421,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64262.nii.gz
+26,65601,77.08418891,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65601.nii.gz
+27,68043,77.64818617,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68043.nii.gz
+28,65116,58.51882272,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65116.nii.gz
+29,63825,59.95345654,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63825.nii.gz
+30,62770,79.62217659,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62770.nii.gz
+31,65068,66.76249144,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65068.nii.gz
+33,74028,52.14510609,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/74028.nii.gz
+34,67342,66.71868583,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67342.nii.gz
+37,64848,65.36071184,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64848.nii.gz
+40,64528,72.0164271,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64528.nii.gz
+41,63970,72.31211499,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63970.nii.gz
+43,64263,72.42436687,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64263.nii.gz
+44,65540,75.40862423,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65540.nii.gz
+45,62547,85.00205339,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62547.nii.gz
+46,64034,68.47638604,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64034.nii.gz
+47,65857,53.25119781,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65857.nii.gz
+48,64291,77.54962355,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64291.nii.gz
+49,63676,81.98220397,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63676.nii.gz
+50,68836,75.18959617,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68836.nii.gz
+51,69567,71.53456537,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69567.nii.gz
+52,69708,66.18206708,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69708.nii.gz
+54,69383,76.17522245,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69383.nii.gz
+55,65398,66.87200548,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65398.nii.gz
+56,63725,68.50376454,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63725.nii.gz
+57,68049,75.52635181,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68049.nii.gz
+59,61100,83.90965092,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61100.nii.gz
+60,22392,70.17659138,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/22392.nii.gz
+61,64278,66.04243669,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64278.nii.gz
+63,64979,85.95208761,female,Cognitively normal,,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64979.nii.gz
+64,65807,55.40041068,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65807.nii.gz
+66,32048,56.8678987,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/32048.nii.gz
+67,68613,68.82409309,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68613.nii.gz
+69,64769,70.55441478,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64769.nii.gz
+71,63503,70.41204654,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63503.nii.gz
+72,67373,64.8843258,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67373.nii.gz
+76,65701,64.05749487,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65701.nii.gz
+77,64720,60.90075291,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64720.nii.gz
+79,63059,69.79055441,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63059.nii.gz
+80,64286,73.7412731,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64286.nii.gz
+81,69071,66.04243669,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69071.nii.gz
+83,64446,58.31348392,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64446.nii.gz
+85,85150,69.41273101,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/85150.nii.gz
+87,63386,53.94387406,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63386.nii.gz
+88,63564,48.55578371,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63564.nii.gz
+89,63571,68.12320329,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63571.nii.gz
+91,64564,52.46817248,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64564.nii.gz
+92,68803,77.23750856,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68803.nii.gz
+93,62593,63.6495551,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62593.nii.gz
+94,64140,75.96714579,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64140.nii.gz
+95,69349,53.42915811,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69349.nii.gz
+96,68859,76.5229295,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68859.nii.gz
+98,63411,63.54277892,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63411.nii.gz
+99,64228,75.57837098,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64228.nii.gz
+101,65552,66.71321013,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65552.nii.gz
+102,65550,54.91854894,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65550.nii.gz
+103,65536,88.20260096,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65536.nii.gz
+105,65541,72.8733744,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65541.nii.gz
+106,69267,70.74606434,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69267.nii.gz
+107,64468,63.21423682,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64468.nii.gz
+108,62686,65.04859685,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62686.nii.gz
+110,65914,67.78644764,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65914.nii.gz
+111,64712,74.80903491,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64712.nii.gz
+112,68128,78.25051335,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68128.nii.gz
+113,65166,61.50581793,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65166.nii.gz
+114,62992,69.64544832,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62992.nii.gz
+115,63544,70.46680356,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63544.nii.gz
+116,68816,74.41478439,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68816.nii.gz
+117,65764,51.01711157,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65764.nii.gz
+119,66048,60.02464066,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66048.nii.gz
+120,62701,65.59890486,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62701.nii.gz
+121,65737,67.88774812,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65737.nii.gz
+122,68319,72.91170431,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68319.nii.gz
+123,68813,71.1321013,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68813.nii.gz
+124,66063,70.70499658,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66063.nii.gz
+125,64353,55.20876112,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64353.nii.gz
+126,64142,67.39493498,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64142.nii.gz
+127,68681,80.5174538,female,Cognitively normal,,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68681.nii.gz
+128,10064,81.02395619,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/10064.nii.gz
+129,68753,77.18548939,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68753.nii.gz
+130,63389,70.92676249,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63389.nii.gz
+131,64763,75.47433265,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64763.nii.gz
+132,64048,84.37234771,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64048.nii.gz
+133,68793,73.81245722,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68793.nii.gz
+134,68939,68.12594114,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68939.nii.gz
+135,63851,67.26351814,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63851.nii.gz
+136,64403,76.37782341,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64403.nii.gz
+137,32060,64.66803559,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/32060.nii.gz
+138,65851,65.08692676,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65851.nii.gz
+139,64213,62.66119097,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64213.nii.gz
+140,63038,59.39493498,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63038.nii.gz
+142,68299,69.21013005,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68299.nii.gz
+146,64680,77.40999316,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64680.nii.gz
+147,69282,65.52498289,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69282.nii.gz
+148,64206,50.55715264,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64206.nii.gz
+150,66395,68.76386037,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66395.nii.gz
+151,64605,76.03832991,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64605.nii.gz
+152,69104,73.85078713,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69104.nii.gz
+153,68539,59.75633128,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68539.nii.gz
+154,63791,65.93839836,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63791.nii.gz
+156,64877,55.321013,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64877.nii.gz
+157,66809,68.80766598,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66809.nii.gz
+158,63574,54.65571526,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63574.nii.gz
+159,64218,77.27857632,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64218.nii.gz
+160,64368,76.64339493,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64368.nii.gz
+161,63413,72.80219028,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63413.nii.gz
+162,65195,66.7980835,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65195.nii.gz
+163,67008,72.42984257,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67008.nii.gz
+164,64372,73.29500342,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64372.nii.gz
+165,63032,73.03764545,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63032.nii.gz
+166,68007,73.45106092,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68007.nii.gz
+167,64553,62.95140315,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64553.nii.gz
+168,67013,60.81314168,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67013.nii.gz
+169,68915,73.57152635,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68915.nii.gz
+170,68881,86.48049281,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68881.nii.gz
+171,74055,63.39493498,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/74055.nii.gz
+172,65357,62.27789185,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65357.nii.gz
+173,64735,71.23613963,male,Cognitively normal,24.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64735.nii.gz
+174,67218,63.83025325,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67218.nii.gz
+175,65247,68.62970568,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65247.nii.gz
+176,11570,68.18617385,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/11570.nii.gz
+178,65789,68.64065708,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65789.nii.gz
+179,63901,73.79603012,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63901.nii.gz
+180,64295,61.77960301,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64295.nii.gz
+182,69208,90.13826146,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69208.nii.gz
+183,68853,76.24093087,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68853.nii.gz
+184,64434,52.32032854,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64434.nii.gz
+185,64130,67.84668036,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64130.nii.gz
+186,68958,71.22245038,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68958.nii.gz
+187,64105,83.57837098,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64105.nii.gz
+189,63148,79.06639288,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63148.nii.gz
+190,65696,68.15605749,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65696.nii.gz
+191,64303,70.24229979,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64303.nii.gz
+192,65818,70.43942505,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65818.nii.gz
+193,66919,59.54825462,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66919.nii.gz
+194,22647,82.99247091,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/22647.nii.gz
+195,68533,65.55509925,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68533.nii.gz
+197,63694,55.67693361,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63694.nii.gz
+198,25905,72.1724846,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25905.nii.gz
+199,67449,55.92607803,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67449.nii.gz
+200,63567,71.3155373,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63567.nii.gz
+201,66921,45.45379877,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66921.nii.gz
+202,65725,49.10609172,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65725.nii.gz
+203,63587,50.47775496,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63587.nii.gz
+204,63043,57.9192334,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63043.nii.gz
+206,65138,72.68720055,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65138.nii.gz
+208,64653,75.22518823,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64653.nii.gz
+209,65785,65.85352498,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65785.nii.gz
+210,62668,81.61806982,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62668.nii.gz
+211,67436,52.24366872,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67436.nii.gz
+212,63489,72.24914442,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63489.nii.gz
+213,65925,66.30527036,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65925.nii.gz
+214,68773,73.76043806,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68773.nii.gz
+215,63497,56.93360712,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63497.nii.gz
+216,25600,75.137577,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25600.nii.gz
+217,64387,78.65297741,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64387.nii.gz
+218,68205,75.1430527,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68205.nii.gz
+219,63681,67.70704997,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63681.nii.gz
+221,64300,67.6605065,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64300.nii.gz
+222,68854,75.60848734,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68854.nii.gz
+224,85192,53.27310062,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/85192.nii.gz
+225,64701,71.51266256,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64701.nii.gz
+226,64715,66.5927447,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64715.nii.gz
+227,63652,82.54072553,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63652.nii.gz
+228,64495,65.47570157,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64495.nii.gz
+229,62703,68.03011636,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62703.nii.gz
+230,64931,61.63723477,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64931.nii.gz
+231,86142,76.72005476,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/86142.nii.gz
+232,68936,72.47912389,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68936.nii.gz
+233,68346,79.8384668,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68346.nii.gz
+234,63131,54.69404517,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63131.nii.gz
+235,63650,66.0807666,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63650.nii.gz
+236,65780,64.5229295,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65780.nii.gz
+237,64842,59.48528405,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64842.nii.gz
+238,64519,57.5578371,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64519.nii.gz
+239,68476,74.91307324,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68476.nii.gz
+241,65127,74.25051335,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65127.nii.gz
+242,67398,67.33470226,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67398.nii.gz
+243,65839,68.60232717,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65839.nii.gz
+245,66659,70.62286105,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66659.nii.gz
+246,64663,69.99315537,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64663.nii.gz
+247,65758,59.6550308,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65758.nii.gz
+248,68406,70.68583162,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68406.nii.gz
+249,86364,69.53319644,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/86364.nii.gz
+251,68382,74.75154004,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68382.nii.gz
+252,84834,63.84941821,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/84834.nii.gz
+253,63280,67.24982888,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63280.nii.gz
+254,69026,66.11088296,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69026.nii.gz
+255,16249,75.67693361,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16249.nii.gz
+256,67162,46.12457221,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67162.nii.gz
+257,66100,61.62902122,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66100.nii.gz
+259,64314,76.41341547,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64314.nii.gz
+260,62723,68.12320329,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62723.nii.gz
+261,68285,69.80424367,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68285.nii.gz
+262,16644,65.46201232,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16644.nii.gz
+263,67170,66.91033539,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67170.nii.gz
+264,65197,70.63928816,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65197.nii.gz
+265,64255,71.72895277,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64255.nii.gz
+268,68858,74.12183436,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68858.nii.gz
+269,63758,83.37029432,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63758.nii.gz
+270,64454,52.53935661,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64454.nii.gz
+271,64571,74.54620123,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64571.nii.gz
+273,66944,50.86379192,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66944.nii.gz
+274,65087,83.40041068,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65087.nii.gz
+276,63641,69.64818617,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63641.nii.gz
+277,64762,72.05475702,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64762.nii.gz
+279,68602,70.04791239,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68602.nii.gz
+281,65871,65.16358658,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65871.nii.gz
+282,68882,69.24572211,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68882.nii.gz
+284,69105,67.34839151,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69105.nii.gz
+285,69055,74.73511294,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69055.nii.gz
+286,69343,77.28131417,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69343.nii.gz
+287,16439,79.26351814,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16439.nii.gz
+288,65770,46.04243669,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65770.nii.gz
+289,64756,71.36481862,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64756.nii.gz
+291,68964,70.57084189,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68964.nii.gz
+292,64349,75.8329911,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64349.nii.gz
+293,65836,71.76180698,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65836.nii.gz
+294,64359,64.05201916,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64359.nii.gz
+295,66369,70.18754278,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66369.nii.gz
+296,63620,70.61738535,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63620.nii.gz
+300,63384,58.27241615,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63384.nii.gz
+301,65945,62.98151951,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65945.nii.gz
+303,69024,67.23066393,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69024.nii.gz
+304,64555,74.83915127,male,Cognitively normal,,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64555.nii.gz
+305,65968,62.83641342,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65968.nii.gz
+306,65910,72.00273785,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65910.nii.gz
+307,67352,75.3045859,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67352.nii.gz
+308,64706,81.36618754,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64706.nii.gz
+309,68071,77.67008898,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68071.nii.gz
+310,64386,78.7761807,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64386.nii.gz
+311,64017,73.06228611,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64017.nii.gz
+312,74117,52.72005476,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/74117.nii.gz
+313,63548,81.30047912,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63548.nii.gz
+314,65704,69.52772074,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65704.nii.gz
+315,65922,58.90485969,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65922.nii.gz
+317,64829,81.00752909,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64829.nii.gz
+318,64744,82.4421629,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64744.nii.gz
+319,64522,71.10472279,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64522.nii.gz
+320,85191,62.54072553,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/85191.nii.gz
+322,66246,72.93086927,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66246.nii.gz
+323,64831,78.90485969,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64831.nii.gz
+324,63663,68.27104723,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63663.nii.gz
+326,64117,64.8678987,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64117.nii.gz
+327,64215,78.23682409,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64215.nii.gz
+328,68397,69.5742642,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68397.nii.gz
+329,62355,80.1724846,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62355.nii.gz
+330,64409,72.5174538,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64409.nii.gz
+331,68879,77.32785763,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68879.nii.gz
+332,68085,73.36892539,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68085.nii.gz
+333,68856,79.52087611,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68856.nii.gz
+334,63722,87.89048597,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63722.nii.gz
+335,68162,70.22861054,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68162.nii.gz
+336,69179,71.07460643,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69179.nii.gz
+337,67261,61.18822724,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67261.nii.gz
+338,64027,79.15674196,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64027.nii.gz
+339,64708,53.66461328,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64708.nii.gz
+340,64828,79.90965092,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64828.nii.gz
+341,67174,71.88774812,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67174.nii.gz
+343,64826,77.28405202,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64826.nii.gz
+344,67082,58.63928816,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67082.nii.gz
+345,67356,60.1615332,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67356.nii.gz
+346,68524,75.69336071,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68524.nii.gz
+347,69569,67.50718686,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69569.nii.gz
+348,66068,49.06502396,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66068.nii.gz
+349,65970,63.07460643,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65970.nii.gz
+350,35112,70.40657084,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/35112.nii.gz
+351,25271,71.63586585,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25271.nii.gz
+352,68181,76.02464066,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68181.nii.gz
+353,65159,73.32238193,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65159.nii.gz
+354,68860,76.5119781,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68860.nii.gz
+356,69441,79.84394251,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69441.nii.gz
+357,64616,45.78234086,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64616.nii.gz
+358,64752,75.54551677,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64752.nii.gz
+359,64541,70.36276523,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64541.nii.gz
+360,68941,74.06707734,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68941.nii.gz
+361,67111,71.63039014,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67111.nii.gz
+362,65577,68.50102669,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65577.nii.gz
+363,65323,76.69267625,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65323.nii.gz
+364,68055,74.92950034,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68055.nii.gz
+365,64425,75.25256674,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64425.nii.gz
+366,64696,76.41067762,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64696.nii.gz
+367,65494,78.61190965,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65494.nii.gz
+368,68371,68.08761123,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68371.nii.gz
+369,65693,48.21355236,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65693.nii.gz
+371,69666,65.65366188,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69666.nii.gz
+372,62998,64.56399726,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62998.nii.gz
+373,68945,75.72621492,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68945.nii.gz
+374,65885,79.06639288,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65885.nii.gz
+375,64363,81.82888433,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64363.nii.gz
+376,68226,69.66461328,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68226.nii.gz
+377,65905,62.7761807,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65905.nii.gz
+378,66124,62.37097878,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66124.nii.gz
+379,65947,65.11978097,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65947.nii.gz
+380,66156,67.26625599,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66156.nii.gz
+381,68791,69.44832307,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68791.nii.gz
+382,67200,68.36960986,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67200.nii.gz
+383,66364,69.7303217,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66364.nii.gz
+384,67099,66.73511294,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67099.nii.gz
+385,64238,76.62422998,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64238.nii.gz
+386,67115,56.94182067,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67115.nii.gz
+387,65004,53.3798768,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65004.nii.gz
+388,64784,75.27994524,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64784.nii.gz
+389,64543,76.66255989,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64543.nii.gz
+390,66701,75.43600274,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66701.nii.gz
+392,62598,75.15947981,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62598.nii.gz
+393,63551,69.3798768,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63551.nii.gz
+395,63085,65.74401095,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63085.nii.gz
+396,64107,62.9596167,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64107.nii.gz
+397,69294,72.41067762,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69294.nii.gz
+398,64094,68.8569473,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64094.nii.gz
+399,65957,73.13620808,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65957.nii.gz
+400,67157,46.12457221,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67157.nii.gz
+401,65861,59.38945927,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65861.nii.gz
+402,67078,62.87200548,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67078.nii.gz
+403,64614,65.70568104,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64614.nii.gz
+404,68935,75.83572895,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68935.nii.gz
+405,68639,75.69062286,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68639.nii.gz
+406,68716,71.27994524,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68716.nii.gz
+407,69288,65.41546886,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69288.nii.gz
+410,12194,61.50034223,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/12194.nii.gz
+411,65059,72.56125941,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65059.nii.gz
+412,66087,70.07255305,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66087.nii.gz
+414,63479,81.045859,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63479.nii.gz
+415,67095,72.98015058,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67095.nii.gz
+416,63174,69.45927447,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63174.nii.gz
+417,64397,69.41273101,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64397.nii.gz
+418,68962,73.14442163,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68962.nii.gz
+419,66250,80.27378508,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66250.nii.gz
+420,63392,58.61190965,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63392.nii.gz
+421,66982,64.99657769,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66982.nii.gz
+422,65984,52.97741273,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65984.nii.gz
+423,68961,67.50718686,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68961.nii.gz
+424,67003,57.03216975,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67003.nii.gz
+425,67225,53.93839836,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67225.nii.gz
+426,67410,67.49897331,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67410.nii.gz
+427,66035,65.41820671,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66035.nii.gz
+428,20785,64.74743326,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/20785.nii.gz
+429,64850,52.47364819,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64850.nii.gz
+430,65856,60.06023272,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65856.nii.gz
+431,24741,78.24503765,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/24741.nii.gz
+432,68349,75.67967146,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68349.nii.gz
+433,69298,75.57015743,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69298.nii.gz
+434,68254,72.98015058,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68254.nii.gz
+435,65663,72.72005476,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65663.nii.gz
+436,68435,73.63723477,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68435.nii.gz
+437,66368,67.25256674,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66368.nii.gz
+438,63782,76.65434634,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63782.nii.gz
+439,64980,82.21492129,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64980.nii.gz
+441,68597,74.75427789,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68597.nii.gz
+443,64267,82.36276523,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64267.nii.gz
+444,67103,66.84188912,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67103.nii.gz
+445,64482,67.61943874,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64482.nii.gz
+446,68855,78.26146475,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68855.nii.gz
+448,65173,71.90143737,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65173.nii.gz
+449,65903,57.37713895,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65903.nii.gz
+451,69184,72.88158795,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69184.nii.gz
+452,65061,75.37303217,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65061.nii.gz
+453,62718,59.38945927,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62718.nii.gz
+454,67010,76.89527721,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67010.nii.gz
+455,64722,74.32991102,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64722.nii.gz
+456,22069,65.41546886,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/22069.nii.gz
+457,67164,67.09377139,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67164.nii.gz
+458,68377,72.1670089,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68377.nii.gz
+460,63483,59.96440794,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63483.nii.gz
+461,63984,67.04722793,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63984.nii.gz
+462,65934,61.00205339,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65934.nii.gz
+463,67330,65.11430527,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67330.nii.gz
+464,67034,68.48186174,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67034.nii.gz
+465,66055,75.86584531,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66055.nii.gz
+466,64535,72.36687201,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64535.nii.gz
+467,64473,81.61806982,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64473.nii.gz
+468,28800,73.82340862,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/28800.nii.gz
+469,66707,68.25462012,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66707.nii.gz
+470,85449,66.60643395,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/85449.nii.gz
+472,63684,76.72553046,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63684.nii.gz
+474,65953,71.6495551,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65953.nii.gz
+475,66410,72.7118412,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66410.nii.gz
+476,68138,80.58042437,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68138.nii.gz
+477,64746,67.35660507,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64746.nii.gz
+478,63583,56.7008898,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63583.nii.gz
+480,68077,73.71937029,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68077.nii.gz
+481,64312,73.39904175,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64312.nii.gz
+482,64432,66.25598905,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64432.nii.gz
+483,64985,64.38877481,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64985.nii.gz
+484,64058,73.11978097,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64058.nii.gz
+485,65894,82.28336756,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65894.nii.gz
+486,63619,59.85215606,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63619.nii.gz
+487,84798,72.05201916,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/84798.nii.gz
+488,25035,86.35455168,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25035.nii.gz
+489,69158,72.00273785,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69158.nii.gz
+490,11680,77.7467488,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/11680.nii.gz
+491,68808,77.37713895,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68808.nii.gz
+492,67180,62.50513347,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67180.nii.gz
+493,65783,81.71389459,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65783.nii.gz
+494,63186,87.42231348,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63186.nii.gz
+495,86519,60.63791923,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/86519.nii.gz
+496,68169,68.83230664,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68169.nii.gz
+497,68777,71.02258727,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68777.nii.gz
+498,67198,60.45722108,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67198.nii.gz
+499,62749,57.97399042,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62749.nii.gz
+500,66474,74.91581109,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66474.nii.gz
+501,74008,52.65982204,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/74008.nii.gz
+502,84847,58.96235455,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/84847.nii.gz
+503,64789,79.33744011,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64789.nii.gz
+504,62684,66.39561944,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62684.nii.gz
+506,61707,84.24366872,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61707.nii.gz
+507,68878,71.69609856,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68878.nii.gz
+508,66197,68.58316222,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66197.nii.gz
+509,66241,74.08898015,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66241.nii.gz
+510,67359,69.54140999,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67359.nii.gz
+511,64103,91.36208077,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64103.nii.gz
+512,67038,70.29431896,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67038.nii.gz
+515,63761,75.39219713,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63761.nii.gz
+516,63466,67.18138261,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63466.nii.gz
+517,66307,74.78439425,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66307.nii.gz
+519,64930,75.20602327,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64930.nii.gz
+520,68595,73.65913758,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68595.nii.gz
+521,64501,65.39904175,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64501.nii.gz
+522,66221,88.8788501,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66221.nii.gz
+523,63940,73.25119781,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63940.nii.gz
+524,64183,56.28747433,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64183.nii.gz
+525,62731,55.44147844,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62731.nii.gz
+526,66457,69.34702259,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66457.nii.gz
+527,30731,65.05407255,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/30731.nii.gz
+529,67026,68.60506502,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67026.nii.gz
+530,65570,66.34633812,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65570.nii.gz
+531,66094,84.32854209,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66094.nii.gz
+532,68976,81.16906229,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68976.nii.gz
+533,16061,87.60027379,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16061.nii.gz
+534,23975,77.07323751,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/23975.nii.gz
+535,69101,67.3100616,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69101.nii.gz
+536,64040,55.55920602,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64040.nii.gz
+537,68405,70.74332649,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68405.nii.gz
+538,68444,67.6659822,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68444.nii.gz
+539,68557,65.32785763,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68557.nii.gz
+540,16342,60.27926078,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16342.nii.gz
+541,67191,59.55373032,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67191.nii.gz
+542,66282,72.67077344,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66282.nii.gz
+543,66188,69.98494182,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66188.nii.gz
+545,69509,68.38056126,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69509.nii.gz
+546,67005,81.69746749,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67005.nii.gz
+547,64741,72.10951403,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64741.nii.gz
+548,65875,62.84736482,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65875.nii.gz
+550,69783,65.41546886,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69783.nii.gz
+551,65145,68.31759069,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65145.nii.gz
+552,65774,66.81177276,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65774.nii.gz
+553,64038,54.55715264,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64038.nii.gz
+554,16578,68.26830938,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16578.nii.gz
+555,24882,76.96098563,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/24882.nii.gz
+556,68080,78.06707734,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68080.nii.gz
+557,63762,72.74743326,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63762.nii.gz
+558,67024,64.19986311,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67024.nii.gz
+559,65990,71.43874059,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65990.nii.gz
+560,64023,78.5982204,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64023.nii.gz
+561,67160,64.90622861,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67160.nii.gz
+562,66115,72.49281314,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66115.nii.gz
+563,68780,69.42642026,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68780.nii.gz
+564,65105,81.65366188,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65105.nii.gz
+566,64008,60.32580424,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64008.nii.gz
+567,65916,63.73442847,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65916.nii.gz
+568,68203,78.14373717,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68203.nii.gz
+569,64691,73.3853525,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64691.nii.gz
+570,67275,63.66324435,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67275.nii.gz
+571,64400,80.73648186,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64400.nii.gz
+573,68439,78.5982204,male,Cognitively normal,24.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68439.nii.gz
+574,68993,78.75427789,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68993.nii.gz
+575,64682,53.62628337,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64682.nii.gz
+577,65140,54.84462697,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65140.nii.gz
+578,64673,65.9247091,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64673.nii.gz
+579,65081,72.39425051,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65081.nii.gz
+580,68407,81.53319644,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68407.nii.gz
+581,64536,80.5065024,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64536.nii.gz
+582,65028,75.76728268,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65028.nii.gz
+584,69495,66.46954141,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69495.nii.gz
+585,63164,77.36344969,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63164.nii.gz
+587,68093,70.954141,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68093.nii.gz
+588,68640,70.41204654,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68640.nii.gz
+589,68852,72.36413415,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68852.nii.gz
+590,68136,67.89048597,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68136.nii.gz
+591,63942,78.2532512,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63942.nii.gz
+592,68417,70.16290212,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68417.nii.gz
+593,64430,67.8220397,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64430.nii.gz
+594,24238,72.49828884,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/24238.nii.gz
+595,68693,67.03901437,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68693.nii.gz
+596,69703,67.99726215,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69703.nii.gz
+597,86403,79.55099247,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/86403.nii.gz
+598,63179,73.61259411,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63179.nii.gz
+599,65312,86.59000684,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65312.nii.gz
+600,66377,71.34291581,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66377.nii.gz
+602,68495,76.74469541,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68495.nii.gz
+604,67505,63.88501027,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67505.nii.gz
+605,68477,68.60780287,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68477.nii.gz
+606,69636,69.31964408,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69636.nii.gz
+607,64517,83.29089665,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64517.nii.gz
+608,65369,80.5229295,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65369.nii.gz
+609,68229,73.3908282,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68229.nii.gz
+611,66073,62.84462697,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66073.nii.gz
+614,64221,72.81861739,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64221.nii.gz
+616,68992,71.2881588,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68992.nii.gz
+618,65026,70.33812457,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65026.nii.gz
+619,68943,70.48596851,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68943.nii.gz
+620,68661,70.27789185,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68661.nii.gz
+621,64240,79.05270363,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64240.nii.gz
+622,67533,57.97399042,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67533.nii.gz
+623,62727,52.27378508,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62727.nii.gz
+624,62757,69.61806982,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62757.nii.gz
+625,68206,77.41820671,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68206.nii.gz
+626,68631,67.78644764,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68631.nii.gz
+627,63659,69.13347023,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63659.nii.gz
+629,66194,71.89596167,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66194.nii.gz
+630,64427,74.16016427,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64427.nii.gz
+631,65383,72.37782341,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65383.nii.gz
+633,65533,76.27104723,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65533.nii.gz
+636,63455,71.92607803,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63455.nii.gz
+637,63976,65.81245722,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63976.nii.gz
+638,61945,83.137577,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61945.nii.gz
+639,68683,74.98699521,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68683.nii.gz
+641,68282,73.30595483,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68282.nii.gz
+642,64236,67.1266256,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64236.nii.gz
+643,22545,67.14031485,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/22545.nii.gz
+644,69751,70.89938398,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69751.nii.gz
+645,67248,66.40657084,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67248.nii.gz
+647,67184,57.77960301,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67184.nii.gz
+648,66004,58.71321013,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66004.nii.gz
+649,69336,45.18822724,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69336.nii.gz
+650,16532,68.21355236,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16532.nii.gz
+652,64687,70.46132786,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64687.nii.gz
+653,63935,87.35934292,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63935.nii.gz
+654,64988,55.87405886,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64988.nii.gz
+655,72138,75.6659822,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/72138.nii.gz
+656,68629,83.28542094,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68629.nii.gz
+657,64365,88.36413415,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64365.nii.gz
+658,28940,74.16016427,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/28940.nii.gz
+659,68754,78.20123203,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68754.nii.gz
+660,28914,66.6255989,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/28914.nii.gz
+663,65267,75.97262149,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65267.nii.gz
+664,67485,60.85420945,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67485.nii.gz
+665,64786,87.52908966,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64786.nii.gz
+666,67496,51.98083504,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67496.nii.gz
+668,63000,58.26146475,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63000.nii.gz
+669,67481,56.12867899,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67481.nii.gz
+670,65070,73.46475017,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65070.nii.gz
+672,67377,49.3798768,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67377.nii.gz
+673,62568,79.26078029,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62568.nii.gz
+674,63504,49.87268994,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63504.nii.gz
+675,67277,65.07597536,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67277.nii.gz
+676,68363,72.36413415,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68363.nii.gz
+677,23744,68.84325804,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/23744.nii.gz
+678,68545,63.02258727,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68545.nii.gz
+679,66948,49.70568104,female,Cognitively normal,,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66948.nii.gz
+681,69038,70.05065024,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69038.nii.gz
+682,62360,72.29021218,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62360.nii.gz
+683,68740,71.27994524,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68740.nii.gz
+684,67500,50.36276523,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67500.nii.gz
+686,67273,54.76796715,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67273.nii.gz
+687,64051,74.24229979,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64051.nii.gz
+688,66280,78.53524983,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66280.nii.gz
+689,30882,81.00205339,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/30882.nii.gz
+690,64996,82.63655031,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64996.nii.gz
+691,67334,50.02327173,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67334.nii.gz
+692,67304,70.7816564,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67304.nii.gz
+693,69575,78.46680356,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69575.nii.gz
+694,67019,73.84257358,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67019.nii.gz
+695,69450,71.72621492,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69450.nii.gz
+696,64302,79.88774812,female,Cognitively normal,23.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64302.nii.gz
+697,66002,76.91444216,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66002.nii.gz
+698,67234,69.82888433,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67234.nii.gz
+699,63303,70.03696099,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63303.nii.gz
+700,64942,73.42094456,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64942.nii.gz
+701,68250,72.36960986,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68250.nii.gz
+702,68510,80.8788501,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68510.nii.gz
+703,16320,70.37097878,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16320.nii.gz
+705,62866,83.70157426,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62866.nii.gz
+706,65337,71.68788501,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65337.nii.gz
+707,64792,68.03559206,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64792.nii.gz
+709,65912,69.9247091,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65912.nii.gz
+710,66503,85.3963039,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66503.nii.gz
+711,64322,70.80903491,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64322.nii.gz
+712,64159,77.26488706,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64159.nii.gz
+713,66546,71.68240931,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66546.nii.gz
+714,68688,62.7871321,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68688.nii.gz
+717,65684,69.57700205,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65684.nii.gz
+718,65832,66.11362081,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65832.nii.gz
+719,68015,68.81040383,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68015.nii.gz
+720,68244,70.14647502,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68244.nii.gz
+721,64609,67.30184805,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64609.nii.gz
+722,65473,79.42778919,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65473.nii.gz
+723,64433,74.14647502,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64433.nii.gz
+724,22030,66.34360027,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/22030.nii.gz
+725,69478,80.35318275,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69478.nii.gz
+726,68345,70.29705681,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68345.nii.gz
+727,68734,62.54072553,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68734.nii.gz
+728,68374,72.0054757,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68374.nii.gz
+729,65433,84.98562628,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65433.nii.gz
+730,65435,79.6659822,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65435.nii.gz
+731,67364,63.72621492,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67364.nii.gz
+733,63594,60.04928131,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63594.nii.gz
+736,65272,68.97193703,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65272.nii.gz
+738,68721,65.91101985,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68721.nii.gz
+740,64885,83.816564,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64885.nii.gz
+741,66095,88.36960986,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66095.nii.gz
+743,74001,58.54620123,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/74001.nii.gz
+744,69686,70.10540726,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69686.nii.gz
+746,64802,66.4312115,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64802.nii.gz
+747,60887,77.27310062,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/60887.nii.gz
+748,69632,70.84736482,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69632.nii.gz
+749,65908,67.24982888,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65908.nii.gz
+750,68303,76.45448323,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68303.nii.gz
+751,65431,70.13278576,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65431.nii.gz
+753,67036,56.38056126,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67036.nii.gz
+754,68147,74.01232033,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68147.nii.gz
+757,62402,74.84188912,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62402.nii.gz
+758,65288,65.50034223,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65288.nii.gz
+759,68863,71.44147844,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68863.nii.gz
+760,65283,68.74743326,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65283.nii.gz
+761,68130,72.65708419,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68130.nii.gz
+762,67375,63.2991102,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67375.nii.gz
+763,67280,53.96577687,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67280.nii.gz
+766,68289,73.50308008,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68289.nii.gz
+767,63272,78.9650924,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63272.nii.gz
+768,64025,67.10746064,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64025.nii.gz
+769,65589,68.25188227,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65589.nii.gz
+771,68286,72.06570842,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68286.nii.gz
+774,63110,67.75906913,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63110.nii.gz
+775,65796,69.67282683,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65796.nii.gz
+776,63415,59.51540041,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63415.nii.gz
+778,65982,83.93155373,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65982.nii.gz
+780,68359,69.65366188,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68359.nii.gz
+781,69564,69.4017796,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69564.nii.gz
+782,63041,68.5284052,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63041.nii.gz
+783,68103,71.33470226,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68103.nii.gz
+784,69620,67.66872005,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69620.nii.gz
+785,66963,50.091718,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66963.nii.gz
+786,16263,63.43600274,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16263.nii.gz
+787,62303,70.13278576,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62303.nii.gz
+788,63604,72.78302533,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63604.nii.gz
+790,69606,76.65434634,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69606.nii.gz
+791,68180,79.90691307,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68180.nii.gz
+792,64703,77.33607118,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64703.nii.gz
+793,65718,80.5229295,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65718.nii.gz
+794,64813,74.66119097,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64813.nii.gz
+795,69729,67.37577002,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69729.nii.gz
+797,67074,65.48117728,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67074.nii.gz
+798,67338,62.64476386,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67338.nii.gz
+799,66045,67.92607803,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66045.nii.gz
+800,68268,78.79534565,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68268.nii.gz
+802,68236,71.09650924,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68236.nii.gz
+803,68276,73.91101985,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68276.nii.gz
+804,65846,72.61327858,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65846.nii.gz
+805,63403,54.21765914,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63403.nii.gz
+806,65471,72.38877481,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65471.nii.gz
+807,67424,50.49418207,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67424.nii.gz
+808,65787,74.67488022,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65787.nii.gz
+809,69514,70.7652293,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69514.nii.gz
+810,67196,55.44695414,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67196.nii.gz
+811,63449,75.74811773,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63449.nii.gz
+812,67159,75.15947981,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67159.nii.gz
+813,25581,71.67967146,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25581.nii.gz
+814,65799,74.07255305,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65799.nii.gz
+815,67401,57.87816564,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67401.nii.gz
+816,67189,65.34702259,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67189.nii.gz
+817,68328,73.57152635,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68328.nii.gz
+818,65270,88.71731691,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65270.nii.gz
+819,66979,55.4770705,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66979.nii.gz
+820,67322,65.38261465,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67322.nii.gz
+821,65866,61.04859685,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65866.nii.gz
+822,64932,73.16084873,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64932.nii.gz
+823,62377,78.53524983,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62377.nii.gz
+824,67350,63.34291581,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67350.nii.gz
+825,66940,52.53114305,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66940.nii.gz
+826,62529,84.89801506,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62529.nii.gz
+827,66210,77.12799452,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66210.nii.gz
+828,63508,86.15742642,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63508.nii.gz
+829,63872,57.23750856,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63872.nii.gz
+830,61637,75.52361396,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61637.nii.gz
+831,64003,65.58247775,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64003.nii.gz
+832,68705,62.02053388,male,Cognitively normal,,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68705.nii.gz
+833,63972,77.54140999,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63972.nii.gz
+834,68646,70.58179329,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68646.nii.gz
+835,68155,81.96577687,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68155.nii.gz
+836,68804,74.48323066,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68804.nii.gz
+837,68197,86.9596167,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68197.nii.gz
+838,63878,78.07802875,male,Cognitively normal,23.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63878.nii.gz
+839,65794,53.04859685,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65794.nii.gz
+840,63320,49.9301848,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63320.nii.gz
+841,69485,69.85078713,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69485.nii.gz
+842,68787,81.71389459,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68787.nii.gz
+843,62711,63.10472279,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62711.nii.gz
+845,65617,84.73648186,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65617.nii.gz
+847,66064,63.53730322,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66064.nii.gz
+848,69022,74.58453114,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69022.nii.gz
+849,63108,75.3100616,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63108.nii.gz
+850,68982,68.25188227,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68982.nii.gz
+852,65923,68.77481177,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65923.nii.gz
+855,64250,82.21492129,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64250.nii.gz
+857,85580,73.05407255,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/85580.nii.gz
+859,64151,66.65845311,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64151.nii.gz
+860,62514,84.59958932,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62514.nii.gz
+861,69750,65.89185489,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69750.nii.gz
+862,68343,74.08898015,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68343.nii.gz
+864,68635,79.68514716,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68635.nii.gz
+865,66994,56.11772758,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66994.nii.gz
+866,68675,72.99383984,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68675.nii.gz
+867,67328,61.59069131,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67328.nii.gz
+868,67406,59.05270363,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67406.nii.gz
+869,64138,71.36208077,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64138.nii.gz
+872,67300,65.24024641,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67300.nii.gz
+874,65275,74.7980835,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65275.nii.gz
+875,67524,65.10882957,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67524.nii.gz
+877,66935,61.75496235,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66935.nii.gz
+878,63997,65.14168378,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63997.nii.gz
+879,64345,74.14921287,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64345.nii.gz
+880,63899,69.50034223,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63899.nii.gz
+881,63360,79.17864476,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63360.nii.gz
+882,61395,81.79603012,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61395.nii.gz
+883,63362,79.70704997,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63362.nii.gz
+884,62901,65.50308008,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62901.nii.gz
+885,68849,70.55989049,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68849.nii.gz
+887,63736,58.31348392,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63736.nii.gz
+890,64231,63.58932238,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64231.nii.gz
+891,68896,70.15468857,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68896.nii.gz
+892,62106,89.18822724,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62106.nii.gz
+893,69436,66.80629706,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69436.nii.gz
+894,62200,81.36618754,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62200.nii.gz
+898,67313,55.56741958,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67313.nii.gz
+899,67109,59.16221766,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67109.nii.gz
+901,66544,73.96030116,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66544.nii.gz
+903,62911,70.05338809,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62911.nii.gz
+904,64797,73.24845996,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64797.nii.gz
+905,84888,81.46475017,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/84888.nii.gz
+906,64185,78.69404517,male,Cognitively normal,23.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64185.nii.gz
+909,68839,67.02532512,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68839.nii.gz
+911,63607,82.38466804,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63607.nii.gz
+912,72152,88.8569473,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/72152.nii.gz
+914,64771,73.65639973,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64771.nii.gz
+915,68052,73.7357974,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68052.nii.gz
+916,66333,69.45106092,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66333.nii.gz
+918,10045,77.95482546,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/10045.nii.gz
+919,63189,57.73853525,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63189.nii.gz
+920,67197,69.86173854,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67197.nii.gz
+921,66534,68.65708419,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66534.nii.gz
+922,68801,71.21149897,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68801.nii.gz
+923,67385,50.01232033,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67385.nii.gz
+925,64692,73.41820671,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64692.nii.gz
+926,64077,70.9705681,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64077.nii.gz
+929,67484,56.94729637,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67484.nii.gz
+930,16227,79.06091718,male,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16227.nii.gz
+931,65860,64.20260096,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65860.nii.gz
+932,64271,71.84120465,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64271.nii.gz
+933,64343,76.58316222,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64343.nii.gz
+934,16564,70.32443532,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16564.nii.gz
+935,68807,67.88501027,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68807.nii.gz
+936,63433,77.10882957,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63433.nii.gz
+938,68195,74.88843258,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68195.nii.gz
+939,67316,55.69062286,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67316.nii.gz
+940,64546,82.34360027,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64546.nii.gz
+942,63104,64.12867899,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63104.nii.gz
+943,69439,67.70704997,female,Cognitively normal,,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69439.nii.gz
+945,65744,70.86379192,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65744.nii.gz
+946,64888,73.54414784,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64888.nii.gz
+947,69566,69.74401095,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69566.nii.gz
+948,65948,72.41615332,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65948.nii.gz
+949,69626,75.25256674,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69626.nii.gz
+950,63862,64.75838467,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63862.nii.gz
+951,63458,73.48665298,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63458.nii.gz
+952,68795,73.78507871,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68795.nii.gz
+953,68300,79.58384668,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68300.nii.gz
+954,86619,61.27583847,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/86619.nii.gz
+955,67256,55.97535934,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67256.nii.gz
+958,63331,60.24093087,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63331.nii.gz
+959,67068,67.58384668,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67068.nii.gz
+961,16419,70.05612594,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16419.nii.gz
+962,65320,73.66187543,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65320.nii.gz
+963,68364,74.19301848,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68364.nii.gz
+964,67341,59.8275154,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67341.nii.gz
+965,66273,67.1430527,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66273.nii.gz
+966,64133,86.03422313,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64133.nii.gz
+967,68333,74.11635866,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68333.nii.gz
+968,61812,79.82477755,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61812.nii.gz
+969,67472,73.70568104,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67472.nii.gz
+970,64684,71.42505133,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64684.nii.gz
+971,64164,62.49144422,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64164.nii.gz
+972,65975,74.97330595,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65975.nii.gz
+974,68817,71.72621492,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68817.nii.gz
+976,64019,84.13415469,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64019.nii.gz
+977,63554,75.27994524,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63554.nii.gz
+978,65425,65.045859,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65425.nii.gz
+979,66894,53.12799452,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66894.nii.gz
+980,64493,68.65708419,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64493.nii.gz
+981,69353,73.37166324,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69353.nii.gz
+982,67326,63.57563313,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67326.nii.gz
+983,61909,80.1889117,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61909.nii.gz
+984,64508,74.46954141,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64508.nii.gz
+985,62630,52.35865845,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62630.nii.gz
+991,69543,73.90554415,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69543.nii.gz
+992,61518,79.12388775,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61518.nii.gz
+993,65024,57.88090349,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65024.nii.gz
+995,64341,73.53867214,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64341.nii.gz
+997,65245,79.50718686,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65245.nii.gz
+998,64069,75.76728268,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64069.nii.gz
+999,65181,66.92950034,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65181.nii.gz
+1001,64733,71.96167009,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64733.nii.gz
+1002,25301,48.44353183,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/25301.nii.gz
+1004,67357,50.85010267,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67357.nii.gz
+1005,68797,66.23956194,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68797.nii.gz
+1006,64637,83.51813826,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64637.nii.gz
+1007,61097,76.58316222,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61097.nii.gz
+1008,68746,77.02395619,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68746.nii.gz
+1010,66999,64.37508556,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66999.nii.gz
+1013,64921,74.02327173,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64921.nii.gz
+1014,68794,70.66119097,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68794.nii.gz
+1015,62483,78.62286105,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62483.nii.gz
+1016,64810,70.01505818,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64810.nii.gz
+1017,64808,69.45379877,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64808.nii.gz
+1018,64128,70.31895962,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64128.nii.gz
+1019,64462,70.13278576,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64462.nii.gz
+1020,64610,67.80013689,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64610.nii.gz
+1022,68058,67.38124572,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68058.nii.gz
+1023,62759,86.27241615,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62759.nii.gz
+1025,67538,64.13963039,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67538.nii.gz
+1026,68679,70.26146475,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68679.nii.gz
+1027,68678,68.70362765,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68678.nii.gz
+1030,62657,88.04380561,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62657.nii.gz
+1031,62570,85.79876797,male,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62570.nii.gz
+1032,62589,62.48596851,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62589.nii.gz
+1033,67368,51.49897331,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67368.nii.gz
+1034,29631,65.43189596,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/29631.nii.gz
+1035,63034,73.42642026,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63034.nii.gz
+1037,65864,67.6605065,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65864.nii.gz
+1038,68790,72.46543463,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68790.nii.gz
+1039,67293,48.64339493,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67293.nii.gz
+1040,65896,63.88227242,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65896.nii.gz
+1041,65858,62.58453114,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65858.nii.gz
+1042,68568,72.68172485,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68568.nii.gz
+1043,63158,69.15263518,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63158.nii.gz
+1044,67535,47.10198494,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67535.nii.gz
+1045,66932,62.16563997,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66932.nii.gz
+1046,66926,58.46954141,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66926.nii.gz
+1047,68800,74.46406571,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68800.nii.gz
+1048,68720,74.22587269,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68720.nii.gz
+1050,62710,76.48733744,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62710.nii.gz
+1051,63776,60.05475702,male,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63776.nii.gz
+1052,66896,51.72073922,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66896.nii.gz
+1053,65822,57.27857632,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65822.nii.gz
+1054,68898,60.66529774,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68898.nii.gz
+1056,64060,54.23682409,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64060.nii.gz
+1058,68378,68.54209446,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68378.nii.gz
+1059,67393,63.47980835,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67393.nii.gz
+1060,66907,57.87816564,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66907.nii.gz
+1061,62612,53.12525667,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62612.nii.gz
+1064,68294,75.32922656,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68294.nii.gz
+1065,66550,67.73442847,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/66550.nii.gz
+1066,64160,81.61533196,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64160.nii.gz
+1067,67510,55.10198494,female,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67510.nii.gz
+1068,67522,48.27652293,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67522.nii.gz
+1069,68486,70.99794661,female,Cognitively normal,26.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68486.nii.gz
+1070,65561,80.46543463,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65561.nii.gz
+1071,67515,59.8220397,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67515.nii.gz
+1072,61527,77.82888433,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/61527.nii.gz
+1073,64649,51.70704997,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64649.nii.gz
+1074,69386,73.07049966,female,Cognitively normal,25.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/69386.nii.gz
+1075,64288,62.6036961,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64288.nii.gz
+1076,62477,73.12525667,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62477.nii.gz
+1077,62512,78.91854894,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62512.nii.gz
+1078,63192,68.47638604,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63192.nii.gz
+1079,68819,71.72073922,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/68819.nii.gz
+1080,63205,55.73716632,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63205.nii.gz
+1081,16316,69.16906229,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/16316.nii.gz
+1082,67506,59.59206023,female,Cognitively normal,28.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/67506.nii.gz
+1083,84868,64.30116359,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/84868.nii.gz
+1084,64310,56.93086927,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64310.nii.gz
+1085,12069,69.58247775,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/12069.nii.gz
+1086,62972,54.70773443,male,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/62972.nii.gz
+1087,63809,73.27036277,male,Cognitively normal,27.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63809.nii.gz
+1088,65279,56.52019165,male,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/65279.nii.gz
+1089,63557,61.02395619,female,Cognitively normal,30.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/63557.nii.gz
+1090,64136,55.36481862,female,Cognitively normal,29.0,/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/64136.nii.gz
