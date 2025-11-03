@@ -61,15 +61,28 @@ The project uses:
 
 ## Development Workflow
 
-### Running Simulations
-```bash
-# Run individual components (legacy)
-python "legacy/Taslim_work/huiyuans project/simulation_perturbation.py"
-python "legacy/Taslim_work/huiyuans project/simulation_modelfitting.py"
-python "legacy/Taslim_work/huiyuans project/simulation_SHAP.py"
+### Running Notebooks
+The primary development workflow uses Jupyter notebooks in `voxel/notebooks/`:
+- `getting_started.ipynb`: Initial data loading and preprocessing pipeline
+- `voxel_brainage_dlshap_simulation.ipynb`: Complete simulation workflow
+- `complete_brainage_dlshap_real_data.ipynb`: Real data analysis
+- `dl-model.ipynb`: Deep learning model experiments
+- `scratch.ipynb`: Experimental/temporary work
 
-# Run complete simulation (recommended)
-jupyter notebook voxel/voxel_brainage_dlshap_simulation.ipynb
+Start Jupyter:
+```bash
+jupyter notebook
+```
+
+### HPC Job Submission
+For cluster computing, use SLURM job scripts in `voxel/job_scripts/`:
+- `gpu_job.sh`: GPU-enabled jobs (tier1_gpu partition, CUDA 10.2)
+- `serial_job.sh`: CPU-only jobs (free partition)
+
+Submit jobs:
+```bash
+sbatch voxel/job_scripts/gpu_job.sh
+sbatch voxel/job_scripts/serial_job.sh
 ```
 
 ### Key Configuration
@@ -80,15 +93,30 @@ jupyter notebook voxel/voxel_brainage_dlshap_simulation.ipynb
 
 ### Data Requirements
 Real implementation requires:
-- RAVENS maps at: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/`
-- MUSE ROI data: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/MUSE_ROI.csv`
-- Subject metadata: ADNI and ADRC clinical information
+- **RAVENS maps**: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/` (pre-skull-stripped)
+- **ADNI metadata**: `/datastore1/wonglab/amyloid_pet_adni2_baseline/amyloid_analysis_data_info.csv`
+- **ADRC metadata**: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/ADRC_info_reformat.csv`
+- **MUSE ROI data**: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/MUSE_ROI.csv`
+- **Subject lists**:
+  - ADNI RAVENS: `/chandgrp/ADNI/AmyloidKA/data/Protocols/RAVENS`
+  - ADRC RAVENS: `/chandgrp/KnightADRC/AmyloidKA/data/Protocols/RAVENS`
 
 ### Model Weights
 Pre-trained InceptionResNetV2 weights expected at:
 `legacy/Taslim_work/huiyuans project/inceptionresnetv2_huggingface.pth`
 
+### Generated Files
+Simulation outputs are stored in `simulation_files/`:
+- `df_cn.csv`: Preprocessed cognitively normal subjects dataframe
+
 ## Important Implementation Details
+
+### Data Preprocessing
+- **Subject filtering**: Filters for cognitively normal (CN) subjects from both datasets
+- **RAVENS maps**: Already skull-stripped; no additional preprocessing needed
+- **Volume shape**: All subjects standardized to (150, 185, 51) after cropping
+- **Slice extraction**: `read_nifti_file()` and `get_data()` handle NIfTI loading
+- **Subject ID normalization**: ADNI uses format "XXX_S_XXXX", ADRC uses numeric IDs
 
 ### Voxel Perturbation Strategy
 - Enhances/reduces correlations based on voxel sign and subject group assignment
@@ -104,5 +132,13 @@ Pre-trained InceptionResNetV2 weights expected at:
 - Uses incremental loading for large datasets
 - Employs GPU memory optimization for SHAP computations
 - Background data subsampling for computational efficiency
+
+## Common Pandas Settings
+The codebase uses these pandas configurations:
+```python
+pd.options.mode.copy_on_write = True
+pd.set_option('display.max_columns', None)
+np.random.seed(14)
+```
 
 The simulation framework enables controlled validation of deep learning interpretability methods in neuroimaging, providing ground truth for evaluating SHAP effectiveness in identifying age-related brain changes.
