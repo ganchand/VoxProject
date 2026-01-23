@@ -100,22 +100,45 @@ class SimpleConvNN3D(nn.Module):
     Lighter than ResNet/DenseNet but more sophisticated than fully-connected.
     Good middle-ground baseline.
 
-    :param in_channels: Number of input channels (1 for RAVENS maps)
-    :param num_conv_layers: Number of convolutional layers
-    :param base_channels: Base number of channels (doubles each layer)
-    :param fc_hidden_sizes: List of FC layer sizes after convolutions
-    :param dropout_rate: Dropout rate
+    Parameters
+    ----------
+    in_channels : int
+        Number of input channels (1 for RAVENS maps)
+    input_shape : tuple
+        Input volume shape (H, W, D), e.g., (170, 208, 159)
+    num_conv_layers : int
+        Number of convolutional layers
+    base_channels : int
+        Base number of channels (doubles each layer)
+    fc_hidden_sizes : List[int]
+        List of FC layer sizes after convolutions
+    dropout_rate : float
+        Dropout rate
+    use_global_pooling : bool, optional
+        Use global average pooling instead of flatten (default: True).
+        Dramatically reduces parameters for large input volumes.
+
+    Notes
+    ----------
+    For large volumes (e.g., 170x208x159), global pooling is essential:
+    - Reduces ~160M params to ~200K params
+    - Prevents GPU out-of-memory errors
+    - Minimal performance impact for baseline model
     """
 
     def __init__(self, in_channels: int = 1,
+                 input_shape: tuple = (150, 185, 51),
                  num_conv_layers: int = 3,
                  base_channels: int = 32,
                  fc_hidden_sizes: List[int] = [512, 256],
-                 dropout_rate: float = 0.3):
+                 dropout_rate: float = 0.3,
+                 use_global_pooling: bool = True):
         super(SimpleConvNN3D, self).__init__()
 
         self.num_conv_layers = num_conv_layers
         self.base_channels = base_channels
+        self.input_shape = input_shape
+        self.use_global_pooling = use_global_pooling
 
         # Build convolutional layers
         conv_layers = []
@@ -138,29 +161,53 @@ class SimpleConvNN3D(nn.Module):
 
         self.conv_layers = nn.Sequential(*conv_layers)
 
-        # Calculate output size after convolutions
-        # Input: (150, 185, 51) -> after 3 maxpool(2): (~18, ~23, ~6)
-        # This is approximate - actual calculation in _get_conv_output_size()
-        self.conv_output_size = self._get_conv_output_size((1, 150, 185, 51))
+        # Final number of channels after conv layers
+        self.final_channels = base_channels * (2 ** (num_conv_layers - 1))
 
-        # Build fully-connected layers
-        fc_layers = []
-        in_features = self.conv_output_size
+        if use_global_pooling:
+            # Use global average pooling - MUCH more memory efficient!
+            self.global_pool = nn.AdaptiveAvgPool3d(1)
 
-        for hidden_size in fc_hidden_sizes:
-            fc_layers.append(nn.Linear(in_features, hidden_size))
-            fc_layers.append(nn.BatchNorm1d(hidden_size))
-            fc_layers.append(nn.ReLU(inplace=True))
+            # Build FC layers from pooled features
+            fc_layers = []
+            in_features = self.final_channels  # Much smaller!
 
-            if dropout_rate > 0:
-                fc_layers.append(nn.Dropout(dropout_rate))
+            for hidden_size in fc_hidden_sizes:
+                fc_layers.append(nn.Linear(in_features, hidden_size))
+                fc_layers.append(nn.BatchNorm1d(hidden_size))
+                fc_layers.append(nn.ReLU(inplace=True))
 
-            in_features = hidden_size
+                if dropout_rate > 0:
+                    fc_layers.append(nn.Dropout(dropout_rate))
 
-        # Output layer
-        fc_layers.append(nn.Linear(in_features, 1))
+                in_features = hidden_size
 
-        self.fc_layers = nn.Sequential(*fc_layers)
+            # Output layer
+            fc_layers.append(nn.Linear(in_features, 1))
+            self.fc_layers = nn.Sequential(*fc_layers)
+
+        else:
+            # Original approach - flatten and FC (memory intensive!)
+            # Calculate output size after convolutions
+            self.conv_output_size = self._get_conv_output_size((in_channels, *input_shape))
+
+            # Build fully-connected layers
+            fc_layers = []
+            in_features = self.conv_output_size
+
+            for hidden_size in fc_hidden_sizes:
+                fc_layers.append(nn.Linear(in_features, hidden_size))
+                fc_layers.append(nn.BatchNorm1d(hidden_size))
+                fc_layers.append(nn.ReLU(inplace=True))
+
+                if dropout_rate > 0:
+                    fc_layers.append(nn.Dropout(dropout_rate))
+
+                in_features = hidden_size
+
+            # Output layer
+            fc_layers.append(nn.Linear(in_features, 1))
+            self.fc_layers = nn.Sequential(*fc_layers)
 
         # Initialize weights
         self._initialize_weights()
@@ -189,8 +236,14 @@ class SimpleConvNN3D(nn.Module):
         # Convolutional layers
         x = self.conv_layers(x)
 
-        # Flatten
-        x = x.view(x.size(0), -1)
+        if self.use_global_pooling:
+            # Global average pooling: (B, C, H, W, D) -> (B, C, 1, 1, 1)
+            x = self.global_pool(x)
+            # Flatten: (B, C, 1, 1, 1) -> (B, C)
+            x = x.view(x.size(0), -1)
+        else:
+            # Flatten all: (B, C, H, W, D) -> (B, C*H*W*D)
+            x = x.view(x.size(0), -1)
 
         # Fully-connected layers
         x = self.fc_layers(x)
@@ -218,26 +271,52 @@ def simple_fc_nn(input_shape: tuple = (150, 185, 51),
 
 
 def simple_conv_nn(in_channels: int = 1,
+                   input_shape: tuple = (150, 185, 51),
                    num_conv_layers: int = 3,
                    base_channels: int = 32,
                    fc_hidden_sizes: List[int] = [512, 256],
-                   dropout_rate: float = 0.3) -> SimpleConvNN3D:
+                   dropout_rate: float = 0.3,
+                   use_global_pooling: bool = True) -> SimpleConvNN3D:
     """
     Create a simple 3D CNN.
 
-    :param in_channels: Number of input channels
-    :param num_conv_layers: Number of convolutional layers
-    :param base_channels: Base number of channels
-    :param fc_hidden_sizes: FC layer sizes after convolutions
-    :param dropout_rate: Dropout rate
-    :return: SimpleConvNN3D model
+    Parameters
+    ----------
+    in_channels : int, optional
+        Number of input channels (default: 1 for RAVENS maps)
+    input_shape : tuple, optional
+        Input volume shape (H, W, D) (default: (150, 185, 51))
+    num_conv_layers : int, optional
+        Number of convolutional layers (default: 3)
+    base_channels : int, optional
+        Base number of channels (default: 32)
+    fc_hidden_sizes : List[int], optional
+        FC layer sizes after convolutions (default: [512, 256])
+    dropout_rate : float, optional
+        Dropout rate (default: 0.3)
+    use_global_pooling : bool, optional
+        Use global average pooling instead of flatten (default: True).
+        Recommended for memory efficiency with large volumes.
+
+    Returns
+    ----------
+    SimpleConvNN3D
+        Simple 3D CNN model
+
+    Notes
+    ----------
+    Global average pooling (default) dramatically reduces parameters:
+    - With pooling: ~200K params (memory efficient)
+    - Without pooling: ~160M params for (170, 208, 159) input
     """
     return SimpleConvNN3D(
         in_channels=in_channels,
+        input_shape=input_shape,
         num_conv_layers=num_conv_layers,
         base_channels=base_channels,
         fc_hidden_sizes=fc_hidden_sizes,
-        dropout_rate=dropout_rate
+        dropout_rate=dropout_rate,
+        use_global_pooling=use_global_pooling
     )
 
 

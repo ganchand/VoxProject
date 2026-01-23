@@ -228,7 +228,7 @@ class BrainAgeTrainer:
 
             # Mixed precision training
             if self.use_mixed_precision:
-                with torch.cuda.amp.autocast():
+                with torch.amp.autocast('cuda'):
                     predictions = self.model(volumes)
                     loss = criterion(predictions, ages)
 
@@ -254,7 +254,7 @@ class BrainAgeTrainer:
 
                 optimizer.step()
 
-            # Step scheduler per batch if it's OneCycleLR
+            # Step scheduler per batch AFTER optimizer.step() if it's OneCycleLR
             if scheduler is not None and isinstance(scheduler, torch.optim.lr_scheduler.OneCycleLR):
                 scheduler.step()
 
@@ -401,6 +401,12 @@ class BrainAgeTrainer:
                 self.save_checkpoint(epoch, val_metrics['MAE'], fold=fold, is_best=True)
                 print(f"✓ New best model saved! (MAE: {best_val_mae:.4f})")
 
+            # Save training history to JSON after each epoch
+            self.save_history_json(epoch, best_val_mae, best_epoch, fold)
+
+            # Plot and save progress after each epoch
+            self.plot_training_progress(epoch, best_epoch, fold)
+
             # Early stopping check
             if early_stopping is not None:
                 if early_stopping(val_metrics['MAE'], epoch):
@@ -457,6 +463,116 @@ class BrainAgeTrainer:
         self.model.load_state_dict(checkpoint['model_state_dict'])
         print(f"Loaded checkpoint from epoch {checkpoint['epoch']} with MAE {checkpoint['val_mae']:.4f}")
 
+    def save_history_json(self, current_epoch: int, best_val_mae: float,
+                          best_epoch: int, fold: Optional[int] = None):
+        """
+        Save training history to JSON file after each epoch.
+
+        :param current_epoch: Current epoch number
+        :param best_val_mae: Best validation MAE so far
+        :param best_epoch: Epoch with best validation MAE
+        :param fold: Fold number (optional)
+        """
+        history_data = {
+            'current_epoch': current_epoch + 1,
+            'total_epochs_completed': len(self.history['train_loss']),
+            'best_val_mae': float(best_val_mae),
+            'best_epoch': best_epoch + 1,
+            'fold': fold,
+            'history': {
+                'train_loss': [float(x) for x in self.history['train_loss']],
+                'val_loss': [float(x) for x in self.history['val_loss']],
+                'train_mae': [float(x) for x in self.history['train_mae']],
+                'val_mae': [float(x) for x in self.history['val_mae']],
+                'train_rmse': [float(x) for x in self.history['train_rmse']],
+                'val_rmse': [float(x) for x in self.history['val_rmse']],
+                'train_r2': [float(x) for x in self.history['train_r2']],
+                'val_r2': [float(x) for x in self.history['val_r2']],
+                'learning_rates': [float(x) for x in self.history['learning_rates']]
+            }
+        }
+
+        if fold is not None:
+            json_path = self.output_dir / f'training_history_fold_{fold}.json'
+        else:
+            json_path = self.output_dir / 'training_history.json'
+
+        with open(json_path, 'w') as f:
+            json.dump(history_data, f, indent=4)
+
+    def plot_training_progress(self, current_epoch: int, best_epoch: int,
+                               fold: Optional[int] = None):
+        """
+        Plot and save training progress after each epoch.
+
+        :param current_epoch: Current epoch number
+        :param best_epoch: Epoch with best validation MAE
+        :param fold: Fold number (optional)
+        """
+        epochs = range(1, len(self.history['train_loss']) + 1)
+
+        fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+
+        # Plot 1: Loss
+        axes[0, 0].plot(epochs, self.history['train_loss'], 'b-', label='Train Loss', linewidth=2)
+        axes[0, 0].plot(epochs, self.history['val_loss'], 'r-', label='Val Loss', linewidth=2)
+        axes[0, 0].axvline(x=best_epoch + 1, color='g', linestyle='--',
+                          label=f'Best Epoch ({best_epoch + 1})', alpha=0.7)
+        axes[0, 0].set_xlabel('Epoch', fontsize=12)
+        axes[0, 0].set_ylabel('Loss', fontsize=12)
+        axes[0, 0].set_title('Training and Validation Loss', fontsize=14, fontweight='bold')
+        axes[0, 0].legend(fontsize=10)
+        axes[0, 0].grid(True, alpha=0.3)
+
+        # Plot 2: MAE
+        axes[0, 1].plot(epochs, self.history['train_mae'], 'b-', label='Train MAE', linewidth=2)
+        axes[0, 1].plot(epochs, self.history['val_mae'], 'r-', label='Val MAE', linewidth=2)
+        axes[0, 1].axvline(x=best_epoch + 1, color='g', linestyle='--',
+                          label=f'Best Epoch ({best_epoch + 1})', alpha=0.7)
+        axes[0, 1].set_xlabel('Epoch', fontsize=12)
+        axes[0, 1].set_ylabel('MAE (years)', fontsize=12)
+        axes[0, 1].set_title('Mean Absolute Error', fontsize=14, fontweight='bold')
+        axes[0, 1].legend(fontsize=10)
+        axes[0, 1].grid(True, alpha=0.3)
+
+        # Plot 3: R²
+        axes[1, 0].plot(epochs, self.history['train_r2'], 'b-', label='Train R²', linewidth=2)
+        axes[1, 0].plot(epochs, self.history['val_r2'], 'r-', label='Val R²', linewidth=2)
+        axes[1, 0].axvline(x=best_epoch + 1, color='g', linestyle='--',
+                          label=f'Best Epoch ({best_epoch + 1})', alpha=0.7)
+        axes[1, 0].set_xlabel('Epoch', fontsize=12)
+        axes[1, 0].set_ylabel('R² Score', fontsize=12)
+        axes[1, 0].set_title('R² Score', fontsize=14, fontweight='bold')
+        axes[1, 0].legend(fontsize=10)
+        axes[1, 0].grid(True, alpha=0.3)
+
+        # Plot 4: Learning Rate
+        axes[1, 1].plot(epochs, self.history['learning_rates'], 'purple', linewidth=2)
+        axes[1, 1].axvline(x=best_epoch + 1, color='g', linestyle='--',
+                          label=f'Best Epoch ({best_epoch + 1})', alpha=0.7)
+        axes[1, 1].set_xlabel('Epoch', fontsize=12)
+        axes[1, 1].set_ylabel('Learning Rate', fontsize=12)
+        axes[1, 1].set_title('Learning Rate Schedule', fontsize=14, fontweight='bold')
+        axes[1, 1].set_yscale('log')
+        axes[1, 1].legend(fontsize=10)
+        axes[1, 1].grid(True, alpha=0.3)
+
+        # Add overall title
+        fold_text = f'Fold {fold} - ' if fold is not None else ''
+        fig.suptitle(f'{fold_text}Training Progress (Epoch {current_epoch + 1})',
+                     fontsize=16, fontweight='bold')
+
+        plt.tight_layout(rect=[0, 0, 1, 0.97])
+
+        # Save figure
+        if fold is not None:
+            plot_path = self.output_dir / f'training_progress_fold_{fold}.png'
+        else:
+            plot_path = self.output_dir / 'training_progress.png'
+
+        plt.savefig(plot_path, dpi=150, bbox_inches='tight')
+        plt.close(fig)
+
 
 class KFoldCrossValidator:
     """
@@ -479,7 +595,8 @@ class KFoldCrossValidator:
         # Store results
         self.fold_results = []
 
-    def run(self, dataset: Dataset, criterion: nn.Module,
+    def run(self, dataset: Dataset, 
+            criterion: nn.Module,
             optimizer_class, optimizer_kwargs: Dict,
             scheduler_class=None, scheduler_kwargs: Dict = None,
             num_epochs: int = 100, 
