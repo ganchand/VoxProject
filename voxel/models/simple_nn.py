@@ -100,7 +100,7 @@ class SimpleConvNN3D(nn.Module):
     Lighter than ResNet/DenseNet but more sophisticated than fully-connected.
     Good middle-ground baseline.
 
-    Parameters
+    Parameters 
     ----------
     in_channels : int
         Number of input channels (1 for RAVENS maps)

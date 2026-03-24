@@ -705,6 +705,15 @@ class KFoldCrossValidator:
         # Plot results
         self._plot_results(all_fold_histories, output_path)
 
+        # Generate error analysis plots
+        self.generate_error_analysis_plots(
+            dataset=dataset,
+            output_dir=output_path,
+            device=device,
+            batch_size=batch_size,
+            num_workers=num_workers
+        )
+
         return aggregated_results
 
     def _aggregate_results(self) -> Dict:
@@ -792,6 +801,146 @@ class KFoldCrossValidator:
         plt.close()
 
         print(f"Training curves saved to {output_dir / 'training_curves.png'}")
+
+    def generate_error_analysis_plots(self,
+                                     dataset: Dataset,
+                                     output_dir: Path,
+                                     device: str = 'cpu',
+                                     batch_size: int = 8,
+                                     num_workers: int = 4) -> None:
+        """
+        Generate error analysis plots by loading all fold models and creating predictions.
+
+        Creates two plots:
+        1. all_folds_predictions.png - True vs Predicted age scatter plot
+        2. all_folds_error_analysis.png - Error histogram and Error vs Age
+
+        Parameters
+        ----------
+        dataset : Dataset
+            The full dataset used for training
+        output_dir : Path
+            Directory where models are saved and plots will be saved
+        device : str, optional
+            Device to use for inference (default: 'cpu')
+        batch_size : int, optional
+            Batch size for inference (default: 8)
+        num_workers : int, optional
+            Number of workers for data loading (default: 4)
+
+        Returns
+        ----------
+        None
+            Saves plots to output_dir
+        """
+        print(f"\n{'='*60}")
+        print("GENERATING ERROR ANALYSIS PLOTS")
+        print(f"{'='*60}")
+        print(f"Loading {self.n_splits} fold models and generating predictions...")
+
+        all_fold_predictions = []
+        all_fold_true_ages = []
+
+        # Loop through all folds
+        for fold_idx in range(self.n_splits):
+            print(f"Processing Fold {fold_idx+1}/{self.n_splits}...")
+
+            # Load model checkpoint
+            model_path = output_dir / f'fold_{fold_idx}' / f'best_model_fold_{fold_idx}.pth'
+
+            if not model_path.exists():
+                print(f"  ⚠ Model checkpoint not found: {model_path}")
+                continue
+
+            # Create model instance
+            model = self.model_class(**self.model_kwargs)
+            checkpoint = torch.load(model_path, map_location=device)
+            model.load_state_dict(checkpoint['model_state_dict'])
+            model = model.to(device)
+            model.eval()
+
+            # Recreate validation split for this fold
+            kfold = KFold(n_splits=self.n_splits, shuffle=True, random_state=self.random_state)
+            for fold, (train_idx, val_idx) in enumerate(kfold.split(range(len(dataset)))):
+                if fold == fold_idx:
+                    break
+
+            # Create validation dataloader
+            val_sampler = SubsetRandomSampler(val_idx)
+            val_loader = DataLoader(dataset, batch_size=batch_size, sampler=val_sampler,
+                                    num_workers=num_workers, pin_memory=True)
+
+            # Generate predictions
+            fold_true = []
+            fold_pred = []
+
+            with torch.no_grad():
+                for volumes, ages in val_loader:
+                    volumes = volumes.to(device)
+                    predictions = model(volumes)
+                    fold_true.extend(ages.numpy().flatten())
+                    fold_pred.extend(predictions.cpu().numpy().flatten())
+
+            all_fold_true_ages.extend(fold_true)
+            all_fold_predictions.extend(fold_pred)
+
+            # Clean up
+            del model
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+        # Convert to numpy arrays
+        y_true = np.array(all_fold_true_ages)
+        y_pred = np.array(all_fold_predictions)
+
+        # Calculate metrics
+        mae = mean_absolute_error(y_true, y_pred)
+        rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+        r2 = r2_score(y_true, y_pred)
+        errors = np.abs(y_true - y_pred)
+
+        print(f"\nOverall Performance (All Folds):")
+        print(f"  Subjects: {len(y_true)}")
+        print(f"  MAE:      {mae:.4f} years")
+        print(f"  RMSE:     {rmse:.4f} years")
+        print(f"  R²:       {r2:.4f}")
+
+        # Plot 1: True vs Predicted (using plot_predictions function defined in this module)
+        output_path = output_dir / 'all_folds_predictions.png'
+        plot_predictions(y_true, y_pred, output_path=str(output_path),
+                        title=f'All Folds Combined (N={len(y_true)})')
+        print(f"✅ Prediction plot saved to: {output_path}")
+
+        # Plot 2: Error analysis
+        fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+        # Error histogram
+        axes[0].hist(errors, bins=30, edgecolor='black', alpha=0.7)
+        axes[0].axvline(mae, color='red', linestyle='--', linewidth=2, label=f'MAE: {mae:.2f}')
+        axes[0].axvline(np.median(errors), color='green', linestyle='--', linewidth=2,
+                       label=f'Median: {np.median(errors):.2f}')
+        axes[0].set_xlabel('Absolute Error (years)', fontsize=12)
+        axes[0].set_ylabel('Frequency', fontsize=12)
+        axes[0].set_title('Error Distribution', fontsize=14, fontweight='bold')
+        axes[0].legend()
+        axes[0].grid(True, alpha=0.3)
+
+        # Error vs True Age
+        axes[1].scatter(y_true, errors, alpha=0.5, s=20)
+        axes[1].axhline(mae, color='red', linestyle='--', linewidth=2, label=f'MAE: {mae:.2f}')
+        axes[1].set_xlabel('True Age (years)', fontsize=12)
+        axes[1].set_ylabel('Absolute Error (years)', fontsize=12)
+        axes[1].set_title('Error vs True Age', fontsize=14, fontweight='bold')
+        axes[1].legend()
+        axes[1].grid(True, alpha=0.3)
+
+        plt.tight_layout()
+        error_plot_path = output_dir / 'all_folds_error_analysis.png'
+        plt.savefig(error_plot_path, dpi=300, bbox_inches='tight')
+        plt.close()
+
+        print(f"✅ Error analysis plot saved to: {error_plot_path}")
+        print(f"{'='*60}\n")
 
 
 def create_onecycle_scheduler(optimizer: torch.optim.Optimizer,
