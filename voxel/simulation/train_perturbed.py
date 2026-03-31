@@ -16,8 +16,8 @@ from . import config
 
 
 def train_on_perturbed_data(
-    X_perturbed: np.ndarray,
-    ages_perturbed: np.ndarray,
+    X_combined: np.ndarray,
+    ages_combined: np.ndarray,
     experiment_name: str,
     output_dir: Optional[str] = None,
     n_folds: int = config.N_FOLDS,
@@ -36,9 +36,9 @@ def train_on_perturbed_data(
 
     Parameters
     ----------
-    X_perturbed : np.ndarray
+    X_combined : np.ndarray
         Perturbed brain volumes, shape (N_subjects, H, W, D).
-    ages_perturbed : np.ndarray
+    ages_combined : np.ndarray
         Perturbed subject ages, shape (N_subjects,).
     experiment_name : str
         Name of the experiment (used for output directory naming).
@@ -95,9 +95,9 @@ def train_on_perturbed_data(
     Path(exp_output_dir).mkdir(parents=True, exist_ok=True)
 
     print(f"Training EfficientNet-B1 on perturbed data: '{experiment_name}'")
-    print(f"  Subjects: {len(X_perturbed)}")
-    print(f"  Volume shape: {X_perturbed.shape[1:]}")
-    print(f"  Age range: {ages_perturbed.min():.1f} - {ages_perturbed.max():.1f}")
+    print(f"  Subjects: {len(X_combined)}")
+    print(f"  Volume shape: {X_combined.shape[1:]}")
+    print(f"  Age range: {ages_combined.min():.1f} - {ages_combined.max():.1f}")
     print(f"  Output: {exp_output_dir}")
 
     # Set seeds
@@ -108,8 +108,8 @@ def train_on_perturbed_data(
 
     # Create dataset (reuse existing RAVENS3DDataset)
     dataset = RAVENS3DDataset(
-        X_data=X_perturbed,
-        ages=ages_perturbed,
+        X_data=X_combined,
+        ages=ages_combined,
         normalize=True,
     )
 

@@ -307,7 +307,7 @@ def generate_all_attributions(
     # Load experiment data
     print(f"Loading experiment data: '{experiment_name}'...")
     exp_data = load_experiment_data(experiment_name, input_dir=results_dir)
-    X_perturbed = exp_data['X_perturbed']
+    X_combined = exp_data['X_combined']
 
     # Load best fold model
     checkpoint_path = find_best_fold_checkpoint(experiment_name, results_dir)
@@ -321,7 +321,7 @@ def generate_all_attributions(
 
     # Select subject subset
     rng = np.random.RandomState(random_state)
-    n_total = len(X_perturbed)
+    n_total = len(X_combined)
     n_select = min(n_subjects, n_total)
     selected_indices = rng.choice(n_total, size=n_select, replace=False)
     selected_indices.sort()
@@ -339,7 +339,7 @@ def generate_all_attributions(
         subject_heatmaps = []
 
         for idx_count, subj_idx in enumerate(selected_indices):
-            volume = X_perturbed[subj_idx]
+            volume = X_combined[subj_idx]
             volume_norm = normalize_volume(volume.copy())
             input_tensor = torch.from_numpy(volume_norm).float() \
                 .unsqueeze(0).unsqueeze(0)

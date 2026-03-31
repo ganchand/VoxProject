@@ -95,10 +95,12 @@ PATTERN_D_REGIONS: List[str] = [
 # Perturbation Parameters
 # =============================================================================
 
-ATROPHY_RANGE: Tuple[float, float] = (0.05, 0.30)     # 5-30% intensity decrease per ROI
+ATROPHY_RANGE: Tuple[float, float] = (0.05, 0.30)     # 5-30% intensity change per ROI
 AGE_DELTA_RANGE: Tuple[float, float] = (5.0, 15.0)     # years added, scaled by severity
 CONFOUND_NOISE_STD: float = 0.02                        # noise sigma for non-perturbed voxels
-SEVERITY_RANGE: Tuple[float, float] = (0.0, 1.0)        # continuous severity per subject
+SEVERITY_RANGE: Tuple[float, float] = (0.0, 1.0)        # continuous severity per pseudo-PT subject
+CN_FRACTION: float = 0.50                               # fraction of subjects kept as real CN
+MAX_AGE: float = 95.0                                   # cap perturbed ages at this value
 
 # Sensitivity analysis atrophy ranges
 SENSITIVITY_ATROPHY_RANGES: Dict[str, Tuple[float, float]] = {
@@ -143,7 +145,8 @@ XAI_METHODS: List[str] = [
 # Data-Driven ROI Selection
 # =============================================================================
 
-DATA_DRIVEN_PERCENTILE: int = 80    # top 20% ROIs by |correlation| with age
+DATA_DRIVEN_PERCENTILE: int = 80    # legacy: top xx% ROIs by |correlation| with age
+DATA_DRIVEN_VOLUME_FRACTION: float = 0.20  # target xx% of brain volume
 
 # =============================================================================
 # Reproducibility
@@ -173,9 +176,6 @@ CROPPING_BOUNDS: Tuple[Tuple[int, int, int], Tuple[int, int, int]] = (
 # =============================================================================
 
 EXPERIMENT_NAMES: List[str] = [
-    'pattern_a_temporal',
-    'pattern_b_frontal',
-    'pattern_c_diffuse',
+    'pattern_d_agenet',
     'data_driven',
-    'graded_severity_a',
 ]
