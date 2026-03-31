@@ -4,141 +4,191 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a brain age prediction research project using deep learning and SHAP (SHapley Additive exPlanations) interpretability analysis on voxel-wise neuroimaging data. The project combines ADNI and ADRC neuroimaging datasets to validate interpretability methods through controlled simulation.
+Brain age prediction from 3D RAVENS maps (ADNI + ADRC datasets) using deep learning and XAI (eXplainable AI) interpretability. The project trains multiple 3D volumetric CNN architectures and applies Captum-based interpretability methods to identify brain regions contributing to age predictions.
 
-## Repository Structure
+## Repository Structure — File-by-File
 
-### Legacy Code (`legacy/`)
-Contains the original research implementation with three main workflow components:
-- **Simulation/Perturbation**: `simulation_perturbation.py`, `simulation_voxelwise_perturbation.ipynb`
-- **Model Training**: `simulation_modelfitting.py`, `simulation_voxelwise_modelfitting.ipynb`
-- **SHAP Analysis**: `simulation_SHAP.py`, `simulation_voxelwise_SHAPanalysis.ipynb`
-- **Experimental Data**: `ExperimentalDataCode/` contains production runs on real datasets
+### `voxel/models/`
 
-### Current Implementation (`voxel/`)
-Contains the refactored, comprehensive implementation:
-- `voxel_brainage_dlshap_simulation.ipynb`: Complete end-to-end simulation framework
+| File | Purpose |
+|------|---------|
+| `__init__.py` | Re-exports all model constructors and training utilities |
+| `simple_nn.py` | Simple FC and Conv3D baselines (`SimpleNN3D`, `SimpleConvNN3D`, factory functions) |
+| `resnet3d.py` | 3D ResNet-18/34/50 (custom implementation) |
+| `densenet3d.py` | 3D DenseNet-121/169/201/264 (MONAI-based) |
+| `efficientnet3d.py` | 3D EfficientNet-B0 through B7 (MONAI-based) |
+| `vit3d.py` | 3D Vision Transformer + Hybrid CNN-ViT (MONAI-based) |
+| `training_pipeline.py` | `RAVENS3DDataset`, `BrainAgeTrainer`, `KFoldCrossValidator`, `EarlyStopping`, `MetricsTracker`, `create_onecycle_scheduler` |
+| `README.md` | Models documentation |
 
-### Key Dependencies
-The project uses:
-- **PyTorch** for deep learning with custom InceptionResNetV2 implementation
-- **SHAP** for model interpretability analysis
-- **nibabel** for NIfTI neuroimaging file handling
-- **scikit-learn** for preprocessing and metrics
-- **pandas/numpy** for data manipulation
+### `voxel/explainability/`
 
-## Core Architecture
+| File | Purpose |
+|------|---------|
+| `__init__.py` | Package exports |
+| `gradcam.py` | `GradCAM3D` wrapper (pytorch-grad-cam) — used by `explainability_demo.ipynb` |
+| `guided_backprop.py` | `GuidedBackpropagation3D`, `GuidedGradCAM3D` — used by demo |
+| `visualizations.py` | `visualize_3d_heatmap`, `save_heatmap_as_nifti`, `compare_explanations`, `create_montage` |
+| `utils.py` | `get_target_layer_for_model`, `list_available_layers`, `aggregate_heatmaps` |
+| `README.md` | Explainability documentation |
 
-### Three-Phase Workflow
-1. **Voxel-wise Perturbation Simulation**
-   - Calculates correlations between brain voxels and subject age using Spearman correlation
-   - Selects top 20% most correlated voxels for targeted perturbation
-   - Applies synthetic aging effects by modifying voxel intensities and subject ages
-   - Creates ground truth for interpretability validation
+### `voxel/utils/`
 
-2. **Deep Learning Training**
-   - Uses 2D slice-based approach: extracts slices from 3D RAVENS maps (z=40:141:2)
-   - Crops to brain-only regions: x[15:165], y[15:200]
-   - Trains InceptionResNetV2 for brain age regression with cross-validation
-   - Normalizes data per-slice and converts to 3-channel RGB format
+| File | Purpose |
+|------|---------|
+| `__init__.py` | Package init |
+| `brain_volume_processing.py` | NIfTI loading (`read_nifti_file`), volume cropping, path constants |
+| `correlation.py` | MUSE ROI loading, voxel-age Spearman correlation for simulation |
+| `plot_brain.py` | Placeholder (empty) |
 
-3. **SHAP Interpretability Analysis**
-   - Applies GradientExplainer to identify voxel-level contributions
-   - Compares SHAP importance maps with known perturbation locations
-   - Validates interpretability method effectiveness
+### `voxel/` (root-level legacy files)
 
-### Data Pipeline
-- **Input**: 3D RAVENS maps (brain tissue density maps) from ADNI/ADRC
-- **Processing**: Voxel-wise correlation analysis → selective perturbation → slice extraction
-- **Training**: Subject-level cross-validation on 2D slices
-- **Output**: Age predictions + voxel importance maps
+| File | Purpose |
+|------|---------|
+| `__init__.py` | Package init; re-exports `InceptionResnetV2`, `SimplifiedCNN`, `create_model` from `models.py` |
+| `models.py` | Legacy 2D InceptionResNetV2 and SimplifiedCNN (used by legacy notebooks) |
 
-### Model Architecture
-- **Base Model**: InceptionResNetV2 (modified from `inceptionresnetv2.py`)
-- **Input**: RGB brain slices (150 x 185 pixels)
-- **Output**: Single age prediction value
-- **Training**: MSE loss, Adam optimizer, batch normalization
+### `voxel/notebooks/` — Training
+
+| File | Purpose | Dataset |
+|------|---------|---------|
+| `train_simple_baseline.ipynb` | Simple FC/Conv baselines | full (1753) |
+| `train_resnet18_3d.ipynb` | 3D ResNet-18, 5-fold CV | full (1753) |
+| `train_densenet121_3d.ipynb` | 3D DenseNet-121, 5-fold CV | CN-only (1078) |
+| `train_efficientnet_3d.ipynb` | 3D EfficientNet-B0/B1/B2/B3, 5-fold CV | full (1753) |
+| `train_vit_3d.ipynb` | 3D ViT / Hybrid CNN-ViT, 5-fold CV | CN-only (1078) |
+
+### `voxel/notebooks/` — XAI (all use EfficientNet-B1 best fold, Captum, full dataset)
+
+| File | Method |
+|------|--------|
+| `xai_01_gradcam.ipynb` | GradCAM (`LayerGradCam`) |
+| `xai_02_guided_backprop.ipynb` | Guided Backpropagation (`GuidedBackprop`) |
+| `xai_03_guided_gradcam.ipynb` | Guided GradCAM (`GuidedGradCam`) |
+| `xai_04_grad_x_input.ipynb` | Gradient x Input |
+| `xai_05_smoothgrad.ipynb` | SmoothGrad |
+| `xai_06_integrated_gradients.ipynb` | Integrated Gradients |
+| `xai_07_lrp.ipynb` | Layer-wise Relevance Propagation |
+| `xai_08_occlusion.ipynb` | Occlusion Sensitivity |
+| `xai_09_kernel_shap.ipynb` | KernelSHAP |
+
+### `voxel/notebooks/` — Other
+
+| File | Purpose |
+|------|---------|
+| `explainability_demo.ipynb` | Full XAI demo (GradCAM, Guided BP, ensemble, batch, NIfTI export) |
+| `getting_started.ipynb` | Legacy data loading pipeline (2D slice approach) |
+| `complete_brainage_dlshap_real_data.ipynb` | Legacy real-data SHAP analysis |
+| `voxel_brainage_dlshap_simulation.ipynb` | Legacy simulation workflow |
+| `dl-model.ipynb` | Legacy DL model experiments |
+| `search_for_NPI.ipynb` | Utility: search datastore for NPI scores |
+| `scratch.ipynb` | Experimental/temporary |
+| `CONTINUOUS_MONITORING.md` | How training progress JSON export works |
+| `TRAINING_WITH_ONECYCLE_LR.md` | OneCycleLR scheduler configuration guide |
+
+### `voxel/job_scripts/`
+
+| File | Purpose |
+|------|---------|
+| `gpu_job.sh` | SLURM GPU template (tier1_gpu, account=ganesh_chand) |
+| `serial_job.sh` | SLURM CPU template (free partition) |
+
+### Root files
+
+| File | Purpose |
+|------|---------|
+| `main.py` | PyCharm placeholder (unused) |
+| `readme.md` | Project readme |
+| `RESEARCH_NOTES.md` | Legacy path references and workflow summary |
+
+## Legacy Code (`legacy/`)
+
+Contains the original 2D-slice InceptionResNetV2 workflow with three phases: voxel-wise perturbation simulation, 2D slice-based model training, and SHAP interpretability analysis. Key files: `simulation_perturbation.py`, `simulation_modelfitting.py`, `simulation_SHAP.py` and corresponding notebooks. `ExperimentalDataCode/` has production runs on real datasets. Pre-trained InceptionResNetV2 weights at `legacy/Taslim_work/huiyuans project/inceptionresnetv2_huggingface.pth`.
+
+## Important Server Locations
+
+### Project & Environment
+
+| Item | Path |
+|------|------|
+| Project on server | `/home/le.h/projects/remote_brainage_voxel/` |
+| Conda environment | `voxelshap-py312` (Python 3.12) |
+| GPU | Tesla V100S-PCIE-32GB (via SLURM) |
+
+### Data — Raw
+
+| Item | Path |
+|------|------|
+| ADNI metadata | `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/raw/ADNI/amyloid_analysis_data_info.csv` |
+| ADRC metadata | `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/raw/KnightADRC/ADRC_info_reformat.csv` |
+| ADNI RAVENS subjects | `/chandgrp/ADNI/AmyloidKA/data/Protocols/RAVENS` |
+| ADRC RAVENS subjects | `/chandgrp/KnightADRC/AmyloidKA/data/Protocols/RAVENS` |
+| Combined RAVENS maps | `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/` |
+
+### Data — Derived (preprocessed numpy arrays)
+
+Base path: `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/`
+
+| Item | Relative Path | Shape |
+|------|---------------|-------|
+| Full dataset volumes | `derived/X_original__full.npy` | (1753, 170, 208, 160) |
+| Full dataset ages | `derived/ages__full.npy` | (1753,) |
+| CN-only volumes | `derived/X_original__CN.npy` | (1078, 170, 208, 159) |
+| CN-only ages | `derived/ages__CN.npy` | (1078,) |
+
+### Reference Data
+
+| Item | Path |
+|------|------|
+| MUSE ROI labels | `/datastore1/chandgrp/NamHLe_projects/3_reference/MUSE_ROI.csv` |
+| ROI template | `/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii` |
+
+### Model Outputs
+
+Base path: `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/nn_models/`
+
+| Model | Directory | Notes |
+|-------|-----------|-------|
+| ResNet-18 | `resnet18_3d__fullCN_PT/` | MAE ~3.91y |
+| EfficientNet-B1 | `efficientnet_b1_3d__fullCN_PT/` | MAE ~3.96y, best fold 1 (3.57y) — used for XAI |
+| DenseNet-121 | `densenet121_3d__fullCN_PT/` | |
+| ViT Hybrid | `vit_hybrid_3d/` | |
+| Conv baseline | `conv_baseline__fullCN_PT/` | |
+
+### XAI Outputs
+
+| Item | Path |
+|------|------|
+| XAI demo outputs | `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/xai_demos/` |
+| Ensemble explanations | `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/explanations/efficientnet_b1/` |
+
+## Key Dependencies
+
+PyTorch, MONAI (DenseNet, EfficientNet, ViT), Captum (all XAI methods), nibabel, scikit-learn, pandas/numpy, matplotlib/seaborn, tqdm
 
 ## Development Workflow
 
-### Running Notebooks
-The primary development workflow uses Jupyter notebooks in `voxel/notebooks/`:
-- `getting_started.ipynb`: Initial data loading and preprocessing pipeline
-- `voxel_brainage_dlshap_simulation.ipynb`: Complete simulation workflow
-- `complete_brainage_dlshap_real_data.ipynb`: Real data analysis
-- `dl-model.ipynb`: Deep learning model experiments
-- `scratch.ipynb`: Experimental/temporary work
+- **Remote development**: PyCharm on client -> SSH to HPC server
+- **Code edits on client**, execution on server
+- All notebooks use `sys.path.insert(0, '/home/le.h/projects/remote_brainage_voxel/voxel/')`
+- SLURM job submission: `sbatch voxel/job_scripts/gpu_job.sh`
 
-Start Jupyter:
-```bash
-jupyter notebook
-```
+## Key Technical Details
 
-### HPC Job Submission
-For cluster computing, use SLURM job scripts in `voxel/job_scripts/`:
-- `gpu_job.sh`: GPU-enabled jobs (tier1_gpu partition, CUDA 10.2)
-- `serial_job.sh`: CPU-only jobs (free partition)
-
-Submit jobs:
-```bash
-sbatch voxel/job_scripts/gpu_job.sh
-sbatch voxel/job_scripts/serial_job.sh
-```
-
-### Key Configuration
-- **Cross-validation**: 2-fold or 10-fold (configurable)
-- **Perturbation**: Top 20% voxels by absolute correlation
-- **Slice selection**: Every 2nd slice from z=40-141
-- **Age modification**: 3-4x increase, 0.25-0.3x decrease for bidirectional effects
-
-### Data Requirements
-Real implementation requires:
-- **RAVENS maps**: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/` (pre-skull-stripped)
-- **ADNI metadata**: `/datastore1/wonglab/amyloid_pet_adni2_baseline/amyloid_analysis_data_info.csv`
-- **ADRC metadata**: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/ADRC_info_reformat.csv`
-- **MUSE ROI data**: `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/MUSE_ROI.csv`
-- **Subject lists**:
-  - ADNI RAVENS: `/chandgrp/ADNI/AmyloidKA/data/Protocols/RAVENS`
-  - ADRC RAVENS: `/chandgrp/KnightADRC/AmyloidKA/data/Protocols/RAVENS`
-
-### Model Weights
-Pre-trained InceptionResNetV2 weights expected at:
-`legacy/Taslim_work/huiyuans project/inceptionresnetv2_huggingface.pth`
-
-### Generated Files
-Simulation outputs are stored in `simulation_files/`:
-- `df_cn.csv`: Preprocessed cognitively normal subjects dataframe
-
-## Important Implementation Details
-
-### Data Preprocessing
-- **Subject filtering**: Filters for cognitively normal (CN) subjects from both datasets
-- **RAVENS maps**: Already skull-stripped; no additional preprocessing needed
-- **Volume shape**: All subjects standardized to (150, 185, 51) after cropping
-- **Slice extraction**: `read_nifti_file()` and `get_data()` handle NIfTI loading
-- **Subject ID normalization**: ADNI uses format "XXX_S_XXXX", ADRC uses numeric IDs
-
-### Voxel Perturbation Strategy
-- Enhances/reduces correlations based on voxel sign and subject group assignment
-- Adds noise to non-perturbed voxels to minimize spurious correlations
-- Creates synthetic ground truth for interpretability validation
-
-### Cross-validation Strategy
-- Subject-level splits to prevent data leakage
-- Converts subject indices to slice indices for 2D training
-- Maintains temporal/spatial independence
-
-### Memory Management
-- Uses incremental loading for large datasets
-- Employs GPU memory optimization for SHAP computations
-- Background data subsampling for computational efficiency
+- **Volume shape**: (170, 208, 160) full dataset, (170, 208, 159) CN-only
+- **Normalization**: Per-volume zero mean, unit variance (must match training)
+- **Cross-validation**: 5-fold with subject-level splits
+- **Scheduler**: OneCycleLR (30% warmup, cosine annealing)
+- **Mixed precision**: AMP enabled
+- **Early stopping**: Patience 18-25 depending on model
+- **XAI target layer** for EfficientNet-B1: `efficientnet._blocks.6`
+- **XAI notebooks** 01-09 all use Captum library
+- **Model checkpoints**: `fold_{i}/best_model_fold_{i}.pth` with keys `model_state_dict`, `epoch`, `val_mae`
 
 ## Common Pandas Settings
-The codebase uses these pandas configurations:
+
 ```python
 pd.options.mode.copy_on_write = True
 pd.set_option('display.max_columns', None)
-np.random.seed(14)
+np.random.seed(42)  # or 14 in legacy code
 ```
-
-The simulation framework enables controlled validation of deep learning interpretability methods in neuroimaging, providing ground truth for evaluating SHAP effectiveness in identifying age-related brain changes.

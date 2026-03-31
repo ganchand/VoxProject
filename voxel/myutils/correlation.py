@@ -5,7 +5,7 @@ from scipy.stats import spearmanr, pearsonr
 
 
 MUSE_ROI_PATH = '/datastore1/chandgrp/NamHLe_projects/3_reference/MUSE_ROI.csv'
-ROI_MAP_PATH = '/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii'
+ROI_MAP_PATH = '/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii.gz'
 
 def load_muse_roi_template(cropping_bounds):
     """Load MUSE ROI template to constrain perturbations to brain regions
