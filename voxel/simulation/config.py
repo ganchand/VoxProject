@@ -28,79 +28,81 @@ ROI_MAP_PATH: str = '/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.ni
 # =============================================================================
 # Literature-Based ROI Groups (region name patterns)
 # =============================================================================
-# These are matched against MUSE_ROI.csv 'Region' column (case-insensitive
+# These are matched against MUSE_ROI.csv 'Name' column (case-insensitive
 # substring match). Exact MUSE indices are resolved at runtime by
 # ``resolve_roi_indices()`` in perturbation.py.
+#
+# Format: Dict[str, int] mapping region name → direction
+#   -1 = shrink (atrophy — region loses volume with aging/disease)
+#   +1 = expand (e.g., ventricles, CSF spaces enlarge with aging)
 
-PATTERN_A_REGIONS: List[str] = [
-    # Temporal-dominant pattern (hippocampus, entorhinal, inferior temporal, amygdala, fusiform)
-    'hippocampus',
-    'entorhinal',
-    'inferior temporal',
-    'amygdala',
-    'fusiform',
-    'parahippocampal',
-    'temporal pole',
-]
+PATTERN_A_REGIONS: Dict[str, int] = {
+    # Clinical relevant — all shrink with disease: these are selected WM, GM
+    'Right Hippocampus': -1,
+    'Left Hippocampus': -1,
+    'Right Thalamus Proper': -1,
+    'Left Thalamus Proper': -1,
+    'frontal lobe WM right': -1,
+    'frontal lobe WM left': -1,
+    'occipital lobe WM right': -1,
+    'occipital lobe WM left': -1,
+    'parietal lobe WM right': -1,
+    'parietal lobe WM left': -1,
+    'temporal lobe WM right': -1,
+    'temporal lobe WM left': -1,
+    'fornix right': -1,
+    'fornix left': -1,
+    'anterior limb of internal capsule right': -1,
+    'anterior limb of internal capsule left': -1,
+    'posterior limb of internal capsule inc. cerebral peduncle right': -1,
+    'posterior limb of internal capsule inc. cerebral peduncle left': -1,
+    'Right AnG   angular gyrus': -1,
+    'Left AnG   angular gyrus': -1,
+    'Right Ent   entorhinal area': -1,
+    'Left Ent   entorhinal area': -1,
+    'Right MFC   medial frontal cortex': -1,
+    'Left MFC   medial frontal cortex': -1,
+    'Right MTG   middle temporal gyrus': -1,
+    'Left MTG   middle temporal gyrus': -1,
+    'Right PCgG  posterior cingulate gyrus': -1,
+    'Left PCgG  posterior cingulate gyrus': -1,
+    'Right PCu   precuneus': -1,
+    'Left PCu   precuneus': -1,
+    
+    # expanse with disease
+    '3rd Ventricle': 1,
+    '4th Ventricle': 1,
+    'CSF': 1,
+    'Right Inf Lat Vent': 1,
+    'Left Inf Lat Vent': 1,
+    'Right Lateral Ventricle': 1,
+    'Left Lateral Ventricle': 1,
+}
 
-PATTERN_B_REGIONS: List[str] = [
-    # Frontal-dominant pattern (prefrontal, anterior cingulate, orbitofrontal, insula)
-    'superior frontal',
-    'middle frontal',
-    'inferior frontal',
-    'anterior cingulate',
-    'orbitofrontal',
-    'insula',
-    'medial frontal',
-    'frontal pole',
-]
-
-PATTERN_C_REGIONS: List[str] = [
-    # Diffuse cortical pattern (widespread cortical ROIs at lower magnitude)
-    'frontal',
-    'temporal',
-    'parietal',
-    'occipital',
-    'cingulate',
-    'precuneus',
-    'cuneus',
-    'lingual',
-    'supramarginal',
-    'angular',
-    'postcentral',
-    'precentral',
-    'paracentral',
-    'lateral occipital',
-    'superior parietal',
-    'inferior parietal',
-    'insula',
-]
-
-PATTERN_D_REGIONS: List[str] = [
+PATTERN_D_REGIONS: Dict[str, int] = {
     # from Age-Net paper
-    'Right Thalamus Proper',
-    'Left SOG   superior occipital gyrus',
-    'Right PP    planum polare',
-    'Left PP    planum polare',
-    'Right PP    planum polare',
-    'Left PT    planum temporale',
-    'Right PT    planum temporale',
-    'Right PIns  posterior insula',
-    'Left Accumbens Area',
-    'anterior limb of internal capsule left',
-    'anterior limb of internal capsule right',
-]
+    'Right Thalamus Proper': -1,
+    'Left SOG   superior occipital gyrus': -1,
+    'Right PP    planum polare': -1,
+    'Left PP    planum polare': -1,
+    'Left PT    planum temporale': -1,
+    'Right PT    planum temporale': -1,
+    'Right PIns  posterior insula': -1,
+    'Left Accumbens Area': -1,
+    'anterior limb of internal capsule left': +1,
+    'anterior limb of internal capsule right': +1,
+}
 
 # =============================================================================
 # Perturbation Parameters
 # =============================================================================
 
 ATROPHY_RANGE: Tuple[float, float] = (0.05, 0.30)     # 5-30% intensity change per ROI
-AGE_DELTA_RANGE: Tuple[float, float] = (5.0, 15.0)     # years added, scaled by severity
+AGE_DELTA_RANGE: Tuple[float, float] = (1.0, 5.0)     # years added, scaled by severity
 CONFOUND_NOISE_STD: float = 0.02                        # noise sigma for non-perturbed voxels
 SEVERITY_RANGE: Tuple[float, float] = (0.0, 1.0)        # continuous severity per pseudo-PT subject
 CN_FRACTION: float = 0.50                               # fraction of subjects kept as real CN
-MAX_AGE: float = 95.0                                   # cap perturbed ages at this value
+MAX_AGE: float = 91.0                                   # cap perturbed ages at this value
 
 # Sensitivity analysis atrophy ranges
 SENSITIVITY_ATROPHY_RANGES: Dict[str, Tuple[float, float]] = {
@@ -131,14 +133,14 @@ N_ATTRIBUTION_SUBJECTS: int = 200   # subset for attribution generation
 
 XAI_METHODS: List[str] = [
     'gradcam',
-    'guided_backprop',
+    # 'guided_backprop',
     'guided_gradcam',
-    'grad_x_input',
-    'smoothgrad',
+    # 'grad_x_input',
+    # 'smoothgrad',
     'integrated_gradients',
-    'lrp',
-    'occlusion',
-    'kernel_shap',
+    # 'lrp',
+    # 'occlusion',
+    # 'kernel_shap',
 ]
 
 # =============================================================================
@@ -176,6 +178,6 @@ CROPPING_BOUNDS: Tuple[Tuple[int, int, int], Tuple[int, int, int]] = (
 # =============================================================================
 
 EXPERIMENT_NAMES: List[str] = [
-    'pattern_d_agenet',
+    'pattern_a',
     'data_driven',
 ]

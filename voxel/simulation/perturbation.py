@@ -24,77 +24,96 @@ from . import config
 
 def resolve_roi_indices(
     muse_df: pd.DataFrame,
-    region_patterns: List[str]
-) -> List[int]:
+    region_patterns: Dict[str, int]
+) -> Tuple[List[int], Dict[int, int]]:
     """
-    Resolve region name patterns to MUSE ROI indices.
+    Resolve region name patterns to MUSE ROI indices with direction signs.
 
-    Performs case-insensitive substring matching against the 'Region' column
+    Performs case-insensitive substring matching against the 'Name' column
     of the MUSE ROI DataFrame.
 
     Parameters
     ----------
     muse_df : pd.DataFrame
-        MUSE ROI metadata with columns 'Index' and 'Region'.
-    region_patterns : List[str]
-        List of region name substrings to match (case-insensitive).
+        MUSE ROI metadata with columns 'Index' and 'Name'.
+    region_patterns : Dict[str, int]
+        Mapping of region name substrings to direction sign.
+        -1 = shrink (atrophy), +1 = expand.
 
     Returns
     ----------
-    List[int]
-        Sorted list of unique MUSE ROI indices matching any pattern.
+    Tuple[List[int], Dict[int, int]]
+        - Sorted list of unique MUSE ROI indices matching any pattern.
+        - Dict mapping each matched ROI index to its direction sign.
 
     Examples
     ----------
-    >>> indices = resolve_roi_indices(muse_df, ['hippocampus', 'amygdala'])
-    >>> print(indices)  # e.g., [47, 48, 31, 32]
+    >>> indices, signs = resolve_roi_indices(muse_df, {'hippocampus': -1, 'ventricle': +1})
+    >>> print(indices)  # e.g., [4, 11, 47, 48]
+    >>> print(signs)    # e.g., {4: 1, 11: 1, 47: -1, 48: -1}
     """
+    import warnings
+
     matched_indices = []
+    index_to_sign: Dict[int, int] = {}
+    unmatched = []
     region_col = muse_df['Name'].str.lower()
 
-    for pattern in region_patterns:
+    for pattern, sign in region_patterns.items():
         pattern_lower = pattern.lower()
         mask = region_col.str.contains(pattern_lower, na=False)
         matched = muse_df.loc[mask, 'Index'].tolist()
-        matched_indices.extend(matched)
+        if not matched:
+            unmatched.append(pattern)
+        for idx in matched:
+            if idx > 0:
+                matched_indices.append(idx)
+                index_to_sign[idx] = sign
 
-    unique_indices = sorted(set(idx for idx in matched_indices if idx > 0))
-    return unique_indices
+    if unmatched:
+        warnings.warn(
+            f"{len(unmatched)}/{len(region_patterns)} pattern(s) not found "
+            f"in MUSE ROI table: {unmatched}"
+        )
+
+    unique_indices = sorted(set(matched_indices))
+    return unique_indices, index_to_sign
 
 
 def select_rois_literature(
     muse_df: pd.DataFrame,
     pattern_name: str
-) -> List[int]:
+) -> Tuple[List[int], Dict[int, int]]:
     """
     Select MUSE ROI indices for a named literature-based atrophy pattern.
 
     Parameters
     ----------
     muse_df : pd.DataFrame
-        MUSE ROI metadata with columns 'Index' and 'Region'.
+        MUSE ROI metadata with columns 'Index' and 'Name'.
     pattern_name : str
-        Pattern identifier: 'A' (temporal), 'B' (frontal), or 'C' (diffuse).
+        Pattern identifier: 'A' (temporal), 'D' (Age-Net), etc.
 
     Returns
     ----------
-    List[int]
-        Sorted list of MUSE ROI indices for the specified pattern.
+    Tuple[List[int], Dict[int, int]]
+        - Sorted list of MUSE ROI indices for the specified pattern.
+        - Dict mapping each ROI index to its direction sign
+          (-1 = shrink, +1 = expand).
 
     Raises
     ----------
     ValueError
-        If pattern_name is not one of 'A', 'B', 'C'.
+        If pattern_name is not recognized.
 
     Examples
     ----------
-    >>> temporal_rois = select_rois_literature(muse_df, 'A')
-    >>> print(f"Pattern A: {len(temporal_rois)} ROIs")
+    >>> rois, signs = select_rois_literature(muse_df, 'D')
+    >>> print(f"Pattern D: {len(rois)} ROIs, {sum(1 for s in signs.values() if s==-1)} shrink, "
+    ...       f"{sum(1 for s in signs.values() if s==+1)} expand")
     """
     pattern_map = {
         'A': config.PATTERN_A_REGIONS,
-        'B': config.PATTERN_B_REGIONS,
-        'C': config.PATTERN_C_REGIONS,
         'D': config.PATTERN_D_REGIONS,
     }
 
@@ -106,9 +125,13 @@ def select_rois_literature(
         )
 
     region_patterns = pattern_map[pattern_name_upper]
-    indices = resolve_roi_indices(muse_df, region_patterns)
-    print(f"Pattern {pattern_name_upper}: matched {len(indices)} ROIs")
-    return indices
+    indices, signs = resolve_roi_indices(muse_df, region_patterns)
+
+    n_shrink = sum(1 for s in signs.values() if s == -1)
+    n_expand = sum(1 for s in signs.values() if s == +1)
+    print(f"Pattern {pattern_name_upper}: matched {len(indices)} ROIs "
+          f"({n_shrink} shrink, {n_expand} expand)")
+    return indices, signs
 
 
 def select_rois_data_driven(
@@ -585,54 +608,25 @@ def run_all_perturbation_experiments(
     """
     experiments = {}
 
-    # # --- Experiment 1: Pattern A (temporal) ---
-    # print("\n" + "=" * 60)
-    # print("Experiment 1: Pattern A — Temporal-dominant")
-    # print("=" * 60)
-    # rois_a = select_rois_literature(muse_df, 'A')
-    # experiments['pattern_a_temporal'] = apply_roi_perturbation(
-    #     X_data, ages, template_data, rois_a,
-    #     random_state=random_state,
-    # )
-    # 
-    # # --- Experiment 2: Pattern B (frontal) ---
-    # print("\n" + "=" * 60)
-    # print("Experiment 2: Pattern B — Frontal-dominant")
-    # print("=" * 60)
-    # rois_b = select_rois_literature(muse_df, 'B')
-    # experiments['pattern_b_frontal'] = apply_roi_perturbation(
-    #     X_data, ages, template_data, rois_b,
-    #     random_state=random_state + 1,
-    # )
-    # 
-    # # --- Experiment 3: Pattern C (diffuse) ---
-    # print("\n" + "=" * 60)
-    # print("Experiment 3: Pattern C — Diffuse cortical")
-    # print("=" * 60)
-    # rois_c = select_rois_literature(muse_df, 'C')
-    # experiments['pattern_c_diffuse'] = apply_roi_perturbation(
-    #     X_data, ages, template_data, rois_c,
-    #     random_state=random_state + 2,
-    # )
-
     t_total = time.time()
 
-    # --- Experiment 4: Pattern D (age correlation) ---
+    # --- Experiment 1: Pattern A (AD atrophy) ---
     print("\n" + "=" * 60)
-    print("Experiment 4: Pattern D — Age-Net regions")
+    print("Experiment 1: Pattern A — Clinically relevant AD atrophy regions")
     print("=" * 60)
     t_exp = time.time()
-    rois_d = select_rois_literature(muse_df, 'D')
+    rois_d, signs_d = select_rois_literature(muse_df, 'D')
     experiments['pattern_d_agenet'] = apply_roi_perturbation(
         X_data, ages, template_data, rois_d,
+        roi_correlation_signs=signs_d,
         perturb_both_directions=perturb_both_directions,
         random_state=random_state + 2,
     )
     print(f"  Experiment 4 finished in {time.time() - t_exp:.1f}s")
 
-    # --- Experiment 5: Data-driven ---
+    # --- Experiment 2: Data-driven ---
     print("\n" + "=" * 60)
-    print("Experiment 5: Data-driven ROI selection")
+    print("Experiment 2: Data-driven ROI selection")
     print("=" * 60)
     t_exp = time.time()
     rois_dd, signs_dd = select_rois_data_driven(
@@ -646,18 +640,7 @@ def run_all_perturbation_experiments(
         perturb_both_directions=perturb_both_directions,
         random_state=random_state + 3,
     )
-    print(f"  Experiment 5 finished in {time.time() - t_exp:.1f}s")
-
-    # # --- Experiment 6: Graded severity on Pattern A ---
-    # print("\n" + "=" * 60)
-    # print("Experiment 6: Graded severity — Pattern A")
-    # print("=" * 60)
-    # # Same ROIs as Pattern A, same perturbation — used for
-    # # explicit severity-attribution correlation analysis
-    # experiments['graded_severity_a'] = apply_roi_perturbation(
-    #     X_data, ages, template_data, rois_a,
-    #     random_state=random_state + 4,
-    # )
+    print(f"  Experiment 2 finished in {time.time() - t_exp:.1f}s")
 
     total_elapsed = time.time() - t_total
     print("\n" + "=" * 60)
