@@ -99,6 +99,195 @@ def plot_signed_ground_truth_mask(
     plt.show()
 
 
+def plot_roi_index_mask(
+    template_data: np.ndarray,
+    target_roi_indices: List[int],
+    muse_df: Optional[pd.DataFrame] = None,
+    title: Optional[str] = None,
+    figsize: Tuple[float, float] = (18, 5),
+) -> None:
+    """
+    Plot ground truth mask color-coded by ROI index.
+
+    Each ROI is assigned a distinct color drawn from a qualitative colormap
+    so individual regions are visually distinguishable. Background (non-target
+    voxels) is transparent.
+
+    Parameters
+    ----------
+    template_data : np.ndarray
+        ROI template volume, shape (H, W, D), with integer ROI labels.
+    target_roi_indices : List[int]
+        MUSE ROI indices to include in the mask.
+    muse_df : pd.DataFrame, optional
+        MUSE ROI metadata with columns 'Index' and 'Name'. When provided,
+        ROI names are shown in the colorbar tick labels.
+    title : str, optional
+        Figure title. Defaults to 'Ground Truth Mask (color = ROI index)'.
+    figsize : Tuple[float, float], optional
+        Figure size in inches (default: (18, 5)).
+
+    Examples
+    ----------
+    >>> plot_roi_index_mask(template_data, experiment['target_roi_indices'],
+    ...                     muse_df=muse_df)
+    """
+    n_rois = len(target_roi_indices)
+
+    # Assign each ROI a unique integer rank (1..n_rois) for colormap indexing
+    roi_rank = {roi_idx: rank for rank, roi_idx in enumerate(target_roi_indices, start=1)}
+
+    # Build rank-coded mask: 0 = background, 1..n_rois = ROI rank
+    rank_mask = np.zeros(template_data.shape, dtype=np.float32)
+    for roi_idx in target_roi_indices:
+        rank_mask[template_data == float(roi_idx)] = float(roi_rank[roi_idx])
+
+    # Qualitative colormap with enough distinct colors
+    base_cmap = plt.get_cmap('tab20' if n_rois <= 20 else 'hsv')
+    colors = [base_cmap(i / max(n_rois - 1, 1)) for i in range(n_rois)]
+    # Prepend transparent black for background (rank 0)
+    cmap = mcolors.ListedColormap(['black'] + colors)
+    norm = mcolors.BoundaryNorm(boundaries=np.arange(-0.5, n_rois + 1.5), ncolors=n_rois + 1)
+
+    # Reserve space on the right for the colorbar
+    fig, axes = plt.subplots(1, 3, figsize=figsize)
+    fig.subplots_adjust(right=0.78)
+    cbar_ax = fig.add_axes([0.80, 0.10, 0.02, 0.80])  # [left, bottom, width, height]
+
+    view_names = ['Sagittal', 'Coronal', 'Axial']
+    mid_slices = [s // 2 for s in rank_mask.shape]
+
+    for col, (view_name, mid) in enumerate(zip(view_names, mid_slices)):
+        ax = axes[col]
+        if col == 0:
+            slice_data = rank_mask[mid, :, :]
+        elif col == 1:
+            slice_data = rank_mask[:, mid, :]
+        else:
+            slice_data = rank_mask[:, :, mid]
+
+        # Show non-zero voxels only (mask background)
+        masked_slice = np.ma.masked_where(slice_data == 0, slice_data)
+        ax.imshow(np.zeros_like(slice_data.T), cmap='gray', origin='lower', vmin=0, vmax=1)
+        im = ax.imshow(masked_slice.T, cmap=cmap, norm=norm, origin='lower')
+        ax.set_title(f'{view_name} (slice {mid})')
+        ax.axis('off')
+
+    # Colorbar placed in dedicated axes on the right
+    cbar = fig.colorbar(im, cax=cbar_ax, ticks=list(range(1, n_rois + 1)))
+    if muse_df is not None:
+        idx_to_name = dict(zip(muse_df['Index'], muse_df['Name']))
+        tick_labels = [
+            f'{roi_idx}: {idx_to_name.get(roi_idx, "?")[:20]}'
+            for roi_idx in target_roi_indices
+        ]
+    else:
+        tick_labels = [str(roi_idx) for roi_idx in target_roi_indices]
+    cbar.set_ticklabels(tick_labels, fontsize=6)
+
+    suptitle = title or 'Ground Truth Mask (color = ROI index)'
+    fig.suptitle(f'{suptitle}\n{n_rois} ROIs', fontsize=13, fontweight='bold')
+    plt.show()
+
+
+def plot_roi_index_mask_coronal(
+    template_data: np.ndarray,
+    target_roi_indices: List[int],
+    muse_df: Optional[pd.DataFrame] = None,
+    title: Optional[str] = None,
+    slice_size: float = 2.0,
+) -> None:
+    """
+    Plot ground truth mask (coronal view) color-coded by ROI index.
+
+    Displays every coronal slice that contains at least one target ROI voxel,
+    arranged in a grid of 4 columns. Each ROI is drawn in a distinct color;
+    background voxels are masked out. A colorbar on the right lists each ROI
+    index and name.
+
+    Parameters
+    ----------
+    template_data : np.ndarray
+        ROI template volume, shape (H, W, D), with integer ROI labels.
+    target_roi_indices : List[int]
+        MUSE ROI indices to include in the mask.
+    muse_df : pd.DataFrame, optional
+        MUSE ROI metadata with columns 'Index' and 'Name'. When provided,
+        ROI names are shown in the colorbar tick labels.
+    title : str, optional
+        Figure title. Defaults to 'Ground Truth Mask — Coronal (color = ROI index)'.
+    slice_size : float, optional
+        Width and height of each subplot cell in inches (default: 2.0).
+
+    Examples
+    ----------
+    >>> plot_roi_index_mask_coronal(template_data, experiment['target_roi_indices'],
+    ...                             muse_df=muse_df)
+    """
+    n_rois = len(target_roi_indices)
+
+    # Assign each ROI a unique integer rank (1..n_rois) for colormap indexing
+    roi_rank = {roi_idx: rank for rank, roi_idx in enumerate(target_roi_indices, start=1)}
+
+    # Build rank-coded mask: 0 = background, 1..n_rois = ROI rank
+    rank_mask = np.zeros(template_data.shape, dtype=np.float32)
+    for roi_idx in target_roi_indices:
+        rank_mask[template_data == float(roi_idx)] = float(roi_rank[roi_idx])
+
+    # Qualitative colormap
+    base_cmap = plt.get_cmap('tab20' if n_rois <= 20 else 'hsv')
+    colors = [base_cmap(i / max(n_rois - 1, 1)) for i in range(n_rois)]
+    cmap = mcolors.ListedColormap(['black'] + colors)
+    norm = mcolors.BoundaryNorm(boundaries=np.arange(-0.5, n_rois + 1.5), ncolors=n_rois + 1)
+
+    # Collect non-empty coronal slices (dim 1)
+    slices: List[Tuple[int, np.ndarray]] = []
+    for s in range(rank_mask.shape[1]):
+        sl = rank_mask[:, s, :]
+        if sl.any():
+            slices.append((s, sl))
+
+    ncols = 4
+    nrows = (len(slices) + ncols - 1) // ncols
+
+    fig = plt.figure(figsize=(slice_size * ncols + 2.5, slice_size * nrows))
+    gs = fig.add_gridspec(nrows, ncols + 1, width_ratios=[1] * ncols + [0.12],
+                          hspace=0.05, wspace=0.05)
+
+    im = None
+    for idx, (s_idx, sl) in enumerate(slices):
+        row, col = divmod(idx, ncols)
+        ax = fig.add_subplot(gs[row, col])
+        masked_sl = np.ma.masked_where(sl == 0, sl)
+        ax.imshow(np.zeros_like(sl.T), cmap='gray', origin='lower', vmin=0, vmax=1)
+        im = ax.imshow(masked_sl.T, cmap=cmap, norm=norm, origin='lower')
+        ax.set_title(f'Cor {s_idx}', fontsize=7, pad=2)
+        ax.axis('off')
+
+    # Hide unused cells in the last row
+    for idx in range(len(slices), nrows * ncols):
+        row, col = divmod(idx, ncols)
+        fig.add_subplot(gs[row, col]).axis('off')
+
+    # Colorbar in rightmost column spanning all rows
+    cbar_ax = fig.add_subplot(gs[:, ncols])
+    cbar = fig.colorbar(im, cax=cbar_ax, ticks=list(range(1, n_rois + 1)))
+    if muse_df is not None:
+        idx_to_name = dict(zip(muse_df['Index'], muse_df['Name']))
+        tick_labels = [
+            f'{roi_idx}: {idx_to_name.get(roi_idx, "?")[:22]}'
+            for roi_idx in target_roi_indices
+        ]
+    else:
+        tick_labels = [str(roi_idx) for roi_idx in target_roi_indices]
+    cbar.set_ticklabels(tick_labels, fontsize=6)
+
+    suptitle = title or 'Ground Truth Mask — Coronal (color = ROI index)'
+    fig.suptitle(f'{suptitle} — {n_rois} ROIs, {len(slices)} slices',
+                 fontsize=12, fontweight='bold', y=1.01)
+    plt.show()
+
+
 def plot_roi_age_correlations(
     X_data: np.ndarray,
     ages: np.ndarray,
@@ -195,10 +384,16 @@ def plot_roi_age_correlations(
         ax.scatter(volumes_norm, ages_norm, s=12, alpha=0.4, color=color,
                    edgecolors='none')
 
+        # # Linear regression line
+        # slope, intercept = np.polyfit(volumes_norm, ages_norm, 1)
+        # x_fit = np.linspace(0, 1, 100)
+        # ax.plot(x_fit, slope * x_fit + intercept, color=color,
+        #         linewidth=1.5, alpha=0.8, label='regression')
+
         # Perfect correlation diagonal
         if sign == -1:
             ax.plot([0, 1], [1, 0], 'k--', linewidth=1, alpha=0.5,
-                    label='perfect r=−1')
+                    label='perfect r=-1')
         else:
             ax.plot([0, 1], [0, 1], 'k--', linewidth=1, alpha=0.5,
                     label='perfect r=+1')
@@ -228,7 +423,7 @@ def plot_roi_age_correlations(
         'ROI Volume vs Age Correlation\n'
         'Red = shrink, Blue = expand, Dashed = perfect correlation'
     )
-    fig.suptitle(suptitle, fontsize=11, fontweight='bold')
+    fig.suptitle(suptitle, fontsize=11, fontweight='bold', y=1.02)
     plt.tight_layout()
     plt.show()
 
@@ -375,6 +570,6 @@ def plot_roi_age_correlations_two_groups(
         'ROI Volume vs Age (Two Groups)\n'
         'Blue = CN, Red = Pseudo-PT, Dashed = perfect correlation'
     )
-    fig.suptitle(suptitle, fontsize=11, fontweight='bold')
+    fig.suptitle(suptitle, fontsize=11, fontweight='bold', y=1.02)
     plt.tight_layout()
     plt.show()

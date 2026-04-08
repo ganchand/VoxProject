@@ -13,7 +13,7 @@ import torch.nn.functional as F
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from . import config
+from .configs import config
 
 
 def normalize_volume(volume: np.ndarray) -> np.ndarray:
@@ -252,6 +252,7 @@ def generate_attributions_single_method(
 def generate_all_attributions(
     experiment_name: str,
     method_names: Optional[List[str]] = None,
+    target_layers: Optional[List[str]] = None,
     n_subjects: int = config.N_ATTRIBUTION_SUBJECTS,
     results_dir: Optional[str] = None,
     device: str = 'cuda',
@@ -271,6 +272,12 @@ def generate_all_attributions(
         Name of the experiment (must have trained models and saved data).
     method_names : List[str], optional
         XAI methods to run. If None, uses all 9 methods from config.
+    target_layers : List[str], optional
+        Target layer names for layer-dependent methods (gradcam,
+        guided_gradcam). One attribution map is produced per (method, layer)
+        combination, keyed as ``f"{method}__{layer}"``. Layer-independent
+        methods are computed once and keyed by method name only.
+        If None, uses ``[config.XAI_TARGET_LAYER]``.
     n_subjects : int, optional
         Number of subjects for attribution (default: 200).
     results_dir : str, optional
@@ -300,6 +307,11 @@ def generate_all_attributions(
 
     if method_names is None:
         method_names = config.XAI_METHODS.copy()
+
+    if target_layers is None:
+        target_layers = [config.XAI_TARGET_LAYER]
+
+    layer_dependent_methods = {'gradcam', 'guided_gradcam'}
 
     if results_dir is None:
         results_dir = config.RESULTS_BASE
@@ -334,8 +346,18 @@ def generate_all_attributions(
     # Generate attributions for each method
     group_attributions = {}
 
+    # Build (method, layer) job list — layer-independent methods run once
+    jobs: List[Tuple[str, Optional[str]]] = []
     for method_name in method_names:
-        print(f"\n--- {method_name} ---")
+        if method_name in layer_dependent_methods:
+            for layer in target_layers:
+                jobs.append((method_name, layer))
+        else:
+            jobs.append((method_name, None))
+
+    for method_name, layer in jobs:
+        job_key = f"{method_name}__{layer}" if layer is not None else method_name
+        print(f"\n--- {job_key} ---")
         subject_heatmaps = []
 
         for idx_count, subj_idx in enumerate(selected_indices):
@@ -350,6 +372,7 @@ def generate_all_attributions(
                     method_name=method_name,
                     input_tensor=input_tensor,
                     device=device,
+                    target_layer_name=layer if layer is not None else config.XAI_TARGET_LAYER,
                 )
             subject_heatmaps.append(heatmap)
 
@@ -367,14 +390,14 @@ def generate_all_attributions(
         gmin, gmax = group_map.min(), group_map.max()
         group_map = (group_map - gmin) / (gmax - gmin + 1e-8)
 
-        group_attributions[method_name] = group_map
+        group_attributions[job_key] = group_map
 
         if save_nifti:
             from explainability.visualizations import save_heatmap_as_nifti
-            nifti_path = str(attr_dir / f'{method_name}_group.nii.gz')
+            nifti_path = str(attr_dir / f'{job_key}_group.nii.gz')
             save_heatmap_as_nifti(group_map, nifti_path)
 
-        print(f"  ✅ {method_name}: group map computed "
+        print(f"  ✅ {job_key}: group map computed "
               f"(mean={group_map.mean():.4f}, max={group_map.max():.4f})")
 
     # Save all group attributions as numpy

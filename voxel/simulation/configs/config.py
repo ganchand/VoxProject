@@ -79,6 +79,50 @@ PATTERN_A_REGIONS: Dict[str, int] = {
     'Left Lateral Ventricle': 1,
 }
 
+PATTERN_B_REGIONS: Dict[str, int] = {
+    # Clinical relevant — all shrink with disease: these are selected WM, GM
+    # more selective, don't include Frontal Lobe WM because it's BIGGGG
+    'Right Hippocampus': -1,
+    'Left Hippocampus': -1,
+    # 'Right Thalamus Proper': -1,
+    # 'Left Thalamus Proper': -1,
+    # 'frontal lobe WM right': -1,
+    # 'frontal lobe WM left': -1,
+    # 'occipital lobe WM right': -1,
+    # 'occipital lobe WM left': -1,
+    # 'parietal lobe WM right': -1,
+    # 'parietal lobe WM left': -1,
+    'temporal lobe WM right': -1,
+    'temporal lobe WM left': -1,
+    # 'fornix right': -1,
+    # 'fornix left': -1,
+    # 'anterior limb of internal capsule right': -1,
+    # 'anterior limb of internal capsule left': -1,
+    # 'posterior limb of internal capsule inc. cerebral peduncle right': -1,
+    # 'posterior limb of internal capsule inc. cerebral peduncle left': -1,
+    'Right AnG   angular gyrus': -1,
+    'Left AnG   angular gyrus': -1,
+    'Right Ent   entorhinal area': -1,
+    'Left Ent   entorhinal area': -1,
+    'Right MFC   medial frontal cortex': -1,
+    'Left MFC   medial frontal cortex': -1,
+    # 'Right MTG   middle temporal gyrus': -1,
+    # 'Left MTG   middle temporal gyrus': -1,
+    'Right PCgG  posterior cingulate gyrus': -1,
+    'Left PCgG  posterior cingulate gyrus': -1,
+    # 'Right PCu   precuneus': -1,
+    # 'Left PCu   precuneus': -1,
+
+    # expanse with disease
+    # '3rd Ventricle': 1,
+    # '4th Ventricle': 1,
+    # 'CSF': 1,
+    'Right Inf Lat Vent': 1,
+    'Left Inf Lat Vent': 1,
+    'Right Lateral Ventricle': 1,
+    'Left Lateral Ventricle': 1,
+}
+
 PATTERN_D_REGIONS: Dict[str, int] = {
     # from Age-Net paper
     'Right Thalamus Proper': -1,
@@ -97,12 +141,9 @@ PATTERN_D_REGIONS: Dict[str, int] = {
 # Perturbation Parameters
 # =============================================================================
 
-ATROPHY_RANGE: Tuple[float, float] = (0.05, 0.30)     # 5-30% intensity change per ROI
-AGE_DELTA_RANGE: Tuple[float, float] = (1.0, 5.0)     # years added, scaled by severity
-CONFOUND_NOISE_STD: float = 0.02                        # noise sigma for non-perturbed voxels
-SEVERITY_RANGE: Tuple[float, float] = (0.0, 1.0)        # continuous severity per pseudo-PT subject
+ATROPHY_RANGE: Tuple[float, float] = (0.10, 0.40)     # 5-30% intensity change per ROI
+SEVERITY_NOISE_STD: float = 0.05                        # Gaussian noise on age-derived severity
 CN_FRACTION: float = 0.50                               # fraction of subjects kept as real CN
-MAX_AGE: float = 91.0                                   # cap perturbed ages at this value
 
 # Sensitivity analysis atrophy ranges
 SENSITIVITY_ATROPHY_RANGES: Dict[str, Tuple[float, float]] = {
@@ -128,7 +169,8 @@ NUM_WORKERS: int = 4
 # XAI Parameters
 # =============================================================================
 
-XAI_TARGET_LAYER: str = 'efficientnet._blocks.6'
+# XAI_TARGET_LAYER: str = 'efficientnet._blocks.6'
+XAI_TARGET_LAYER: str = 'efficientnet._conv_head'
 N_ATTRIBUTION_SUBJECTS: int = 200   # subset for attribution generation
 
 XAI_METHODS: List[str] = [
@@ -136,9 +178,9 @@ XAI_METHODS: List[str] = [
     # 'guided_backprop',
     'guided_gradcam',
     # 'grad_x_input',
-    # 'smoothgrad',
+    'smoothgrad',
     'integrated_gradients',
-    # 'lrp',
+    'lrp',
     # 'occlusion',
     # 'kernel_shap',
 ]

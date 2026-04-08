@@ -15,11 +15,10 @@ import time
 
 import numpy as np
 import pandas as pd
-import nibabel as nib
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from . import config
+from .configs import config
 
 
 def resolve_roi_indices(
@@ -114,6 +113,7 @@ def select_rois_literature(
     """
     pattern_map = {
         'A': config.PATTERN_A_REGIONS,
+        'B': config.PATTERN_B_REGIONS,
         'D': config.PATTERN_D_REGIONS,
     }
 
@@ -333,23 +333,22 @@ def apply_roi_perturbation(
     ages: np.ndarray,
     template_data: np.ndarray,
     target_roi_indices: List[int],
-    roi_correlation_signs: Optional[Dict[int, int]] = None,
-    perturb_both_directions: bool = True,
-    atrophy_range: Tuple[float, float] = config.ATROPHY_RANGE,
-    age_delta_range: Tuple[float, float] = config.AGE_DELTA_RANGE,
-    confound_noise_std: float = config.CONFOUND_NOISE_STD,
-    cn_fraction: float = config.CN_FRACTION,
-    max_age: float = config.MAX_AGE,
-    random_state: int = config.RANDOM_SEED
+    roi_correlation_signs: Optional[Dict[int, int]],
+    perturb_both_directions: bool,
+    atrophy_range: Tuple[float, float],
+    severity_noise_std: float,
+    severity_min: float,
+    cn_fraction: float,
+    random_state: int
 ) -> Dict:
     """
     Create a semi-synthetic dataset: 50% real CN + 50% pseudo-patients.
 
-    Splits input subjects into two halves. 
-    1) The first half stays as real CN (unchanged volumes and ages). 
-    2) The second half becomes pseudo-patients
-    with direction-aware perturbation simulating accelerated aging and
-    age labels shifted up proportionally (capped at ``max_age``).
+    Splits input subjects into two halves.
+    1) The first half stays as real CN (unchanged volumes and ages).
+    2) The second half becomes pseudo-patients with direction-aware
+    perturbation where severity is derived from the subject's age
+    (older → more perturbation). Age labels are NOT modified.
 
     Parameters
     ----------
@@ -373,14 +372,13 @@ def apply_roi_perturbation(
         correlated ones.
     atrophy_range : Tuple[float, float], optional
         Min and max perturbation magnitude per ROI (default: (0.05, 0.30)).
-    age_delta_range : Tuple[float, float], optional
-        Min and max age increase in years for pseudo-PTs (default: (5.0, 15.0)).
-    confound_noise_std : float, optional
-        Std of Gaussian noise added to non-perturbed voxels (default: 0.02).
+    severity_noise_std : float, optional
+        Std of Gaussian noise added to age-derived severity scores
+        for realism (default: 0.05).
+    severity_min : Tuple[float, float], optional
+        Min severity. This will be used to fit severity to (min, 1)
     cn_fraction : float, optional
         Fraction of subjects kept as real CN (default: 0.50).
-    max_age : float, optional
-        Maximum allowed age after perturbation (default: 95.0).
     random_state : int, optional
         Random seed for reproducibility (default: 42).
 
@@ -389,11 +387,12 @@ def apply_roi_perturbation(
     Dict
         Dictionary with keys:
         - 'X_combined' : np.ndarray, shape (N, H, W, D) — combined CN + pseudo-PT
-        - 'ages_combined' : np.ndarray, shape (N,) — CN unchanged, PT shifted
+        - 'ages_combined' : np.ndarray, shape (N,) — original ages (unchanged)
         - 'ground_truth_mask' : np.ndarray, shape (H, W, D) — perturbed region mask
         - 'labels' : np.ndarray, shape (N,) — 0 = CN, 1 = pseudo-PT
         - 'cn_indices' : np.ndarray — indices into combined array for CN subjects
         - 'pt_indices' : np.ndarray — indices into combined array for pseudo-PT subjects
+        - 'pt_orig_indices' : np.ndarray — indices into original X_data for pseudo-PT subjects
         - 'severity_scores' : np.ndarray, shape (N,) — 0 for CN, >0 for PT
         - 'roi_atrophy_config' : Dict[int, float] — ROI index -> perturbation magnitude
         - 'roi_correlation_signs' : Dict[int, int] — ROI index -> direction (+1/-1)
@@ -401,14 +400,15 @@ def apply_roi_perturbation(
 
     Notes
     ----------
-    Perturbation formula for pseudo-PT subject i, ROI r:
-        If sign_r == -1 (shrinks with age):
-            X[i, roi_r] = X_orig[i, roi_r] * (1 - magnitude_r * severity_i)
-        If sign_r == +1 (expands with age):
-            X[i, roi_r] = X_orig[i, roi_r] * (1 + magnitude_r * severity_i)
+    Severity is derived from age (older subjects → higher severity):
+        severity_i = (age_i - age_min) / (age_max - age_min) + noise
 
-    Age shift formula for pseudo-PT subject i:
-        age[i] = min(age_orig[i] + severity_i * delta_i, max_age)
+    Perturbation formula for pseudo-PT subject i, ROI r:
+        X[i, roi_r] = X_orig[i, roi_r] * (1 + sign_r * magnitude_r * severity_i)
+
+    Age labels are NOT modified — the perturbation amplifies the natural
+    age-volume relationship in targeted ROIs, making them more predictive
+    of age than non-perturbed regions.
     """
     rng = np.random.RandomState(random_state)
     n_subjects = X_data.shape[0]
@@ -420,11 +420,14 @@ def apply_roi_perturbation(
     # --- Split into CN and pseudo-PT ---
     n_cn = int(n_subjects * cn_fraction)
     n_pt = n_subjects - n_cn
+    
+    print("Shuffling subjects and selecting pseudo-PT ID...")
 
     all_indices = rng.permutation(n_subjects)
     cn_orig_indices = all_indices[:n_cn]
     pt_orig_indices = all_indices[n_cn:]
 
+    print("Preparing data for simulation...")
     X_cn = X_data[cn_orig_indices].copy().astype(np.float32)
     ages_cn = ages[cn_orig_indices].copy().astype(np.float32)
     X_pt = X_data[pt_orig_indices].copy().astype(np.float32)
@@ -451,20 +454,17 @@ def apply_roi_perturbation(
     for roi_idx in target_roi_indices:
         mag = rng.uniform(atrophy_range[0], atrophy_range[1])
         roi_atrophy_config[roi_idx] = mag
+    print(f"Distribution of perturbation magnitudes among selected ROIs is: {sorted(roi_atrophy_config.values())}")
 
-    # --- Sample per-PT severity scores ---
-    severity_pt = rng.uniform(
-        config.SEVERITY_RANGE[0],
-        config.SEVERITY_RANGE[1],
-        size=n_pt,
-    )
+    # --- Derive per-PT severity from age (older → more severe) ---
+    age_min_pt, age_max_pt = float(ages_pt.min()), float(ages_pt.max())
+    severity_pt = (ages_pt - age_min_pt) / (age_max_pt - age_min_pt + 1e-8)
+    severity_pt += rng.normal(0, severity_noise_std, size=n_pt)
+    severity_pt = severity_min + (1-severity_min) * severity_pt
 
-    # --- Sample per-PT age deltas ---
-    age_deltas = rng.uniform(
-        age_delta_range[0],
-        age_delta_range[1],
-        size=n_pt,
-    )
+    print(f"Severity (age-derived): min={severity_pt.min():.3f}, "
+          f"max={severity_pt.max():.3f}, mean={severity_pt.mean():.3f}")
+    print(f"Distribution of severity index among perturbed subjects is: {sorted(float(x) for x in severity_pt)}")
 
     # --- Apply direction-aware perturbation to pseudo-PTs ---
     n_rois = len(roi_atrophy_config)
@@ -477,36 +477,27 @@ def apply_roi_perturbation(
         if not roi_mask.any():
             continue
 
-        sign = roi_correlation_signs.get(roi_idx, -1)
+        sign = int(roi_correlation_signs.get(roi_idx, -1))
 
         for i in range(n_pt):
-            if sign == -1:
-                # Region shrinks with age → shrink further
-                scale_factor = 1.0 - mag * severity_pt[i]
-            else:
-                # Region expands with age → expand further
-                scale_factor = 1.0 + mag * severity_pt[i]
+            if sign != -1 and sign != 1:
+                raise ValueError("signs must be either 1 or -1, please edit your config.")
+            scale_factor = 1.0 + sign * mag * severity_pt[i]
+            # if sign == -1:
+            #     # Region shrinks with age → shrink further
+            #     scale_factor = 1.0 - mag * severity_pt[i]
+            # else:
+            #     # Region expands with age → expand further
+            #     scale_factor = 1.0 + mag * severity_pt[i]
             X_pt[i][roi_mask] *= scale_factor
 
         if roi_count % 10 == 0 or roi_count == n_rois:
             elapsed = time.time() - t_perturb
             print(f"  ROI {roi_count}/{n_rois} done ({elapsed:.1f}s)")
 
-    # --- Add confounding noise to non-perturbed voxels in pseudo-PTs ---
-    non_perturbed_mask = ground_truth_mask == 0
-    for i in range(n_pt):
-        noise = rng.normal(0, confound_noise_std, size=X_pt[i].shape)
-        X_pt[i][non_perturbed_mask] += noise[non_perturbed_mask].astype(np.float32)
-
-    # --- Shift ages for pseudo-PTs (capped at max_age) ---
-    ages_pt_shifted = np.minimum(
-        ages_pt + severity_pt * age_deltas,
-        max_age,
-    )
-
-    # --- Combine CN + pseudo-PT ---
+    # --- Combine CN + pseudo-PT (ages unchanged) ---
     X_combined = np.concatenate([X_cn, X_pt], axis=0)
-    ages_combined = np.concatenate([ages_cn, ages_pt_shifted], axis=0)
+    ages_combined = np.concatenate([ages_cn, ages_pt], axis=0)
 
     # Labels: 0 = CN, 1 = pseudo-PT
     labels = np.concatenate([
@@ -514,10 +505,10 @@ def apply_roi_perturbation(
         np.ones(n_pt, dtype=np.int32),
     ])
 
-    # Severity: 0 for CN, sampled for PT
+    # Severity: 0 for CN, age-derived for PT
     severity_combined = np.concatenate([
         np.zeros(n_cn, dtype=np.float32),
-        severity_pt.astype(np.float32),
+        severity_pt,
     ])
 
     # Index arrays into the combined dataset
@@ -525,16 +516,13 @@ def apply_roi_perturbation(
     pt_indices = np.arange(n_cn, n_cn + n_pt)
 
     # --- Print summary ---
-    age_shift_pt = ages_pt_shifted - ages_pt
     n_shrink = sum(1 for s in roi_correlation_signs.values() if s == -1)
     n_expand = sum(1 for s in roi_correlation_signs.values() if s == 1)
 
-    print(f"✅ Perturbation complete.")
+    print(f"Perturbation complete.")
     print(f"   Combined: {len(X_combined)} subjects ({n_cn} CN + {n_pt} pseudo-PT)")
     print(f"   ROIs: {n_shrink} shrink + {n_expand} expand = {len(target_roi_indices)} total")
-    print(f"   CN ages: {ages_cn.min():.1f} - {ages_cn.max():.1f} (unchanged)")
-    print(f"   PT ages: {ages_pt_shifted.min():.1f} - {ages_pt_shifted.max():.1f} "
-          f"(shift mean={age_shift_pt.mean():.1f}y, max={age_shift_pt.max():.1f}y)")
+    print(f"   Ages: {ages_combined.min():.1f} - {ages_combined.max():.1f} (unchanged)")
     print(f"   Perturbation magnitudes: {min(roi_atrophy_config.values()):.2f} - "
           f"{max(roi_atrophy_config.values()):.2f}")
 
@@ -545,6 +533,7 @@ def apply_roi_perturbation(
         'labels': labels,
         'cn_indices': cn_indices,
         'pt_indices': pt_indices,
+        'pt_orig_indices': pt_orig_indices,
         'severity_scores': severity_combined,
         'roi_atrophy_config': roi_atrophy_config,
         'roi_correlation_signs': roi_correlation_signs,
@@ -559,7 +548,6 @@ def run_all_perturbation_experiments(
     muse_df: pd.DataFrame,
     data_driven_volume_fraction: float = config.DATA_DRIVEN_VOLUME_FRACTION,
     data_driven_percentile: Optional[int] = None,
-    perturb_both_directions: bool = True,
     random_state: int = config.RANDOM_SEED
 ) -> Dict[str, Dict]:
     """
@@ -586,9 +574,6 @@ def run_all_perturbation_experiments(
         Target brain volume fraction for data-driven selection (default: 0.10).
     data_driven_percentile : int, optional
         Legacy percentile threshold. If provided, overrides volume fraction.
-    perturb_both_directions : bool, optional
-        If True (default), perturb both negatively and positively correlated
-        ROIs. If False, only perturb negatively-correlated ROIs.
     random_state : int, optional
         Random seed for reproducibility (default: 42).
 
@@ -610,19 +595,18 @@ def run_all_perturbation_experiments(
 
     t_total = time.time()
 
-    # --- Experiment 1: Pattern A (AD atrophy) ---
+    # --- Experiment: Pattern A (AD atrophy) ---
     print("\n" + "=" * 60)
-    print("Experiment 1: Pattern A — Clinically relevant AD atrophy regions")
+    print("Experiment: Pattern A — Clinically relevant AD atrophy regions")
     print("=" * 60)
     t_exp = time.time()
     rois_d, signs_d = select_rois_literature(muse_df, 'D')
-    experiments['pattern_d_agenet'] = apply_roi_perturbation(
+    experiments['pattern_a_agenet'] = apply_roi_perturbation(
         X_data, ages, template_data, rois_d,
         roi_correlation_signs=signs_d,
-        perturb_both_directions=perturb_both_directions,
         random_state=random_state + 2,
     )
-    print(f"  Experiment 4 finished in {time.time() - t_exp:.1f}s")
+    print(f"    finished in {time.time() - t_exp:.1f}s")
 
     # --- Experiment 2: Data-driven ---
     print("\n" + "=" * 60)
@@ -637,7 +621,6 @@ def run_all_perturbation_experiments(
     experiments['data_driven'] = apply_roi_perturbation(
         X_data, ages, template_data, rois_dd,
         roi_correlation_signs=signs_dd,
-        perturb_both_directions=perturb_both_directions,
         random_state=random_state + 3,
     )
     print(f"  Experiment 2 finished in {time.time() - t_exp:.1f}s")
@@ -653,7 +636,8 @@ def run_all_perturbation_experiments(
 def save_experiment_data(
     experiment_result: Dict,
     experiment_name: str,
-    output_dir: Optional[str] = None
+    output_dir: Optional[str] = None,
+    experiment_config: Optional[Dict] = None,
 ) -> str:
     """
     Save perturbed data and metadata to disk.
@@ -661,11 +645,15 @@ def save_experiment_data(
     Parameters
     ----------
     experiment_result : Dict
-        Result dict from ``apply_roi_perturbation()``.
+        Result dict from ``apply_roi_perturbation()``
     experiment_name : str
         Name of the experiment (used for directory naming).
     output_dir : str, optional
         Base output directory. If None, uses ``config.RESULTS_BASE``.
+    experiment_config : Dict, optional
+        Full experiment configuration dict. If provided, is written verbatim
+        to ``{exp_dir}/config.json`` so the experiment is fully reproducible
+        from a single directory.
 
     Returns
     ----------
@@ -698,6 +686,11 @@ def save_experiment_data(
 
     np.save(exp_dir / 'target_roi_indices.npy',
             np.array(experiment_result['target_roi_indices']))
+
+    # NEW: persist full experiment config
+    if experiment_config is not None:
+        with open(exp_dir / 'config_simulation.json', 'w') as f:
+            json.dump(experiment_config, f, indent=2)
 
     print(f"✅ Experiment '{experiment_name}' saved to: {exp_dir}")
     return str(exp_dir)
@@ -740,6 +733,18 @@ def load_experiment_data(
             signs_raw = json.load(f)
         roi_correlation_signs = {int(k): v for k, v in signs_raw.items()}
 
+    experiment_config = None
+    cfg_path = exp_dir / 'config.json'
+    if cfg_path.exists():
+        with open(cfg_path, 'r') as f:
+            experiment_config = json.load(f)
+
+    kfold_splits = None
+    splits_path = exp_dir / 'kfold_splits.json'
+    if splits_path.exists():
+        with open(splits_path, 'r') as f:
+            kfold_splits = json.load(f)
+
     return {
         'X_combined': np.load(exp_dir / 'X_combined.npy'),
         'ages_combined': np.load(exp_dir / 'ages_combined.npy'),
@@ -751,4 +756,6 @@ def load_experiment_data(
         'roi_atrophy_config': roi_atrophy_config,
         'roi_correlation_signs': roi_correlation_signs,
         'target_roi_indices': np.load(exp_dir / 'target_roi_indices.npy').tolist(),
+        'experiment_config': experiment_config,
+        'kfold_splits': kfold_splits,
     }

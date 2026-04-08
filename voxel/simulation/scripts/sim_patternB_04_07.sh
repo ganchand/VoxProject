@@ -1,0 +1,1 @@
+python ../run_perturbation.py --config ../configs/sim_config_patternB_04_07.json

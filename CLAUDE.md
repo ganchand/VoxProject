@@ -32,6 +32,17 @@ Brain age prediction from 3D RAVENS maps (ADNI + ADRC datasets) using deep learn
 | `utils.py` | `get_target_layer_for_model`, `list_available_layers`, `aggregate_heatmaps` |
 | `README.md` | Explainability documentation |
 
+### `voxel/simulation/`
+
+| File | Purpose |
+|------|---------|
+| `config.py` | Central configuration: paths, ROI patterns (A, D), perturbation hyperparameters, training settings, XAI parameters |
+| `perturbation.py` | `resolve_roi_indices`, `select_rois_literature`, `select_rois_data_driven`, `create_perturbation_mask`, `apply_roi_perturbation`, `run_all_perturbation_experiments`, `save_experiment_data`, `load_experiment_data` |
+| `visualization.py` | `plot_roi_age_correlations`, `plot_roi_age_correlations_two_groups`, `plot_signed_ground_truth_mask` |
+| `train_perturbed.py` | `train_on_perturbed_data`, `find_best_fold_checkpoint` |
+| `generate_attributions.py` | `generate_all_attributions` — runs Captum XAI methods on trained simulation models |
+| `evaluate.py` | `voxelwise_metrics`, `roi_level_metrics`, `precision_recall_curve`, `evaluate_all_methods` |
+
 ### `voxel/utils/`
 
 | File | Purpose |
@@ -71,6 +82,14 @@ Brain age prediction from 3D RAVENS maps (ADNI + ADRC datasets) using deep learn
 | `xai_07_lrp.ipynb` | Layer-wise Relevance Propagation |
 | `xai_08_occlusion.ipynb` | Occlusion Sensitivity |
 | `xai_09_kernel_shap.ipynb` | KernelSHAP |
+
+### `voxel/notebooks/` — Simulation (Semi-Synthetic XAI Validation)
+
+| File | Purpose |
+|------|---------|
+| `02_simulation_prelim.ipynb` | Preliminary ROI-age correlation analysis (Pattern A and D) |
+| `02_simulation_study.ipynb` | Full simulation study (all 1078 CN subjects) |
+| `02_simulation_study__pilot__patternA.ipynb` | Pilot simulation with Pattern A (quick iteration) |
 
 ### `voxel/notebooks/` — Other
 
@@ -184,6 +203,34 @@ PyTorch, MONAI (DenseNet, EfficientNet, ViT), Captum (all XAI methods), nibabel,
 - **XAI target layer** for EfficientNet-B1: `efficientnet._blocks.6`
 - **XAI notebooks** 01-09 all use Captum library
 - **Model checkpoints**: `fold_{i}/best_model_fold_{i}.pth` with keys `model_state_dict`, `epoch`, `val_mae`
+
+## Simulation Framework Design
+
+Semi-synthetic XAI validation: perturb real CN brain volumes with known ROI-level changes, train a brain age model, apply XAI methods, evaluate attributions against the known ground truth mask.
+
+### Perturbation Equations
+
+```
+severity_i  = (age_i - age_min) / (age_max - age_min) + N(0, 0.05)   # age-coupled
+severity_i  = clip(severity_i, 0.01, 1.0)
+mag_r       ~ Uniform(0.10, 0.40)                                     # per-ROI magnitude
+X_pt[i, r]  = X_orig[i, r] * (1 + sign_r * mag_r * severity_i)       # sign: -1=shrink, +1=expand
+age_pt[i]   = age_orig[i]                                              # ages unchanged
+```
+
+### Key Design Decisions
+
+- **Severity derived from age**: older subjects get more perturbation, creating the expected volume-age correlation (shrink ROIs negatively correlated, expand ROIs positively correlated)
+- **No age shift**: original age labels preserved (biologically real)
+- **No confounding noise**: non-perturbed voxels are untouched
+- **Pattern A**: 30 shrink ROIs (hippocampus, thalamus, WM tracts, cortical regions) + 7 expand ROIs (ventricles, CSF)
+- **Pattern D**: Age-Net paper regions (10 ROIs)
+- **50/50 split**: half CN unchanged, half pseudo-PT perturbed
+- **XAI methods**: gradcam, guided_gradcam, smoothgrad, integrated_gradients, lrp (via Captum)
+
+### Simulation Outputs
+
+Base path: `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/simulation/`
 
 ## Common Pandas Settings
 

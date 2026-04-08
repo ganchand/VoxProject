@@ -1,0 +1,60 @@
+{
+  "experiment_name": "default_patternB_04_07",
+  "output_dir": "/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/simulation",
+
+  "data_paths": {
+    "cn_volumes": "/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/derived/X_original__CN.npy",
+    "cn_ages":    "/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/derived/ages__CN.npy",
+    "muse_roi":   "/datastore1/chandgrp/NamHLe_projects/3_reference/MUSE_ROI.csv",
+    "roi_map":    "/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii.gz"
+  },
+
+  "pattern_name": "B",
+  "pattern_regions": {
+    "Right Hippocampus": -1,
+    "Left Hippocampus": -1,
+    "temporal lobe WM right": -1,
+    "temporal lobe WM left": -1,
+    "Right AnG   angular gyrus": -1,
+    "Left AnG   angular gyrus": -1,
+    "Right Ent   entorhinal area": -1,
+    "Left Ent   entorhinal area": -1,
+    "Right MFC   medial frontal cortex": -1,
+    "Left MFC   medial frontal cortex": -1,
+    "Right PCgG  posterior cingulate gyrus": -1,
+    "Left PCgG  posterior cingulate gyrus": -1,
+    "Right Inf Lat Vent": 1,
+    "Left Inf Lat Vent": 1,
+    "Right Lateral Ventricle": 1,
+    "Left Lateral Ventricle": 1
+  },
+
+  "perturbation": {
+    "atrophy_range": [0.40, 0.70],
+    "severity_noise_std": 0.01,
+    "severity_min": 0.8,
+    "cn_fraction": 0.50,
+    "perturb_both_directions": true,
+    "random_state": 42
+  },
+
+  "cropping_bounds": {
+    "min": [0, 0, 0],
+    "max": [170, 208, 159]
+  },
+
+  "cross_validation": {
+    "n_folds": 5,
+    "random_state": 42
+  },
+
+  "training": {
+    "batch_size": 4,
+    "max_epochs": 100,
+    "early_stopping_patience": 10,
+    "learning_rate": 1e-3,
+    "weight_decay": 1e-4,
+    "pct_start": 0.3,
+    "num_workers": 4
+  }
+}
