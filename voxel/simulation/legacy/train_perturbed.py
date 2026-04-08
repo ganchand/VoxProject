@@ -12,13 +12,14 @@ import torch.nn as nn
 from pathlib import Path
 from typing import Dict, Optional
 
-from . import config
+from simulation.configs import config
 
 
 def train_on_perturbed_data(
     X_combined: np.ndarray,
     ages_combined: np.ndarray,
     experiment_name: str,
+    model_config: Dict,
     output_dir: Optional[str] = None,
     n_folds: int = config.N_FOLDS,
     batch_size: int = config.BATCH_SIZE,
@@ -121,6 +122,20 @@ def train_on_perturbed_data(
         random_state=random_state,
     )
 
+    # Calculate steps per epoch for OneCycleLR
+    train_size_per_fold = len(X_combined) * (model_config['n_folds'] - 1) / model_config['n_folds']
+    steps_per_epoch = int(train_size_per_fold / model_config['batch_size']) + 1
+    
+    # Scheduler configuration - OneCycleLR
+    scheduler_kwargs = {
+        'num_epochs': model_config['num_epochs'],
+        'steps_per_epoch': steps_per_epoch,
+        'max_lr': model_config['max_lr'],
+        'pct_start': model_config['scheduler_pct_start'],
+        'div_factor': model_config['scheduler_div_factor'],
+        'final_div_factor': model_config['scheduler_final_div_factor']
+    }
+
     # Run cross-validation
     results = cv.run(
         dataset=dataset,
@@ -128,14 +143,14 @@ def train_on_perturbed_data(
         optimizer_class=torch.optim.AdamW,
         optimizer_kwargs={'lr': learning_rate, 'weight_decay': weight_decay},
         scheduler_class=create_onecycle_scheduler,
-        scheduler_kwargs={'max_lr': learning_rate, 'pct_start': pct_start},
-        num_epochs=max_epochs,
-        batch_size=batch_size,
+        scheduler_kwargs=scheduler_kwargs,
+        num_epochs=model_config['num_epochs'],
+        batch_size=model_config['batch_size'],
         device=device,
         output_dir=exp_output_dir,
-        early_stopping_patience=early_stopping_patience,
-        use_mixed_precision=True,
-        num_workers=num_workers,
+        early_stopping_patience=model_config['early_stopping_patience'],
+        use_mixed_precision=model_config['use_mixed_precision'],
+        num_workers=model_config['num_workers'],
     )
 
     # Print summary

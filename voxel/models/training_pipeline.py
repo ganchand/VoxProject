@@ -595,44 +595,90 @@ class KFoldCrossValidator:
         # Store results
         self.fold_results = []
 
-    def run(self, dataset: Dataset, 
+    def run(self, dataset: Dataset,
             criterion: nn.Module,
             optimizer_class, optimizer_kwargs: Dict,
             scheduler_class=None, scheduler_kwargs: Dict = None,
-            num_epochs: int = 100, 
+            num_epochs: int = 100,
             batch_size: int = 8,
-            device: str = 'cuda', 
+            device: str = 'cuda',
             output_dir: str = './outputs',
             early_stopping_patience: int = 15,
             use_mixed_precision: bool = True,
-            num_workers: int = 4) -> Dict:
+            num_workers: int = 4,
+            splits: Optional[List[Dict]] = None,
+            save_val_predictions: bool = False) -> Dict:
         """
         Run k-fold cross-validation.
 
-        :param dataset: Full dataset
-        :param criterion: Loss function
-        :param optimizer_class: Optimizer class (e.g., torch.optim.Adam)
-        :param optimizer_kwargs: Optimizer arguments
-        :param scheduler_class: Scheduler class (optional)
-        :param scheduler_kwargs: Scheduler arguments
-        :param num_epochs: Number of epochs per fold
-        :param batch_size: Batch size
-        :param device: Device to train on
-        :param output_dir: Output directory
-        :param early_stopping_patience: Patience for early stopping
-        :param use_mixed_precision: Whether to use AMP
-        :param num_workers: Number of dataloader workers
-        :return: Dictionary with aggregated results
+        Parameters
+        ----------
+        dataset : Dataset
+            Full dataset.
+        criterion : nn.Module
+            Loss function.
+        optimizer_class :
+            Optimizer class (e.g., torch.optim.AdamW).
+        optimizer_kwargs : Dict
+            Keyword arguments passed to the optimizer constructor.
+        scheduler_class : optional
+            Scheduler factory (e.g., create_onecycle_scheduler).
+        scheduler_kwargs : Dict, optional
+            Keyword arguments passed to the scheduler factory.
+        num_epochs : int, optional
+            Maximum training epochs per fold (default: 100).
+        batch_size : int, optional
+            Batch size (default: 8).
+        device : str, optional
+            Compute device (default: 'cuda').
+        output_dir : str, optional
+            Root output directory; fold subdirs created automatically.
+        early_stopping_patience : int, optional
+            Patience for early stopping (default: 15).
+        use_mixed_precision : bool, optional
+            Whether to enable AMP (default: True).
+        num_workers : int, optional
+            DataLoader worker processes (default: 4).
+        splits : List[Dict], optional
+            Pre-computed fold splits, each a dict with keys ``'train'`` and
+            ``'val'`` (lists of integer indices). When provided, these are used
+            instead of generating splits from ``self.kfold``. Enables
+            deterministic, reproducible fold assignment across runs.
+        save_val_predictions : bool, optional
+            If True, after each fold's training loads the best checkpoint and
+            runs inference on the validation set, writing per-subject results to
+            ``{fold_dir}/validation/predictions.json`` and aggregate metrics to
+            ``{fold_dir}/validation/summary.json`` (default: False).
+
+        Returns
+        ----------
+        Dict
+            Aggregated cross-validation results.
         """
         output_path = Path(output_dir)
         output_path.mkdir(parents=True, exist_ok=True)
 
         all_fold_histories = []
 
+        # Build fold iterator — use pre-computed splits when provided
+        if splits is not None:
+            n_folds = len(splits)
+            fold_iter = ((np.array(s['train']), np.array(s['val'])) for s in splits)
+        else:
+            n_folds = self.n_splits
+            fold_iter = self.kfold.split(range(len(dataset)))
+
+        # Store the actual splits used so generate_error_analysis_plots can reuse them
+        self.fold_splits: List[Dict] = []
+
         # K-fold loop
-        for fold, (train_idx, val_idx) in enumerate(self.kfold.split(range(len(dataset)))):
+        for fold, (train_idx, val_idx) in enumerate(fold_iter):
+            self.fold_splits.append({'fold': fold,
+                                     'train': train_idx.tolist(),
+                                     'val': val_idx.tolist()})
+
             print(f"\n{'#'*60}")
-            print(f"# FOLD {fold+1}/{self.n_splits}")
+            print(f"# FOLD {fold+1}/{n_folds}")
             print(f"# Train samples: {len(train_idx)}, Val samples: {len(val_idx)}")
             print(f"{'#'*60}\n")
 
@@ -696,6 +742,20 @@ class KFoldCrossValidator:
                 'history': history
             })
 
+            # Validation predictions
+            if save_val_predictions:
+                self._save_fold_val_predictions(
+                    model_class=self.model_class,
+                    model_kwargs=self.model_kwargs,
+                    dataset=dataset,
+                    val_idx=val_idx,
+                    fold=fold,
+                    fold_output_dir=fold_output_dir,
+                    device=device,
+                    batch_size=batch_size,
+                    num_workers=num_workers,
+                )
+
         # Aggregate results
         aggregated_results = self._aggregate_results()
 
@@ -716,24 +776,133 @@ class KFoldCrossValidator:
 
         return aggregated_results
 
+    def _save_fold_val_predictions(
+        self,
+        model_class,
+        model_kwargs: Dict,
+        dataset: Dataset,
+        val_idx: np.ndarray,
+        fold: int,
+        fold_output_dir: Path,
+        device: str,
+        batch_size: int,
+        num_workers: int,
+    ) -> None:
+        """
+        Run inference on the validation set for one fold and save results to JSON.
+
+        Parameters
+        ----------
+        model_class :
+            Model class used to reconstruct the architecture.
+        model_kwargs : Dict
+            Constructor kwargs for the model.
+        dataset : Dataset
+            Full dataset (same object used during training).
+        val_idx : np.ndarray
+            Validation subject indices into ``dataset``.
+        fold : int
+            Fold index (0-based), used to locate the checkpoint file.
+        fold_output_dir : Path
+            Directory containing ``best_model_fold_{fold}.pth``.
+        device : str
+            Compute device for inference.
+        batch_size : int
+            Batch size for inference DataLoader.
+        num_workers : int
+            DataLoader worker count.
+
+        Notes
+        ----------
+        Writes two files to ``{fold_output_dir}/validation/``:
+
+        - ``predictions.json``: list of
+          ``{subject_idx, true_age, pred_age, abs_error}``
+        - ``summary.json``: ``{mae, rmse, r2, n_subjects}``
+        """
+        from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+        checkpoint_path = fold_output_dir / f'best_model_fold_{fold}.pth'
+        if not checkpoint_path.exists():
+            print(f"  ⚠ Checkpoint not found for fold {fold}, skipping val predictions.")
+            return
+
+        model = model_class(**model_kwargs)
+        checkpoint = torch.load(checkpoint_path, map_location=device)
+        model.load_state_dict(checkpoint['model_state_dict'])
+        model = model.to(device)
+        model.eval()
+
+        val_sampler = SubsetRandomSampler(val_idx)
+        val_loader = DataLoader(dataset, batch_size=batch_size, sampler=val_sampler,
+                                num_workers=num_workers,
+                                pin_memory=(device == 'cuda'))
+
+        true_ages, pred_ages, subject_indices = [], [], []
+        global_idx = 0
+        with torch.no_grad():
+            for volumes, ages in val_loader:
+                volumes = volumes.to(device)
+                preds = model(volumes).cpu().numpy().flatten()
+                true = ages.numpy().flatten()
+                batch_size_actual = len(true)
+                for i in range(batch_size_actual):
+                    subject_indices.append(int(val_idx[global_idx + i]))
+                    true_ages.append(float(true[i]))
+                    pred_ages.append(float(preds[i]))
+                global_idx += batch_size_actual
+
+        del model
+        if device == 'cuda':
+            torch.cuda.empty_cache()
+
+        predictions = [
+            {
+                'subject_idx': subject_indices[i],
+                'true_age': round(true_ages[i], 4),
+                'pred_age': round(pred_ages[i], 4),
+                'abs_error': round(abs(true_ages[i] - pred_ages[i]), 4),
+            }
+            for i in range(len(true_ages))
+        ]
+
+        y_true = np.array(true_ages)
+        y_pred = np.array(pred_ages)
+        summary = {
+            'n_subjects': len(y_true),
+            'mae': round(float(mean_absolute_error(y_true, y_pred)), 4),
+            'rmse': round(float(np.sqrt(mean_squared_error(y_true, y_pred))), 4),
+            'r2': round(float(r2_score(y_true, y_pred)), 4),
+        }
+
+        val_dir = fold_output_dir / 'validation'
+        val_dir.mkdir(exist_ok=True)
+        with open(val_dir / 'predictions.json', 'w') as f:
+            json.dump(predictions, f, indent=2)
+        with open(val_dir / 'summary.json', 'w') as f:
+            json.dump(summary, f, indent=2)
+
+        print(f"  Fold {fold} validation: MAE={summary['mae']:.4f}, "
+              f"RMSE={summary['rmse']:.4f}, R²={summary['r2']:.4f} "
+              f"→ {val_dir}")
+
     def _aggregate_results(self) -> Dict:
         """Aggregate results across all folds."""
-        best_maes = [fold['best_val_mae'] for fold in self.fold_results]
+        best_maes   = [fold['best_val_mae'] for fold in self.fold_results]
+        best_epochs = [fold['best_epoch']   for fold in self.fold_results]
 
         results = {
-            'mean_mae': np.mean(best_maes),
-            'std_mae': np.std(best_maes),
-            'min_mae': np.min(best_maes),
-            'max_mae': np.max(best_maes),
-            'fold_results': self.fold_results
+            'mean_mae':    np.mean(best_maes),
+            'std_mae':     np.std(best_maes),
+            'fold_results': self.fold_results,
         }
 
         print(f"\n{'='*60}")
-        print(f"K-FOLD CROSS-VALIDATION RESULTS ({self.n_splits} folds)")
+        print(f"K-FOLD CROSS-VALIDATION RESULTS ({len(self.fold_results)} folds)")
         print(f"{'='*60}")
+        for fr in self.fold_results:
+            print(f"  Fold {fr['fold']}: MAE={fr['best_val_mae']:.4f}  best_epoch={fr['best_epoch']}")
         print(f"Mean MAE: {results['mean_mae']:.4f} ± {results['std_mae']:.4f}")
-        print(f"Min MAE:  {results['min_mae']:.4f}")
-        print(f"Max MAE:  {results['max_mae']:.4f}")
         print(f"{'='*60}\n")
 
         return results
@@ -859,11 +1028,15 @@ class KFoldCrossValidator:
             model = model.to(device)
             model.eval()
 
-            # Recreate validation split for this fold
-            kfold = KFold(n_splits=self.n_splits, shuffle=True, random_state=self.random_state)
-            for fold, (train_idx, val_idx) in enumerate(kfold.split(range(len(dataset)))):
-                if fold == fold_idx:
-                    break
+            # Use stored splits if available, else regenerate
+            if hasattr(self, 'fold_splits') and self.fold_splits:
+                val_idx = np.array(self.fold_splits[fold_idx]['val'])
+            else:
+                kfold = KFold(n_splits=self.n_splits, shuffle=True,
+                              random_state=self.random_state)
+                for fold, (_, val_idx) in enumerate(kfold.split(range(len(dataset)))):
+                    if fold == fold_idx:
+                        break
 
             # Create validation dataloader
             val_sampler = SubsetRandomSampler(val_idx)
