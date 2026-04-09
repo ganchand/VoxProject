@@ -160,7 +160,7 @@ def generate_attributions_single_method(
 
     elif method_name == 'grad_x_input':
         method = InputXGradient(model)
-        attribution = method.attribute(input_tensor, target=0)
+        attribution = method.attribute(input_tensor)
         heatmap = attribution.squeeze().detach().cpu().numpy()
         heatmap = np.abs(heatmap)
 
@@ -302,7 +302,7 @@ def generate_all_attributions(
     reducing ``n_subjects`` for initial testing.
     """
     from models.efficientnet3d import efficientnet_b1_3d
-    from .train_perturbed import find_best_fold_checkpoint
+    from simulation.legacy.train_perturbed import find_best_fold_checkpoint
     from .perturbation import load_experiment_data
 
     if method_names is None:

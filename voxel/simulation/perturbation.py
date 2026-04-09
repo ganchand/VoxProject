@@ -495,7 +495,7 @@ def apply_roi_perturbation(
             elapsed = time.time() - t_perturb
             print(f"  ROI {roi_count}/{n_rois} done ({elapsed:.1f}s)")
 
-    # --- Combine CN + pseudo-PT (ages unchanged) ---
+    # --- Combine CN + pseudo-PT, then restore original subject ordering ---
     X_combined = np.concatenate([X_cn, X_pt], axis=0)
     ages_combined = np.concatenate([ages_cn, ages_pt], axis=0)
 
@@ -511,9 +511,17 @@ def apply_roi_perturbation(
         severity_pt,
     ])
 
-    # Index arrays into the combined dataset
-    cn_indices = np.arange(n_cn)
-    pt_indices = np.arange(n_cn, n_cn + n_pt)
+    # Sort by original X_data index so subjects appear in their natural order
+    orig_indices = np.concatenate([cn_orig_indices, pt_orig_indices])
+    sort_order = np.argsort(orig_indices)
+    X_combined      = X_combined[sort_order]
+    ages_combined   = ages_combined[sort_order]
+    labels          = labels[sort_order]
+    severity_combined = severity_combined[sort_order]
+
+    # Recompute cn/pt index arrays after reordering
+    cn_indices = np.where(labels == 0)[0]
+    pt_indices = np.where(labels == 1)[0]
 
     # --- Print summary ---
     n_shrink = sum(1 for s in roi_correlation_signs.values() if s == -1)
@@ -533,7 +541,6 @@ def apply_roi_perturbation(
         'labels': labels,
         'cn_indices': cn_indices,
         'pt_indices': pt_indices,
-        'pt_orig_indices': pt_orig_indices,
         'severity_scores': severity_combined,
         'roi_atrophy_config': roi_atrophy_config,
         'roi_correlation_signs': roi_correlation_signs,

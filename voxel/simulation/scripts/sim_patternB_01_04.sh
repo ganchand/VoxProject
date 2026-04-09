@@ -1,0 +1,1 @@
+python ../run_perturbation.py --config ../configs/patternB_01_04.json

@@ -42,7 +42,6 @@ REQUIRED_TOP_LEVEL_KEYS = (
     'data_paths',
     'pattern_regions',
     'perturbation',
-    'cross_validation',
 )
 
 
@@ -155,7 +154,6 @@ def main() -> int:
     data_paths = cfg['data_paths']
     pattern_regions = cfg['pattern_regions']
     pert = cfg['perturbation']
-    cv = cfg['cross_validation']
     cropping_bounds = (
         tuple(cfg['cropping_bounds']['min']), 
         tuple(cfg['cropping_bounds']['max'])

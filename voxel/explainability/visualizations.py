@@ -135,62 +135,52 @@ def visualize_3d_heatmap(volume: np.ndarray,
 
 def save_heatmap_as_nifti(heatmap: np.ndarray,
                           output_path: str,
-                          affine: Optional[np.ndarray] = None) -> None:
+                          template: nib.Nifti1Image,
+                          ) -> None:
     """
     Save heatmap as NIfTI file for 3D visualization in medical imaging software.
 
     Parameters
     ----------
     heatmap : np.ndarray
-        3D heatmap of shape (H, W, D)
+        3D heatmap of shape (H, W, D).
     output_path : str
-        Path to save NIfTI file (should end with .nii or .nii.gz)
-    affine : np.ndarray, optional
-        Affine transformation matrix of shape (4, 4).
-        If None, uses identity matrix (default: None)
+        Path to save NIfTI file (should end with .nii or .nii.gz).
+    template : nib.Nifti1Image, optional
+        Loaded nibabel image whose affine and header are copied so the saved
+        heatmap is registered to the same space. If None, the identity affine
+        is used (default: None).
 
     Returns
     ----------
     None
-        Saves heatmap as NIfTI file
+        Saves heatmap as NIfTI file.
 
     Raises
     ----------
     ImportError
-        If nibabel is not installed
+        If nibabel is not installed.
 
     Examples
     --------
-    >>> # Save with default affine
-    >>> save_heatmap_as_nifti(heatmap, 'gradcam_heatmap.nii.gz')
+    >>> ref = nib.load('roi_map.nii.gz')
+    >>> save_heatmap_as_nifti(heatmap, 'gradcam.nii.gz', template=ref)
 
-    >>> # Save with custom affine from original MRI
-    >>> import nibabel as nib
-    >>> original_nii = nib.load('original_brain.nii.gz')
-    >>> save_heatmap_as_nifti(heatmap, 'gradcam_heatmap.nii.gz',
-    ...                        affine=original_nii.affine)
+    >>> # No template — identity affine
+    >>> save_heatmap_as_nifti(heatmap, 'gradcam.nii.gz')
 
     Notes
     ----------
-    The saved file can be viewed in:
-    - FSLeyes (https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FSLeyes)
-    - ITK-SNAP (http://www.itksnap.org/)
-    - 3D Slicer (https://www.slicer.org/)
-    - MRIcron (https://www.nitrc.org/projects/mricron)
-
-    To overlay on original volume:
-    1. Load original volume in viewer
-    2. Add heatmap as overlay
-    3. Adjust transparency and colormap
+    The saved file can be viewed in FSLeyes, ITK-SNAP, or 3D Slicer.
     """
     if not NIBABEL_AVAILABLE:
         raise ImportError("nibabel is required to save NIfTI files. "
-                         "Install with: pip install nibabel")
+                          "Install with: pip install nibabel")
 
-    if affine is None:
-        affine = np.eye(4)
+    nifti_img = nib.Nifti1Image(
+        heatmap.astype(np.float32), template.affine, template.header.copy()
+    )
 
-    nifti_img = nib.Nifti1Image(heatmap, affine)
     nib.save(nifti_img, output_path)
     print(f"✅ Heatmap saved as NIfTI: {output_path}")
     print(f"   View in FSLeyes, ITK-SNAP, or 3D Slicer")
