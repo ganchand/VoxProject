@@ -1,0 +1,30 @@
+{
+    "run_name": "efficientnet_b1_3d",
+    "output_dir": "/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/nn_models_retrained/fullCNPT",
+    "random_state": 42,
+    "model": {
+        "name": "efficientnet_b1_3d",
+        "kwargs": {
+            "in_channels": 1,
+            "dropout_prob": 0.3
+        }
+    },
+    "data": {
+        "X_path": "/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/derived/X_original__full.npy",
+        "ages_path": "/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/derived/ages__full.npy"
+    },
+    "training": {
+        "n_folds": 5,
+        "batch_size": 6,
+        "max_epochs": 100,
+        "early_stopping_patience": 18,
+        "learning_rate": 1e-4,
+        "max_lr": 1e-3,
+        "weight_decay": 1e-5,
+        "scheduler_pct_start": 0.3,
+        "scheduler_div_factor": 25.0,
+        "scheduler_final_div_factor": 1e4,
+        "use_mixed_precision": true,
+        "num_workers": 4
+    }
+}

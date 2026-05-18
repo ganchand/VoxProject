@@ -1,3 +1,7 @@
+# Author: Nam Hoang Le
+# Washington University in St. Louis
+
+
 Simulation Framework
 ====================
 Plan: Semi-Synthetic XAI Validation Simulation Study                                                            

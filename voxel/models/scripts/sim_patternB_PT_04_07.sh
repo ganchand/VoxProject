@@ -1,0 +1,1 @@
+python ../run_training.py --config ../configs/sim_patternB_PT_04_07.json

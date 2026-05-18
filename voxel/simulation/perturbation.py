@@ -388,6 +388,10 @@ def apply_roi_perturbation(
         Dictionary with keys:
         - 'X_combined' : np.ndarray, shape (N, H, W, D) — combined CN + pseudo-PT
         - 'ages_combined' : np.ndarray, shape (N,) — original ages (unchanged)
+        - 'X_cn' : np.ndarray, shape (N_cn, H, W, D) — CN volumes only (unperturbed)
+        - 'ages_cn' : np.ndarray, shape (N_cn,) — CN ages
+        - 'X_pt' : np.ndarray, shape (N_pt, H, W, D) — pseudo-PT volumes (perturbed)
+        - 'ages_pt' : np.ndarray, shape (N_pt,) — pseudo-PT ages
         - 'ground_truth_mask' : np.ndarray, shape (H, W, D) — perturbed region mask
         - 'labels' : np.ndarray, shape (N,) — 0 = CN, 1 = pseudo-PT
         - 'cn_indices' : np.ndarray — indices into combined array for CN subjects
@@ -537,6 +541,10 @@ def apply_roi_perturbation(
     return {
         'X_combined': X_combined,
         'ages_combined': ages_combined,
+        'X_cn': X_cn,
+        'ages_cn': ages_cn,
+        'X_pt': X_pt,
+        'ages_pt': ages_pt,
         'ground_truth_mask': ground_truth_mask,
         'labels': labels,
         'cn_indices': cn_indices,
@@ -675,6 +683,10 @@ def save_experiment_data(
 
     np.save(exp_dir / 'X_combined.npy', experiment_result['X_combined'])
     np.save(exp_dir / 'ages_combined.npy', experiment_result['ages_combined'])
+    np.save(exp_dir / 'X_cn.npy', experiment_result['X_cn'])
+    np.save(exp_dir / 'ages_cn.npy', experiment_result['ages_cn'])
+    np.save(exp_dir / 'X_pt.npy', experiment_result['X_pt'])
+    np.save(exp_dir / 'ages_pt.npy', experiment_result['ages_pt'])
     np.save(exp_dir / 'ground_truth_mask.npy', experiment_result['ground_truth_mask'])
     np.save(exp_dir / 'labels.npy', experiment_result['labels'])
     np.save(exp_dir / 'severity_scores.npy', experiment_result['severity_scores'])

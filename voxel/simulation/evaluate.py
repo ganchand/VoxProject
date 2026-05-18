@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from typing import Dict, List, Optional, Tuple
 
-from . import config
+from .configs import config
 
 
 def voxelwise_metrics(
@@ -184,7 +184,7 @@ def roi_level_metrics(
     roi_atrophy_config : Dict[int, float]
         Mapping of perturbed ROI index to atrophy magnitude.
     muse_df : pd.DataFrame
-        MUSE ROI metadata with columns 'Index' and 'Region'.
+        MUSE ROI metadata with columns 'Index' and 'Name'.
 
     Returns
     ----------
@@ -206,7 +206,7 @@ def roi_level_metrics(
     rows = []
 
     # Build ROI name lookup
-    roi_name_map = dict(zip(muse_df['Index'], muse_df['Region']))
+    roi_name_map = dict(zip(muse_df['Index'], muse_df['Name']))
 
     # Compute mean attribution per ROI
     for _, row in muse_df.iterrows():

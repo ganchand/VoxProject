@@ -1,0 +1,1 @@
+python ../run_training.py --config ../configs/fullCNPT__efficientnet_b1.json

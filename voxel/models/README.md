@@ -8,10 +8,13 @@ This directory contains standardized 3D deep learning models and training pipeli
 voxel/
 ├── models/
 │   ├── __init__.py                 # Package exports
+│   ├── run_training.py             # General-purpose training CLI
 │   ├── training_pipeline.py        # Training infrastructure with k-fold CV
 │   ├── resnet3d.py                 # 3D ResNet architectures
 │   ├── densenet3d.py               # 3D DenseNet architectures (MONAI-based)
 │   ├── efficientnet3d.py           # 3D EfficientNet architectures (MONAI-based)
+│   ├── configs/
+│   │   └── default_train_config.json  # Training config template
 │   └── README.md                   # This file
 └── notebooks/
     ├── train_resnet18_3d.ipynb     # ResNet-18 training notebook
@@ -139,7 +142,84 @@ The `training_pipeline.py` module provides comprehensive training infrastructure
 
 ---
 
-## Quick Start
+## Training CLI
+
+`run_training.py` is a general-purpose script for training EfficientNet-B1 via k-fold cross-validation on any numpy dataset (real CN data, perturbed simulation data, etc.). No notebook required.
+
+### Workflow
+
+1. **Copy and edit the config template:**
+   ```bash
+   cp voxel/models/configs/default_train_config.json voxel/models/configs/my_run.json
+   # Edit run_name, output_dir, data.X_path, data.ages_path, training hyperparams
+   ```
+
+2. **Run training:**
+   ```bash
+   python voxel/models/run_training.py --config voxel/models/configs/my_run.json
+   # Optional: override device
+   python voxel/models/run_training.py --config voxel/models/configs/my_run.json --device cpu
+   ```
+
+3. **SLURM submission:**
+   ```bash
+   sbatch --wrap="python voxel/models/run_training.py --config voxel/models/configs/my_run.json --device cuda"
+   ```
+
+### Config schema (`configs/default_train_config.json`)
+
+```json
+{
+  "run_name": "efficientnet_b1__CN_pilot",
+  "output_dir": "/path/to/results/nn_models/efficientnet_b1_3d",
+
+  "data": {
+    "X_path":    "/path/to/X_original__CN.npy",
+    "ages_path": "/path/to/ages__CN.npy"
+  },
+
+  "cross_validation": {
+    "n_folds": 5,
+    "random_state": 42
+  },
+
+  "training": {
+    "batch_size": 4,
+    "max_epochs": 100,
+    "early_stopping_patience": 20,
+    "learning_rate": 1e-3,
+    "weight_decay": 1e-4,
+    "pct_start": 0.3,
+    "div_factor": 25.0,
+    "final_div_factor": 1e4,
+    "use_mixed_precision": true,
+    "num_workers": 4
+  }
+}
+```
+
+Works with any `X.npy` + `ages.npy` pair — swap `data.X_path` to use perturbed simulation data without any code changes.
+
+### Output layout
+
+```
+{output_dir}/{run_name}/
+    config_train.json           copy of input config (as-executed)
+    kfold_splits.json           materialised train/val index splits
+    training_summary.json       per-fold MAEs + mean/std/best_fold
+    training_curves.png
+    all_folds_predictions.png
+    fold_0/
+        best_model_fold_0.pth
+        validation/
+            predictions.json    [{subject_idx, true_age, pred_age, abs_error}, ...]
+            summary.json        {mae, rmse, r2, n_subjects}
+    fold_1/ ...
+```
+
+---
+
+## Quick Start (Notebooks)
 
 ### 1. Load Your Data
 
@@ -234,19 +314,23 @@ cv = KFoldCrossValidator(
 
 ## Output Files
 
-After training, each model generates:
+After training (CLI or notebook), each run generates:
 
 ```
-outputs/MODEL_NAME/
-├── fold_0/
-│   ├── best_model_fold_0.pth          # Best model checkpoint
-│   └── logs/                           # TensorBoard logs
-├── fold_1/
-│   └── ...
+{output_dir}/{run_name}/
+├── config_train.json                   # Copy of input config
+├── kfold_splits.json                   # Deterministic fold assignments
+├── training_summary.json               # Fold MAEs, mean, best fold
 ├── cross_validation_results.json       # Aggregated CV results
-├── training_curves.png                 # Learning curves
-├── best_fold_predictions.png           # Prediction scatter plot
-└── config.json                         # Training configuration
+├── training_curves.png                 # Learning curves per fold
+├── all_folds_predictions.png           # True vs predicted scatter
+├── all_folds_error_analysis.png        # Error distribution
+├── fold_0/
+│   ├── best_model_fold_0.pth           # Best checkpoint
+│   └── validation/
+│       ├── predictions.json            # Per-subject predictions
+│       └── summary.json               # MAE, RMSE, R² for this fold
+└── fold_1/ ...
 ```
 
 ### Loading a Trained Model

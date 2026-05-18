@@ -15,6 +15,19 @@ from typing import Dict, List, Optional, Tuple
 
 from .configs import config
 
+from captum.attr import (
+    LayerGradCam,
+    GuidedBackprop,
+    GuidedGradCam,
+    InputXGradient,
+    Saliency,
+    NoiseTunnel,
+    IntegratedGradients,
+    Occlusion,
+    KernelShap,
+    Saliency
+)
+
 
 def normalize_volume(volume: np.ndarray) -> np.ndarray:
     """
@@ -113,18 +126,6 @@ def generate_attributions_single_method(
     All methods follow the same post-processing: abs -> normalize to [0, 1],
     matching the individual XAI notebooks (xai_01 through xai_09).
     """
-    from captum.attr import (
-        LayerGradCam,
-        GuidedBackprop,
-        GuidedGradCam,
-        InputXGradient,
-        Saliency,
-        NoiseTunnel,
-        IntegratedGradients,
-        Occlusion,
-        KernelShap,
-    )
-
     if volume_shape is None:
         volume_shape = input_tensor.shape[2:]
 
@@ -150,6 +151,11 @@ def generate_attributions_single_method(
         attribution = method.attribute(input_tensor, target=0)
         heatmap = attribution.squeeze().detach().cpu().numpy()
         heatmap = np.abs(heatmap)
+
+    elif method_name == 'saliency':
+        method = Saliency(model)
+        attribution = method.attribute(input_tensor, target=0)
+        heatmap = attribution.abs().squeeze().detach().cpu().numpy()
 
     elif method_name == 'guided_gradcam':
         target_layer = dict(model.named_modules())[target_layer_name]

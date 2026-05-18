@@ -1,3 +1,7 @@
+# Author: Nam Hoang Le
+# Washington University in St. Louis
+
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
@@ -114,10 +118,10 @@ Brain age prediction from 3D RAVENS maps (ADNI + ADRC datasets) using deep learn
 
 ### Root files
 
-| File | Purpose |
-|------|---------|
-| `main.py` | PyCharm placeholder (unused) |
-| `readme.md` | Project readme |
+| File                | Purpose                                     |
+|---------------------|---------------------------------------------|
+| `main.py`           | PyCharm placeholder (unused)                |
+| `readme.md`         | Project readme                              |
 | `RESEARCH_NOTES.md` | Legacy path references and workflow summary |
 
 ## Legacy Code (`legacy/`)
@@ -128,57 +132,57 @@ Contains the original 2D-slice InceptionResNetV2 workflow with three phases: vox
 
 ### Project & Environment
 
-| Item | Path |
-|------|------|
+| Item              | Path                                         |
+|-------------------|----------------------------------------------|
 | Project on server | `/home/le.h/projects/remote_brainage_voxel/` |
-| Conda environment | `voxelshap-py312` (Python 3.12) |
-| GPU | Tesla V100S-PCIE-32GB (via SLURM) |
+| Conda environment | `voxelshap-py312` (Python 3.12)              |
+| GPU               | Tesla V100S-PCIE-32GB (via SLURM)            |
 
 ### Data — Raw
 
-| Item | Path |
-|------|------|
-| ADNI metadata | `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/raw/ADNI/amyloid_analysis_data_info.csv` |
-| ADRC metadata | `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/raw/KnightADRC/ADRC_info_reformat.csv` |
-| ADNI RAVENS subjects | `/chandgrp/ADNI/AmyloidKA/data/Protocols/RAVENS` |
-| ADRC RAVENS subjects | `/chandgrp/KnightADRC/AmyloidKA/data/Protocols/RAVENS` |
-| Combined RAVENS maps | `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/` |
+| Item                 | Path                                                                                                 |
+|----------------------|------------------------------------------------------------------------------------------------------|
+| ADNI metadata        | `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/raw/ADNI/amyloid_analysis_data_info.csv` |
+| ADRC metadata        | `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/raw/KnightADRC/ADRC_info_reformat.csv`   |
+| ADNI RAVENS subjects | `/chandgrp/ADNI/AmyloidKA/data/Protocols/RAVENS`                                                     |
+| ADRC RAVENS subjects | `/chandgrp/KnightADRC/AmyloidKA/data/Protocols/RAVENS`                                               |
+| Combined RAVENS maps | `/datastore1/wonglab/Huiyuan_project/amyloid_adni_oasis/combine_ravens_map/`                         |
 
 ### Data — Derived (preprocessed numpy arrays)
 
 Base path: `/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/`
 
-| Item | Relative Path | Shape |
-|------|---------------|-------|
+| Item                 | Relative Path                  | Shape                 |
+|----------------------|--------------------------------|-----------------------|
 | Full dataset volumes | `derived/X_original__full.npy` | (1753, 170, 208, 160) |
-| Full dataset ages | `derived/ages__full.npy` | (1753,) |
-| CN-only volumes | `derived/X_original__CN.npy` | (1078, 170, 208, 159) |
-| CN-only ages | `derived/ages__CN.npy` | (1078,) |
+| Full dataset ages    | `derived/ages__full.npy`       | (1753,)               |
+| CN-only volumes      | `derived/X_original__CN.npy`   | (1078, 170, 208, 159) |
+| CN-only ages         | `derived/ages__CN.npy`         | (1078,)               |
 
 ### Reference Data
 
-| Item | Path |
-|------|------|
+| Item            | Path                                                            |
+|-----------------|-----------------------------------------------------------------|
 | MUSE ROI labels | `/datastore1/chandgrp/NamHLe_projects/3_reference/MUSE_ROI.csv` |
-| ROI template | `/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii` |
+| ROI template    | `/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii`  |
 
 ### Model Outputs
 
 Base path: `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/nn_models/`
 
-| Model | Directory | Notes |
-|-------|-----------|-------|
-| ResNet-18 | `resnet18_3d__fullCN_PT/` | MAE ~3.91y |
+| Model           | Directory                        | Notes                                          |
+|-----------------|----------------------------------|------------------------------------------------|
+| ResNet-18       | `resnet18_3d__fullCN_PT/`        | MAE ~3.91y                                     |
 | EfficientNet-B1 | `efficientnet_b1_3d__fullCN_PT/` | MAE ~3.96y, best fold 1 (3.57y) — used for XAI |
-| DenseNet-121 | `densenet121_3d__fullCN_PT/` | |
-| ViT Hybrid | `vit_hybrid_3d/` | |
-| Conv baseline | `conv_baseline__fullCN_PT/` | |
+| DenseNet-121    | `densenet121_3d__fullCN_PT/`     |                                                |
+| ViT Hybrid      | `vit_hybrid_3d/`                 |                                                |
+| Conv baseline   | `conv_baseline__fullCN_PT/`      |                                                |
 
 ### XAI Outputs
 
-| Item | Path |
-|------|------|
-| XAI demo outputs | `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/xai_demos/` |
+| Item                  | Path                                                                                          |
+|-----------------------|-----------------------------------------------------------------------------------------------|
+| XAI demo outputs      | `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/xai_demos/`                    |
 | Ensemble explanations | `/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/explanations/efficientnet_b1/` |
 
 ## Key Dependencies
