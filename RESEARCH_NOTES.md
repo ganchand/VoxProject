@@ -261,3 +261,13 @@ atrophy range
 5. Sensitivity analysis: Repeat Pattern A with 3 atrophy ranges: (0.02, 0.10), (0.05, 0.30), (0.15, 0.40) to test │
  detection limits                                                                                               
 6. Reproducibility: Set np.random.seed(42) and torch.manual_seed(42) at notebook start
+
+
+Daily Notes
+====================
+### Mon, May 18, 2026
+- Why mean works for CN vs PT comparison
+    The ROI size bias (larger ROIs have more zero-attribution voxels, pulling the mean down) is constant across subjects — hippocampus is the same size for CN and PT subjects. So the bias cancels out in the Cohen's d comparison. You're comparing means between groups within the same ROI, not comparing absolute means across ROIs.
+
+  - Where mean can mislead 
+  Ranking which ROIs are most important overall — a large ROI (e.g., whole frontal lobe) with a concentrated high-attribution spot gets a lower mean than a small ROI with the same spot, just because its denominator is larger. Mean disadvantages large ROIs.
