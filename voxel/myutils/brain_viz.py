@@ -50,7 +50,7 @@ def project_to_brain_template(
     return nib.Nifti1Image(roi_image, template_nifti.affine, template_nifti.header)
 
 
-def create_roi_overlay(
+def create_roi_overlay_from_df(
         roi_values: pd.Series,
         template_nifti: nib.Nifti1Image,
         output_path: Optional[str] = None,
@@ -82,7 +82,7 @@ def create_roi_overlay(
     >>> d_series = stats_df.set_index(
     ...     stats_df['feature'].apply(lambda x: str(int(float(x))))
     ... )['cohens_d']
-    >>> overlay = create_roi_overlay(d_series, template_nifti,
+    >>> overlay = create_roi_overlay_from_df(d_series, template_nifti,
     ...                              output_path='cohens_d.nii.gz')
     """
     roi_df = pd.DataFrame({
@@ -200,6 +200,200 @@ def plot_brain_slices(
 
     if output_path:
         plt.savefig(output_path, dpi=300, bbox_inches='tight')
+        print(f'Figure saved to: {output_path}')
+
+    plt.show()
+
+
+def plot_brain_slices_tight(
+        brain_img: Union[nib.Nifti1Image, str],
+        slices: Tuple[int, ...] = (-18, 8, 4, 14, 24, 34, 46, 56),
+        cmap: str = 'bwr',
+        title: Optional[str] = None,
+        vmin: float = -0.5,
+        vmax: float = 0.5,
+        output_path: Optional[str] = None,
+        show_colorbar: bool = True,
+        brain_mask: Optional[np.ndarray] = None,
+        bg_img: Optional[Union[nib.Nifti1Image, str]] = None,
+        margin: int = 4,
+        slice_height: float = 2.5,
+        alpha: float = 0.85,
+        label_fontsize: int = 8,
+) -> None:
+    """
+    Plot brain slices in a single tight row, cropped to brain extent per slice.
+
+    Each slice is cropped to its brain bounding box, eliminating empty border
+    space. Orientation matches nilearn's axial convention (anterior at top).
+    The MNI152 template is used as the anatomical background automatically
+    when ``bg_img`` is not provided, matching the behaviour of
+    ``plot_brain_slices``. A horizontal colorbar is placed below the slices.
+
+    Parameters
+    ----------
+    brain_img : nib.Nifti1Image or str
+        Stat map to display (NIfTI object or path). Z-coordinates in ``slices``
+        are interpreted in the same space as this image's affine (MNI mm).
+    slices : tuple of int, optional
+        MNI z-coordinates (mm) of axial slices to display
+        (default: ``(-18, 8, 4, 14, 24, 34, 46, 56)``).
+    cmap : str, optional
+        Colormap for the stat map (default: ``'bwr'``).
+    title : str, optional
+        Figure super-title. If None no title is shown.
+    vmin : float, optional
+        Lower bound of the colormap (default: -0.5).
+    vmax : float, optional
+        Upper bound of the colormap (default: 0.5).
+    output_path : str, optional
+        Path to save the figure. If None the figure is not saved.
+    show_colorbar : bool, optional
+        Whether to add a horizontal colorbar below the slices (default: True).
+    brain_mask : np.ndarray, optional
+        Boolean array (H, W, D) in the same voxel space as ``brain_img``.
+        Used to compute the per-slice bounding box. If None the bounding box
+        is derived from non-zero voxels of the stat map itself.
+    bg_img : nib.Nifti1Image or str, optional
+        Anatomical background image in the same voxel space as ``brain_img``.
+        If None, the MNI152 2 mm template is automatically resampled to match
+        ``brain_img`` (same behaviour as nilearn's ``plot_stat_map``).
+    margin : int, optional
+        Extra voxels added around the bounding box on each side (default: 4).
+    slice_height : float, optional
+        Height in inches of each slice panel (default: 2.5). Width is set
+        automatically to preserve the cropped aspect ratio.
+    alpha : float, optional
+        Transparency of the stat map overlay (default: 0.85).
+    label_fontsize : int, optional
+        Font size for the Z-coordinate label above each slice (default: 8).
+
+    Returns
+    -------
+    None
+
+    Examples
+    --------
+    >>> plot_brain_slices_tight(
+    ...     d_nifti, cmap='bwr', vmin=-0.5, vmax=0.5,
+    ...     brain_mask=template_data > 0,
+    ...     title="Voxel Cohen's d (CN − PT)",
+    ... )
+    """
+    from nilearn import datasets, image as nlimg
+
+    if isinstance(brain_img, str):
+        brain_img = nib.load(brain_img)
+    data = brain_img.get_fdata(dtype=np.float32)
+    inv_affine = np.linalg.inv(brain_img.affine)
+
+    # Anatomical background — auto-load MNI152 template if not provided,
+    # resampled to stat map voxel space (mirrors nilearn's plot_stat_map behaviour)
+    if bg_img is None:
+        mni_template = datasets.load_mni152_template(resolution=2)
+        bg_nifti = nlimg.resample_to_img(mni_template, brain_img, interpolation='linear')
+    else:
+        if isinstance(bg_img, str):
+            bg_img = nib.load(bg_img)
+        bg_nifti = bg_img
+    bg_data = bg_nifti.get_fdata(dtype=np.float32)
+    bg_data = (bg_data - bg_data.min()) / (bg_data.max() - bg_data.min() + 1e-8)
+
+    def _mni_z_to_vox_k(z_mni: int) -> int:
+        vox = inv_affine @ np.array([0.0, 0.0, float(z_mni), 1.0])
+        return int(round(vox[2]))
+
+    # Compute per-slice bounding boxes in voxel space
+    H, W, D = data.shape
+    crops = []
+    for z_mni in slices:
+        k = int(np.clip(_mni_z_to_vox_k(z_mni), 0, D - 1))
+
+        if brain_mask is not None:
+            mask_2d = brain_mask[:, :, k].astype(bool)
+        else:
+            mask_2d = np.abs(data[:, :, k]) > 1e-10
+
+        if mask_2d.any():
+            rows_hit = np.where(np.any(mask_2d, axis=1))[0]
+            cols_hit = np.where(np.any(mask_2d, axis=0))[0]
+            rmin = max(0, rows_hit[0]  - margin)
+            rmax = min(H, rows_hit[-1] + margin + 1)
+            cmin = max(0, cols_hit[0]  - margin)
+            cmax = min(W, cols_hit[-1] + margin + 1)
+        else:
+            rmin, rmax, cmin, cmax = 0, H, 0, W
+
+        crops.append((k, rmin, rmax, cmin, cmax))
+
+    # Figure: single row, each panel width proportional to its cropped aspect.
+    # After .T the displayed image has (rmax-rmin) cols and (cmax-cmin) rows,
+    # so the panel width/height ratio = (rmax-rmin) / (cmax-cmin).
+    aspect_ratios = [(rmax - rmin) / max(cmax - cmin, 1)
+                     for _, rmin, rmax, cmin, cmax in crops]
+    colorbar_height = 0.4 if show_colorbar else 0.0
+    title_height    = 0.55 if title else 0.0
+    fig_height = slice_height + colorbar_height + title_height
+    fig_width  = sum(ar * slice_height for ar in aspect_ratios)
+
+    fig, axes = plt.subplots(
+        1, len(slices),
+        figsize=(fig_width, fig_height),
+        gridspec_kw={'width_ratios': aspect_ratios},
+        facecolor='white',
+    )
+    if len(slices) == 1:
+        axes = [axes]
+
+    stat_cmap = plt.get_cmap(cmap)
+    norm = plt.Normalize(vmin=vmin, vmax=vmax)
+
+    for ax, z_mni, (k, rmin, rmax, cmin, cmax) in zip(axes, slices, crops):
+        def _extract(arr3d: np.ndarray) -> np.ndarray:
+            """Crop and transpose to (rows=AP, cols=LR). origin='upper' → anterior at top."""
+            return arr3d[rmin:rmax, cmin:cmax, k].T
+
+        bg_slice   = _extract(bg_data)
+        stat_slice = _extract(data)
+
+        # Gray anatomical background — aspect='auto' fills the panel exactly
+        ax.imshow(bg_slice, cmap='gray', origin='upper',
+                  interpolation='nearest', aspect='auto')
+
+        # Stat map overlay — transparent where zero (non-significant / background)
+        stat_rgba = stat_cmap(norm(stat_slice))
+        stat_rgba[..., 3] = np.where(np.abs(stat_slice) > 1e-10, alpha, 0.0)
+        ax.imshow(stat_rgba, origin='upper', interpolation='nearest', aspect='auto')
+
+        ax.set_title(f'Z = {z_mni}', fontsize=12, pad=3)
+        ax.axis('off')
+
+    # Tight layout: no gaps between panels, room for colorbar below and title above
+    cbar_frac   = colorbar_height / fig_height
+    title_frac  = title_height / fig_height
+    bottom_edge = cbar_frac + 0.02 if show_colorbar else 0.01
+    top_edge    = 1.0 - title_frac - 0.01 if title else 0.99
+
+    plt.subplots_adjust(
+        left=0.0, right=1.0,
+        bottom=bottom_edge, top=top_edge,
+        wspace=0.0,
+    )
+
+    if title:
+        fig.suptitle(title, fontsize=14, fontweight='bold',
+                     y=top_edge + (1.0 - top_edge) * 0.5)
+
+    if show_colorbar:
+        cbar_ax = fig.add_axes([0.15, 0.01, 0.70, cbar_frac * 0.55])
+        sm = cm.ScalarMappable(cmap=cmap, norm=norm)
+        sm.set_array([])
+        cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
+        cbar.set_label("Cohen's d", fontsize=12, labelpad=3)
+        cbar.ax.tick_params(labelsize=11)
+
+    if output_path:
+        plt.savefig(output_path, dpi=1200, bbox_inches='tight', facecolor='white')
         print(f'Figure saved to: {output_path}')
 
     plt.show()

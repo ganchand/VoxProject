@@ -12,7 +12,8 @@ Approach 1 — ROI-level
 Approach 2 — Voxel-level
     Accumulate running mean and variance online via Welford's algorithm during the
     same loop. ``welford_finalize`` returns per-group mean and std arrays used by
-    ``cohens_d_maps`` to produce a signed 3-D Cohen's d volume, saved as NIfTI.
+    ``calculate_voxel_statistics`` to produce a signed 3-D Cohen's d volume with
+    FDR masking, saved as NIfTI.
 """
 
 from pathlib import Path
@@ -23,11 +24,71 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from scipy import stats
+from scipy.stats import ttest_ind_from_stats
 from statsmodels.stats.multitest import fdrcorrection
 
 
 # ---------------------------------------------------------------------------
-# Scalar Cohen's d — copied from NeurodegenHeterogeneity/heterogeneity/utils/cohen.py
+# Voxel-level Cohen's d map — canonical pooled-std implementation
+# (defined first so cohens_d can delegate to it)
+# ---------------------------------------------------------------------------
+
+def cohens_d_maps(
+        mean_a: np.ndarray,
+        std_a: np.ndarray,
+        n_a: int,
+        mean_b: np.ndarray,
+        std_b: np.ndarray,
+        n_b: int,
+) -> np.ndarray:
+    """
+    Compute a voxel-wise (or scalar) Cohen's d between two groups.
+
+    d = (mean_b - mean_a) / pooled_std
+
+    Positive values indicate higher attribution in group B;
+    negative values indicate higher attribution in group A.
+
+    Parameters
+    ----------
+    mean_a : np.ndarray
+        Per-voxel mean attribution for group A (e.g. CN), shape (H, W, D) or scalar.
+    std_a : np.ndarray
+        Per-voxel std for group A, same shape.
+    n_a : int
+        Number of subjects in group A.
+    mean_b : np.ndarray
+        Per-voxel mean attribution for group B (e.g. PT), same shape.
+    std_b : np.ndarray
+        Per-voxel std for group B, same shape.
+    n_b : int
+        Number of subjects in group B.
+
+    Returns
+    -------
+    np.ndarray
+        Signed Cohen's d map (float32), same shape as inputs.
+        Zero where pooled_std < 1e-10.
+
+    Notes
+    -----
+    Pooled std uses the weighted formula:
+    sqrt(((n_a-1)*std_a² + (n_b-1)*std_b²) / (n_a+n_b-2)).
+    This is the canonical implementation; ``cohens_d`` delegates to this function
+    for the pooled case.
+    """
+    std_a64 = np.asarray(std_a, dtype=np.float64)
+    std_b64 = np.asarray(std_b, dtype=np.float64)
+    pooled_std = np.sqrt(
+        ((n_a - 1) * std_a64 ** 2 + (n_b - 1) * std_b64 ** 2) / (n_a + n_b - 2)
+    )
+    diff = np.asarray(mean_b, dtype=np.float64) - np.asarray(mean_a, dtype=np.float64)
+    d_map = np.where(pooled_std > 1e-10, diff / pooled_std, 0.0)
+    return d_map.astype(np.float32)
+
+
+# ---------------------------------------------------------------------------
+# Scalar Cohen's d — wrapper around cohens_d_maps for raw observation arrays
 # ---------------------------------------------------------------------------
 
 def cohens_d(
@@ -51,41 +112,42 @@ def cohens_d(
     -------
     float
         Cohen's d.  Positive = group1 > group2, negative = group1 < group2.
-        Returns ``np.nan`` for empty groups, ``np.inf`` when std is zero and
-        means differ.
+        Returns ``np.nan`` for empty groups.  When ``pooled=False`` and std is
+        zero, returns ``np.inf`` if means differ, else ``0.0``.
 
     Notes
     -----
     Effect size interpretation: small |d| ≈ 0.2, medium ≈ 0.5, large ≈ 0.8.
-    Pooled std uses the weighted formula: sqrt(((n1-1)s1² + (n2-1)s2²) / (n1+n2-2)).
+    For the pooled case this function delegates to ``cohens_d_maps`` to avoid
+    duplicating the weighted pooled-std formula.
+
+    Examples
+    --------
+    >>> cohens_d(np.array([1.0, 2.0, 3.0]), np.array([2.0, 3.0, 4.0]))
+    -1.0
     """
-    g1 = np.array(group1)
-    g2 = np.array(group2)
+    g1 = np.array(group1, dtype=np.float64)
+    g2 = np.array(group2, dtype=np.float64)
     g1 = g1[~np.isnan(g1)]
     g2 = g2[~np.isnan(g2)]
 
     if len(g1) == 0 or len(g2) == 0:
         return np.nan
 
-    mean_diff = np.mean(g1) - np.mean(g2)
-
-    if pooled:
-        n1, n2 = len(g1), len(g2)
-        pooled_var = ((n1 - 1) * np.var(g1, ddof=1) + (n2 - 1) * np.var(g2, ddof=1)) / (n1 + n2 - 2)
-        std = np.sqrt(pooled_var)
-    else:
+    if not pooled:
         std = np.std(g2, ddof=1)
+        if std == 0:
+            return 0.0 if np.mean(g1) == np.mean(g2) else np.inf
+        return float((np.mean(g1) - np.mean(g2)) / std)
 
-    if std == 0:
-        return 0.0 if mean_diff == 0 else np.inf
-
-    return float(mean_diff / std)
+    return float(cohens_d_maps(
+        mean_a=np.mean(g2), std_a=np.std(g2, ddof=1), n_a=len(g2),
+        mean_b=np.mean(g1), std_b=np.std(g1, ddof=1), n_b=len(g1),
+    ))
 
 
 # ---------------------------------------------------------------------------
-# ROI-level statistics — adapted from NeurodegenHeterogeneity/heterogeneity/utils/cohen.py
-# Defaults changed: group_col='group', reference_label='CN',
-#                   roi_columns = all columns except group_col and 'subj'
+# ROI-level statistics
 # ---------------------------------------------------------------------------
 
 def calculate_roi_statistics(
@@ -166,7 +228,7 @@ def calculate_roi_statistics(
             comp_vals = comparison_data[roi].dropna()
 
             d = cohens_d(ref_vals, comp_vals, pooled=True)
-            t_stat, p_value = stats.ttest_ind(comp_vals, ref_vals)
+            t_stat, p_value = stats.ttest_ind(comp_vals, ref_vals, equal_var=False)  # Welch's t-test
 
             results.append({
                 'feature': roi,
@@ -279,56 +341,116 @@ def welford_finalize(
 
 
 # ---------------------------------------------------------------------------
-# Voxel-level Cohen's d map
+# Voxel-level statistics — mirrors calculate_roi_statistics
 # ---------------------------------------------------------------------------
 
-def cohens_d_maps(
-        mean_a: np.ndarray,
-        std_a: np.ndarray,
-        n_a: int,
-        mean_b: np.ndarray,
-        std_b: np.ndarray,
-        n_b: int,
-) -> np.ndarray:
+def calculate_voxel_statistics(
+        mean_reference: np.ndarray,
+        std_reference: np.ndarray,
+        n_reference: int,
+        mean_comparison: np.ndarray,
+        std_comparison: np.ndarray,
+        n_comparison: int,
+        brain_mask: Optional[np.ndarray] = None,
+        fdr_alpha: float = 0.05,
+) -> Tuple[np.ndarray, np.ndarray]:
     """
-    Compute a voxel-wise Cohen's d map between two groups.
+    Compute a voxel-wise Cohen's d map with Welch's t-test and FDR correction.
 
-    d = (mean_b - mean_a) / pooled_std
+    Mirrors ``calculate_roi_statistics`` but operates on pre-computed Welford
+    summary statistics rather than raw subject arrays, making it memory-efficient
+    for whole-brain heatmaps.
 
-    Positive values indicate higher attribution in group B (PT);
-    negative values indicate higher attribution in group A (CN).
+    Sign convention matches ``calculate_roi_statistics``:
+    d = (mean_reference − mean_comparison) / pooled_std
+    Positive = reference group (CN) has higher attribution.
 
     Parameters
     ----------
-    mean_a : np.ndarray
-        Per-voxel mean attribution for group A (e.g. CN), shape (H, W, D).
-    std_a : np.ndarray
-        Per-voxel std for group A, same shape.
-    n_a : int
-        Number of subjects in group A.
-    mean_b : np.ndarray
-        Per-voxel mean attribution for group B (e.g. PT), same shape.
-    std_b : np.ndarray
-        Per-voxel std for group B, same shape.
-    n_b : int
-        Number of subjects in group B.
+    mean_reference : np.ndarray
+        Per-voxel mean attribution for the reference group (e.g. CN),
+        shape (H, W, D). Typically from ``welford_finalize``.
+    std_reference : np.ndarray
+        Per-voxel std for the reference group, same shape.
+    n_reference : int
+        Number of subjects in the reference group.
+    mean_comparison : np.ndarray
+        Per-voxel mean attribution for the comparison group (e.g. PT), same shape.
+    std_comparison : np.ndarray
+        Per-voxel std for the comparison group, same shape.
+    n_comparison : int
+        Number of subjects in the comparison group.
+    brain_mask : np.ndarray, optional
+        Boolean mask of shape (H, W, D). When provided, non-brain voxels are
+        forced to zero in the output and excluded from the significance mask.
+        Typically ``template_data > 0``.
+    fdr_alpha : float, optional
+        FDR significance threshold (default: 0.05).
 
     Returns
     -------
-    np.ndarray
+    d_map_sig : np.ndarray
         Signed Cohen's d map (float32), same shape as inputs.
-        Zero where pooled_std < 1e-10.
+        Non-significant and non-brain voxels are set to 0.
+    sig_mask : np.ndarray
+        Boolean mask of FDR-significant voxels (AND-ed with brain_mask if provided).
+
+    Examples
+    --------
+    >>> d_map_sig, sig_mask = calculate_voxel_statistics(
+    ...     mean_reference=mean_cn, std_reference=std_cn, n_reference=n_cn,
+    ...     mean_comparison=mean_pt, std_comparison=std_pt, n_comparison=n_pt,
+    ...     brain_mask=template_data > 0,
+    ...     fdr_alpha=0.05,
+    ... )
 
     Notes
     -----
-    Pooled std = sqrt((std_a² + std_b²) / 2).
+    Uses ``scipy.stats.ttest_ind_from_stats`` (Welch's t, ``equal_var=False``)
+    applied voxel-wise to the pre-computed summary statistics. FDR correction
+    (Benjamini-Hochberg) is applied across all voxels simultaneously.
     """
-    pooled_std = np.sqrt(
-        (std_a.astype(np.float64) ** 2 + std_b.astype(np.float64) ** 2) / 2.0
+    mean_ref = mean_reference.astype(np.float64)
+    mean_comp = mean_comparison.astype(np.float64)
+    std_ref = std_reference.astype(np.float64)
+    std_comp = std_comparison.astype(np.float64)
+
+    # Cohen's d: positive = reference (CN) attribution higher
+    d_map = cohens_d_maps(
+        mean_a=mean_comp, std_a=std_comp, n_a=n_comparison,
+        mean_b=mean_ref,  std_b=std_ref,  n_b=n_reference,
     )
-    diff = mean_b.astype(np.float64) - mean_a.astype(np.float64)
-    d_map = np.where(pooled_std > 1e-10, diff / pooled_std, 0.0)
-    return d_map.astype(np.float32)
+
+    # Welch's t-test (unequal variance, unequal n) — voxel-wise via summary stats
+    t_result = ttest_ind_from_stats(
+        mean1=mean_ref,  std1=std_ref,  nobs1=n_reference,
+        mean2=mean_comp, std2=std_comp, nobs2=n_comparison,
+        equal_var=False,
+    )
+    p_vals = t_result.pvalue
+
+    # FDR correction across all voxels
+    reject_flat, _ = fdrcorrection(p_vals.ravel(), alpha=fdr_alpha)
+    sig_mask = reject_flat.reshape(d_map.shape)
+
+    if brain_mask is not None:
+        sig_mask = sig_mask & brain_mask.astype(bool)
+
+    d_map_sig = np.where(sig_mask, d_map, 0.0).astype(np.float32)
+
+    # Summary (mirrors calculate_roi_statistics print style)
+    n_brain = int(brain_mask.sum()) if brain_mask is not None else int(sig_mask.size)
+    n_sig = int(sig_mask.sum())
+    pct = 100.0 * n_sig / n_brain if n_brain > 0 else 0.0
+    sig_d = d_map[sig_mask]
+    d_min = float(sig_d.min()) if n_sig > 0 else float('nan')
+    d_max = float(sig_d.max()) if n_sig > 0 else float('nan')
+    print(f"\nVoxel comparison vs reference Summary:")
+    print(f"  Total brain voxels tested  : {n_brain:,}")
+    print(f"  Significant (FDR q<{fdr_alpha}) : {n_sig:,} ({pct:.1f}%)")
+    print(f"  Effect size range (sig)    : {d_min:.3f} to {d_max:.3f}")
+
+    return d_map_sig, sig_mask
 
 
 # ---------------------------------------------------------------------------
