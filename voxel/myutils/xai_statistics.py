@@ -22,7 +22,8 @@ from typing import List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
+import matplotlib.cm as mcm
+import matplotlib.colors as mcolors
 from scipy import stats
 from scipy.stats import ttest_ind_from_stats
 from statsmodels.stats.multitest import fdrcorrection
@@ -463,18 +464,20 @@ def plot_roi_stats_bar(
         output_path: Path,
         top_n: int = 20,
         fdr_alpha: float = 0.05,
+        cmap: str = 'bwr',
 ) -> None:
     """
     Horizontal bar chart of top ROIs ranked by absolute Cohen's d.
 
-    Red bars are FDR-significant; light blue bars are not.
+    Bar colors are mapped to the Cohen's d value via a diverging colormap:
+    warm tones (red) = CN attribution higher; cool tones (blue) = PT higher.
     Positive d = CN attribution higher than PT; negative = PT higher.
 
     Parameters
     ----------
     stats_df : pd.DataFrame
-        Output of ``calculate_roi_statistics``. Must contain ``cohens_d``,
-        ``significant``, ``feature``. Optionally ``roi_name``.
+        Output of ``calculate_roi_statistics``. Must contain ``cohens_d``
+        and ``feature``. Optionally ``roi_name`` and ``significant``.
     method : str
         XAI method name used in the plot title.
     output_path : Path
@@ -482,7 +485,10 @@ def plot_roi_stats_bar(
     top_n : int, optional
         Number of top ROIs to display (default: 20).
     fdr_alpha : float, optional
-        FDR threshold shown in the legend label (default: 0.05).
+        FDR threshold shown in the plot title when ``significant`` column
+        is present (default: 0.05).
+    cmap : str, optional
+        Diverging matplotlib colormap name (default: ``'bwr'``).
 
     Returns
     -------
@@ -497,10 +503,15 @@ def plot_roi_stats_bar(
         if 'roi_name' in df.columns
         else df['feature'].astype(str)
     )
-    colors = ['#d62728' if sig else '#aec7e8' for sig in df['significant']]
+
+    d_vals = df['cohens_d'].values
+    abs_max = max(np.abs(d_vals).max(), 1e-6)
+    norm = mcolors.TwoSlopeNorm(vmin=-abs_max, vcenter=0.0, vmax=abs_max)
+    colormap = mcm.get_cmap(cmap)
+    colors = [colormap(norm(d)) for d in d_vals]
 
     fig, ax = plt.subplots(figsize=(9, max(6, top_n * 0.38)))
-    ax.barh(range(len(df)), df['cohens_d'].values, color=colors)
+    ax.barh(range(len(df)), d_vals, color=colors)
     ax.set_yticks(range(len(df)))
     ax.set_yticklabels(labels.values, fontsize=9)
     ax.axvline(0, color='black', linewidth=0.8)
@@ -508,18 +519,20 @@ def plot_roi_stats_bar(
         "Cohen's d  (CN − PT attribution)\n"
         "Positive = CN higher,  Negative = PT higher"
     )
+
+    has_sig = 'significant' in df.columns
+    sig_note = f" — FDR q < {fdr_alpha}" if has_sig else ""
     ax.set_title(
-        f"{method} — Top {top_n} ROIs by |Cohen's d|\n"
-        f"Red = FDR significant (q < {fdr_alpha})",
-        fontsize=11,
+        f"{method} — Top {top_n} ROIs by |Cohen's d|{sig_note}",
+        fontsize=14,
     )
-    legend_elements = [
-        Patch(facecolor='#d62728', label=f'FDR significant (q < {fdr_alpha})'),
-        Patch(facecolor='#aec7e8', label='Not significant'),
-    ]
-    ax.legend(handles=legend_elements, loc='lower right', fontsize=9)
+
+    sm = mcm.ScalarMappable(cmap=colormap, norm=norm)
+    sm.set_array([])
+    cbar = plt.colorbar(sm, ax=ax, orientation='vertical', pad=0.02, shrink=0.6)
+    cbar.set_label("Cohen's d", fontsize=12)
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=150, bbox_inches='tight')
+    plt.savefig(output_path, dpi=1200, bbox_inches='tight')
     plt.show()
     print(f'Saved -> {output_path}')

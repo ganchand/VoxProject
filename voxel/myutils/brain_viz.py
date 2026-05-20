@@ -332,7 +332,7 @@ def plot_brain_slices_tight(
     aspect_ratios = [(rmax - rmin) / max(cmax - cmin, 1)
                      for _, rmin, rmax, cmin, cmax in crops]
     colorbar_height = 0.4 if show_colorbar else 0.0
-    title_height    = 0.55 if title else 0.0
+    title_height    = 0.8 if title else 0.0
     fig_height = slice_height + colorbar_height + title_height
     fig_width  = sum(ar * slice_height for ar in aspect_ratios)
 
@@ -348,6 +348,8 @@ def plot_brain_slices_tight(
     stat_cmap = plt.get_cmap(cmap)
     norm = plt.Normalize(vmin=vmin, vmax=vmax)
 
+    gray_cmap = plt.get_cmap('gray')
+
     for ax, z_mni, (k, rmin, rmax, cmin, cmax) in zip(axes, slices, crops):
         def _extract(arr3d: np.ndarray) -> np.ndarray:
             """Crop and transpose to (rows=AP, cols=LR). origin='upper' → anterior at top."""
@@ -356,9 +358,13 @@ def plot_brain_slices_tight(
         bg_slice   = _extract(bg_data)
         stat_slice = _extract(data)
 
-        # Gray anatomical background — aspect='auto' fills the panel exactly
-        ax.imshow(bg_slice, cmap='gray', origin='upper',
-                  interpolation='nearest', aspect='auto')
+        ax.set_facecolor('white')
+
+        # Gray anatomical background — use MNI intensity threshold to detect
+        # non-brain voxels (near-zero in MNI template = outside skull → transparent)
+        bg_rgba = gray_cmap(bg_slice)
+        bg_rgba[..., 3] = (bg_slice > 0.05).astype(float)
+        ax.imshow(bg_rgba, origin='upper', interpolation='nearest', aspect='auto')
 
         # Stat map overlay — transparent where zero (non-significant / background)
         stat_rgba = stat_cmap(norm(stat_slice))
@@ -389,7 +395,7 @@ def plot_brain_slices_tight(
         sm = cm.ScalarMappable(cmap=cmap, norm=norm)
         sm.set_array([])
         cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
-        cbar.set_label("Cohen's d", fontsize=12, labelpad=3)
+        cbar.set_label("Cohen's d effect size", fontsize=12, labelpad=3)
         cbar.ax.tick_params(labelsize=11)
 
     if output_path:

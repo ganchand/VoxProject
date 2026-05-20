@@ -1165,12 +1165,7 @@ def plot_predictions(y_true: np.ndarray, y_pred: np.ndarray,
     :param output_path: Path to save plot (optional)
     :param title: Plot title
     """
-    fig, axes = plt.subplots(1, 2, figsize=(14, 6))
-
-    # Scatter plot
-    axes[0].scatter(y_true, y_pred, alpha=0.5, s=30)
-    axes[0].plot([y_true.min(), y_true.max()], [y_true.min(), y_true.max()],
-                 'r--', lw=2, label='Perfect prediction')
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6))
 
     # Calculate metrics
     mae = mean_absolute_error(y_true, y_pred)
@@ -1178,13 +1173,21 @@ def plot_predictions(y_true: np.ndarray, y_pred: np.ndarray,
     r2 = r2_score(y_true, y_pred)
     corr, _ = pearsonr(y_true, y_pred)
 
+    # Scatter plot with fitted regression line
+    axes[0].scatter(y_true, y_pred, alpha=0.5, s=30)
+
+    x_fit = np.linspace(y_true.min(), y_true.max(), 200)
+    slope, intercept = np.polyfit(y_true, y_pred, 1)
+    axes[0].plot(x_fit, slope * x_fit + intercept, 'r--', lw=2, label='Fitted line')
+
     axes[0].set_xlabel('Chronological Age (years)', fontsize=12)
     axes[0].set_ylabel('Predicted Brain Age (years)', fontsize=12)
     axes[0].set_title(f'{title}\nMAE: {mae:.2f} | RMSE: {rmse:.2f} | R²: {r2:.3f} | r: {corr:.3f}')
     axes[0].legend()
     axes[0].grid(True, alpha=0.3)
+    axes[0].set_box_aspect(1)
 
-    # Residual plot
+    # Residual plot (square)
     residuals = y_pred - y_true
     axes[1].scatter(y_true, residuals, alpha=0.5, s=30)
     axes[1].axhline(y=0, color='r', linestyle='--', lw=2)
@@ -1192,6 +1195,7 @@ def plot_predictions(y_true: np.ndarray, y_pred: np.ndarray,
     axes[1].set_ylabel('Prediction Error (years)', fontsize=12)
     axes[1].set_title('Residual Plot')
     axes[1].grid(True, alpha=0.3)
+    axes[1].set_box_aspect(1)
 
     plt.tight_layout()
 
