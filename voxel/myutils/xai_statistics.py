@@ -455,6 +455,81 @@ def calculate_voxel_statistics(
 
 
 # ---------------------------------------------------------------------------
+# Within-group voxel significance (one-sample t-test)
+# ---------------------------------------------------------------------------
+
+def calculate_voxel_significance_onesample(
+        mean: np.ndarray,
+        std: np.ndarray,
+        n: int,
+        brain_mask: Optional[np.ndarray] = None,
+        fdr_alpha: float = 0.05,
+) -> np.ndarray:
+    """
+    Identify voxels where mean attribution is significantly different from zero
+    within a single group (one-sample t-test, FDR corrected).
+
+    Use this to find where a model *consistently* attends within CN or PT
+    subjects independently, without making any between-group comparison.
+
+    Parameters
+    ----------
+    mean : np.ndarray
+        Per-voxel mean attribution for the group, shape (H, W, D).
+        Typically from ``welford_finalize``.
+    std : np.ndarray
+        Per-voxel std for the group, same shape.
+    n : int
+        Number of subjects in the group.
+    brain_mask : np.ndarray, optional
+        Boolean mask of shape (H, W, D). Non-brain voxels are excluded from
+        the significance mask. Typically ``template_data > 0``.
+    fdr_alpha : float, optional
+        FDR significance threshold (default: 0.05).
+
+    Returns
+    -------
+    np.ndarray
+        Boolean mask (H, W, D). True where attribution is significantly
+        non-zero after FDR correction (AND-ed with brain_mask if provided).
+
+    Notes
+    -----
+    Test statistic: t = mean / (std / sqrt(n)), df = n - 1, two-tailed.
+    Voxels with std < 1e-10 are treated as non-significant (t = 0).
+    FDR correction (Benjamini-Hochberg) applied across all voxels.
+
+    Examples
+    --------
+    >>> sig_mask_cn = calculate_voxel_significance_onesample(
+    ...     mean=mean_cn, std=std_cn, n=n_cn,
+    ...     brain_mask=template_data > 0, fdr_alpha=0.05,
+    ... )
+    """
+    from scipy.stats import t as t_dist
+
+    mean64 = np.asarray(mean, dtype=np.float64)
+    std64  = np.asarray(std,  dtype=np.float64)
+
+    se = std64 / np.sqrt(n)
+    t_stat = np.where(se > 1e-10, mean64 / se, 0.0)
+    p_vals = 2.0 * t_dist.sf(np.abs(t_stat), df=n - 1)
+
+    reject_flat, _ = fdrcorrection(p_vals.ravel(), alpha=fdr_alpha)
+    sig_mask = reject_flat.reshape(mean64.shape)
+
+    if brain_mask is not None:
+        sig_mask = sig_mask & brain_mask.astype(bool)
+
+    n_brain = int(brain_mask.sum()) if brain_mask is not None else sig_mask.size
+    n_sig   = int(sig_mask.sum())
+    pct     = 100.0 * n_sig / n_brain if n_brain > 0 else 0.0
+    print(f"  Significant voxels (FDR q<{fdr_alpha}): {n_sig:,} / {n_brain:,} ({pct:.1f}%)")
+
+    return sig_mask
+
+
+# ---------------------------------------------------------------------------
 # Plotting
 # ---------------------------------------------------------------------------
 

@@ -20,7 +20,7 @@ Output layout
     kfold_splits.json           materialised train/val index splits
     training_summary.json       per-fold MAEs + overall mean/std/best_fold
     training_curves.png         loss/MAE/R² curves per fold
-    all_folds_predictions.png   true-vs-pred scatter (all folds)
+        all_folds_predictions.png   true-vs-pred scatter (all folds)
     all_folds_error_analysis.png
     fold_0/
         best_model_fold_0.pth

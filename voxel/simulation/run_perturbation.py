@@ -40,8 +40,10 @@ REQUIRED_TOP_LEVEL_KEYS = (
     'experiment_name',
     'output_dir',
     'data_paths',
+    'pattern_name',
     'pattern_regions',
     'perturbation',
+    'cropping_bounds'
 )
 
 

@@ -4,55 +4,59 @@ Semi-synthetic XAI validation framework. Perturbs real CN brain volumes with kno
 
 ## Pipeline Stages
 
-| Stage | Script | Description |
-|-------|--------|-------------|
-| 1. Perturbation | `run_perturbation.py` | Apply ROI perturbations, save experiment data + k-fold splits |
-| 2. Training | `train_perturbed.py` | Train EfficientNet-B1 on perturbed data |
-| 3. Attribution | `generate_attributions.py` | Run XAI methods on trained model |
-| 4. Evaluation | `evaluate.py` | Compare attributions against ground truth mask |
+| Stage           | Script                     | Description                                                   |
+|-----------------|----------------------------|---------------------------------------------------------------|
+| 1. Perturbation | `run_perturbation.py`      | Apply ROI perturbations, save experiment data + k-fold splits |
+| 2. Training     | `train_perturbed.py`       | Train EfficientNet-B1 on perturbed data                       |
+| 3. Attribution  | `generate_attributions.py` | Run XAI methods on trained model                              |
+| 4. Evaluation   | `evaluate.py`              | Compare attributions against ground truth mask                |
 
 ---
 
-## Stage 1: Perturbation
+## How to run a perturbation experiment
 
-```bash
-python voxel/simulation/run_perturbation.py --config <path/to/config.json>
-```
 
 **Workflow:**
 
-1. Copy the default config and edit for your experiment:
+1. Perturbation
+   First, copy the default config and edit for your experiment:
    ```bash
    cp voxel/simulation/configs/default_sim_config.json voxel/simulation/configs/my_experiment.json
    # Edit experiment_name, pattern_regions, output_dir, etc.
    ```
 
-2. Run:
+   Then, run the simulation data generation script located in, for example, `voxel/simulation/scripts/sim_default_patternB_04_07.sh`.
+   The contents of this script are equivalent to the following command:
    ```bash
-   python voxel/simulation/run_perturbation.py --config voxel/simulation/configs/my_experiment.json
+   python voxel/simulation/run_perturbation.py --config voxel/simulation/configs/default_patternB_04_07.json
    ```
 
-**Output** — written to `{output_dir}/{experiment_name}/`:
+   Output files are written to `{output_dir}/{run_name}`, for example, `2_results/brainage_voxel/simulation/default_patternB_04_07`. The following files are saved:
+   
+   | File                         | Content                                         |
+   |------------------------------|-------------------------------------------------|
+   | `X_combined.npy`             | Perturbed volumes, shape (N, H, W, D)           |
+   | `ages_combined.npy`          | Subject ages (unchanged), shape (N,)            |
+   | `ground_truth_mask.npy`      | Binary mask of perturbed ROIs, shape (H, W, D)  |
+   | `labels.npy`                 | 0 = CN, 1 = pseudo-PT, shape (N,)               |
+   | `severity_scores.npy`        | Age-derived perturbation severity, shape (N,)   |
+   | `cn_indices.npy`             | Indices of CN subjects in combined array        |
+   | `pt_indices.npy`             | Indices of pseudo-PT subjects in combined array |
+   | `target_roi_indices.npy`     | MUSE ROI indices that were perturbed            |
+   | `roi_atrophy_config.json`    | Per-ROI perturbation magnitude                  |
+   | `roi_correlation_signs.json` | Per-ROI direction (+1 expand, -1 shrink)        |
+   | `kfold_splits.json`          | Deterministic k-fold train/val index splits     |
+   | `config.json`                | Full experiment config (copy of input JSON)     |
 
-| File | Content |
-|------|---------|
-| `X_combined.npy` | Perturbed volumes, shape (N, H, W, D) |
-| `ages_combined.npy` | Subject ages (unchanged), shape (N,) |
-| `ground_truth_mask.npy` | Binary mask of perturbed ROIs, shape (H, W, D) |
-| `labels.npy` | 0 = CN, 1 = pseudo-PT, shape (N,) |
-| `severity_scores.npy` | Age-derived perturbation severity, shape (N,) |
-| `cn_indices.npy` | Indices of CN subjects in combined array |
-| `pt_indices.npy` | Indices of pseudo-PT subjects in combined array |
-| `target_roi_indices.npy` | MUSE ROI indices that were perturbed |
-| `roi_atrophy_config.json` | Per-ROI perturbation magnitude |
-| `roi_correlation_signs.json` | Per-ROI direction (+1 expand, -1 shrink) |
-| `kfold_splits.json` | Deterministic k-fold train/val index splits |
-| `config.json` | Full experiment config (copy of input JSON) |
-
-**SLURM example:**
-```bash
-sbatch --wrap="python voxel/simulation/run_perturbation.py --config voxel/simulation/configs/my_experiment.json"
-```
+2. Training
+   Next, train a brain age model on the perturbed data, by running the script located in, for example, `voxel/simulation/scripts/train_patternB_04_07.sh`. The contents of this script are equivalent to the following command:
+   ```bash
+   python voxel/models/run_training.py --config voxel/models/configs/sim_patternB_PT_04_07.json
+   ```
+   
+3. Attribution and Evaluation
+   Use the notebook `04_xai_sim_patternB_04_07.ipynb` to gather attributions and evaluate against the known ground truth mask. The notebook is pre-configured to load the results of the above perturbation and training runs.
+   
 
 ---
 
@@ -90,16 +94,6 @@ See `voxel/simulation/configs/default_config.json` for the full template. Key se
   "cross_validation": {
     "n_folds": 5,
     "random_state": 42
-  },
-
-  "training": {
-    "batch_size": 4,
-    "max_epochs": 100,
-    "early_stopping_patience": 20,
-    "learning_rate": 1e-3,
-    "weight_decay": 1e-4,
-    "pct_start": 0.3,
-    "num_workers": 4
   }
 }
 ```

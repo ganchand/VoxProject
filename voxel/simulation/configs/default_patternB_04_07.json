@@ -48,14 +48,5 @@
             208,
             159
         ]
-    },
-    "training": {
-        "batch_size": 4,
-        "max_epochs": 100,
-        "early_stopping_patience": 10,
-        "learning_rate": 1e-3,
-        "weight_decay": 1e-4,
-        "pct_start": 0.3,
-        "num_workers": 4
     }
 }
