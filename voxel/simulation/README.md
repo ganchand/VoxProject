@@ -18,20 +18,23 @@ Semi-synthetic XAI validation framework. Perturbs real CN brain volumes with kno
 
 **Workflow:**
 
+Step 1 and 2 can be run in a single script, for example, 
+Then, run the simulation data generation script located in, for example, `voxel/simulation/scripts/sim_default_patternB_04_07.sh`.
+
+Step 3 are performed in the notebook `04_xai_sim_patternB_04_07.ipynb`, and `04_xai_sim_patternB_PT_04_07.ipynb`
 1. Perturbation
    First, copy the default config and edit for your experiment:
    ```bash
    cp voxel/simulation/configs/default_sim_config.json voxel/simulation/configs/my_experiment.json
    # Edit experiment_name, pattern_regions, output_dir, etc.
    ```
-
-   Then, run the simulation data generation script located in, for example, `voxel/simulation/scripts/sim_default_patternB_04_07.sh`.
-   The contents of this script are equivalent to the following command:
+   
+   The run script then perform the pertubation:
    ```bash
    python voxel/simulation/run_perturbation.py --config voxel/simulation/configs/default_patternB_04_07.json
    ```
 
-   Output files are written to `{output_dir}/{run_name}`, for example, `2_results/brainage_voxel/simulation/default_patternB_04_07`. The following files are saved:
+   Output perturbed data are written to `{output_dir}/{run_name}`, for example, `2_results/brainage_voxel/simulation/default_patternB_04_07`. The following files are saved:
    
    | File                         | Content                                         |
    |------------------------------|-------------------------------------------------|
@@ -49,7 +52,7 @@ Semi-synthetic XAI validation framework. Perturbs real CN brain volumes with kno
    | `config.json`                | Full experiment config (copy of input JSON)     |
 
 2. Training
-   Next, train a brain age model on the perturbed data, by running the script located in, for example, `voxel/simulation/scripts/train_patternB_04_07.sh`. The contents of this script are equivalent to the following command:
+   Next, a command to train a brain age model on the perturbed data is called in the script:
    ```bash
    python voxel/models/run_training.py --config voxel/models/configs/sim_patternB_PT_04_07.json
    ```

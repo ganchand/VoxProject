@@ -364,6 +364,7 @@ def apply_roi_perturbation(
         Mapping of roi_index -> correlation sign (+1 or -1).
         -1: region shrinks with age (apply atrophy).
         +1: region expands with age (apply expansion).
+        0: set the ROI to 0
         If None, all ROIs default to -1 (shrink).
     perturb_both_directions : bool, optional
         If True (default), perturb both negatively and positively correlated
@@ -463,7 +464,8 @@ def apply_roi_perturbation(
     # --- Derive per-PT severity from age (older → more severe) ---
     age_min_pt, age_max_pt = float(ages_pt.min()), float(ages_pt.max())
     severity_pt = (ages_pt - age_min_pt) / (age_max_pt - age_min_pt + 1e-8)
-    severity_pt += rng.normal(0, severity_noise_std, size=n_pt)
+    severity_pt += rng.normal(loc=0, scale=severity_noise_std, size=n_pt)
+    severity_pt = np.clip(severity_pt, 0.0, 1.0)
     severity_pt = severity_min + (1-severity_min) * severity_pt
 
     print(f"Severity (age-derived): min={severity_pt.min():.3f}, "
@@ -484,16 +486,13 @@ def apply_roi_perturbation(
         sign = int(roi_correlation_signs.get(roi_idx, -1))
 
         for i in range(n_pt):
-            if sign != -1 and sign != 1:
+            if sign not in (-1, 0, 1):
                 raise ValueError("signs must be either 1 or -1, please edit your config.")
-            scale_factor = 1.0 + sign * mag * severity_pt[i]
-            # if sign == -1:
-            #     # Region shrinks with age → shrink further
-            #     scale_factor = 1.0 - mag * severity_pt[i]
-            # else:
-            #     # Region expands with age → expand further
-            #     scale_factor = 1.0 + mag * severity_pt[i]
-            X_pt[i][roi_mask] *= scale_factor
+            if sign in (-1, 1):
+                scale_factor = 1.0 + sign * mag * severity_pt[i]
+                X_pt[i][roi_mask] *= scale_factor
+            elif sign == 0:
+                X_pt[i][roi_mask] *= 0
 
         if roi_count % 10 == 0 or roi_count == n_rois:
             elapsed = time.time() - t_perturb
