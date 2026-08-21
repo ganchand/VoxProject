@@ -11,6 +11,9 @@
     "pattern_regions": {
         "Right Hippocampus": 0,
         "Left Hippocampus": 0,
+        "Right Ent   entorhinal area": 0,
+        "Left Ent   entorhinal area": 0,
+        
         "Right Thalamus Proper": 0,
         "Left Thalamus Proper": 0,
         "frontal lobe WM right": 0,
@@ -25,8 +28,6 @@
         "temporal lobe WM left": 0,
         "Right AnG   angular gyrus": 0,
         "Left AnG   angular gyrus": 0,
-        "Right Ent   entorhinal area": 0,
-        "Left Ent   entorhinal area": 0,
         "Right MFC   medial frontal cortex": 0,
         "Left MFC   medial frontal cortex": 0,
         "Right PCgG  posterior cingulate gyrus": 0,

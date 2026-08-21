@@ -21,6 +21,9 @@ from typing import Dict, List, Optional, Tuple
 from .configs import config
 
 
+_DEFAULT_ROI_MAP = '/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii.gz'
+
+
 def resolve_roi_indices(
     muse_df: pd.DataFrame,
     region_patterns: Dict[str, int]
@@ -328,6 +331,182 @@ def create_perturbation_mask(
     return mask
 
 
+def mm_to_vox(
+    size_mm: float,
+    voxel_size_mm: Optional[float] = None,
+    nifti_path: str = _DEFAULT_ROI_MAP,
+) -> int:
+    """
+    Convert a size in millimetres to voxels.
+
+    When ``voxel_size_mm`` is not provided, the voxel size is read from the
+    NIfTI header of ``nifti_path`` (mean of the three spatial pixdim values).
+
+    Parameters
+    ----------
+    size_mm : float
+        Size in millimetres to convert.
+    voxel_size_mm : float, optional
+        Isotropic voxel size in mm. When provided, skips NIfTI file read.
+    nifti_path : str, optional
+        Path to a NIfTI file whose header supplies the voxel dimensions.
+        Defaults to the project ROI template on the HPC server.
+
+    Returns
+    ----------
+    int
+        Size in voxels, minimum 1.
+
+    Examples
+    ----------
+    >>> mm_to_vox(10.0)                          # reads voxel size from NIfTI
+    10
+    >>> mm_to_vox(10.0, voxel_size_mm=1.0)       # explicit voxel size
+    10
+    >>> mm_to_vox(7.5, voxel_size_mm=1.5)
+    5
+    """
+    if voxel_size_mm is None:
+        import nibabel as nib
+        hdr = nib.load(nifti_path).header
+        pixdim = hdr.get_zooms()[:3]
+        voxel_size_mm = float(np.mean(pixdim))
+    return max(1, round(size_mm / voxel_size_mm))
+
+
+def create_checkerboard_mask(
+    volume_shape: Tuple[int, int, int],
+    box_size_vox: int,
+    spacing_vox: int = 0,
+    phase: int = 0,
+) -> np.ndarray:
+    """
+    Create a 3D binary mask of regularly spaced cubic boxes.
+
+    Each axis is tiled with a repeating pattern of ``box_size_vox`` "on"
+    voxels followed by ``spacing_vox`` "off" voxels. A voxel is active only
+    when all three axes are in their "on" portion of the period.
+
+    When ``spacing_vox == 0`` the pattern degenerates to solid "on" everywhere;
+    use a spacing equal to box_size to get ~12.5% sparse coverage (half per
+    axis, independent in 3D).
+
+    Parameters
+    ----------
+    volume_shape : Tuple[int, int, int]
+        Spatial dimensions (H, W, D) of the target volume.
+    box_size_vox : int
+        Edge length of each "on" cube in voxels.
+    spacing_vox : int, optional
+        Gap between adjacent cubes in voxels (default: 0).
+    phase : int, optional
+        Grid offset: 0 = no shift; 1 = shift by half a period in all axes,
+        selecting a complementary set of boxes (default: 0).
+
+    Returns
+    ----------
+    np.ndarray
+        Float32 binary mask of shape ``volume_shape``.
+
+    Examples
+    ----------
+    >>> mask = create_checkerboard_mask((170, 208, 159), box_size_vox=10, spacing_vox=10)
+    >>> print(f"~{mask.mean()*100:.1f}% of voxels are active")  # ~12.5%
+    """
+    period = box_size_vox + spacing_vox
+    if period == 0:
+        return np.ones(volume_shape, dtype=np.float32)
+
+    offset = (phase * period) // 2
+
+    h, w, d = volume_shape
+    xs = (np.arange(h) + offset) % period < box_size_vox
+    ys = (np.arange(w) + offset) % period < box_size_vox
+    zs = (np.arange(d) + offset) % period < box_size_vox
+
+    # Active only where all three axes are "on"
+    mask = xs[:, None, None] & ys[None, :, None] & zs[None, None, :]
+    return mask.astype(np.float32)
+
+
+def create_checkerboard_perturbation_mask(
+    template_data: np.ndarray,
+    target_roi_indices: List[int],
+    box_size_mm: float = 10.0,
+    spacing_mm: float = 10.0,
+    voxel_size_mm: Optional[float] = None,
+    nifti_path: str = _DEFAULT_ROI_MAP,
+    phase: int = 0,
+    box_size_vox: Optional[int] = None,
+    spacing_vox: Optional[int] = None,
+) -> np.ndarray:
+    """
+    Create a ground truth mask = ROI mask ∩ regularly spaced box grid.
+
+    Voxels are active only if they belong to a target ROI AND fall inside
+    an "on" cube of the box grid. The grid repeats with period
+    ``box_size + spacing`` in each axis.
+
+    Parameters
+    ----------
+    template_data : np.ndarray
+        ROI template volume, shape (H, W, D), with integer ROI labels.
+    target_roi_indices : List[int]
+        MUSE ROI indices to include.
+    box_size_mm : float, optional
+        Edge length of each "on" cube in mm (default: 10.0).
+        Ignored when ``box_size_vox`` is provided.
+    spacing_mm : float, optional
+        Gap between adjacent cubes in mm (default: 10.0).
+        Ignored when ``spacing_vox`` is provided.
+    voxel_size_mm : float, optional
+        Isotropic voxel size in mm for mm→vox conversion. When None
+        (default), read from the NIfTI header at ``nifti_path``.
+    nifti_path : str, optional
+        Path to a NIfTI file whose header supplies the voxel size.
+        Used only when ``voxel_size_mm`` is None.
+        Defaults to the project ROI template on the HPC server.
+    phase : int, optional
+        Grid offset phase (0 or 1, default: 0).
+    box_size_vox : int, optional
+        Box edge length directly in voxels. Takes priority over
+        ``box_size_mm`` / ``voxel_size_mm`` when provided.
+    spacing_vox : int, optional
+        Gap between boxes directly in voxels. Takes priority over
+        ``spacing_mm`` / ``voxel_size_mm`` when provided.
+
+    Returns
+    ----------
+    np.ndarray
+        Float32 binary mask of shape (H, W, D).
+
+    Examples
+    ----------
+    >>> gt = create_checkerboard_perturbation_mask(
+    ...     template_data, [47, 48], box_size_mm=10, spacing_mm=10)
+    >>> gt = create_checkerboard_perturbation_mask(
+    ...     template_data, [47, 48], box_size_vox=10, spacing_vox=10)
+    """
+    roi_mask = create_perturbation_mask(template_data, target_roi_indices)
+
+    box_vox = max(1, int(box_size_vox)) if box_size_vox is not None \
+        else mm_to_vox(box_size_mm, voxel_size_mm, nifti_path)
+    spc_vox = max(0, int(spacing_vox)) if spacing_vox is not None \
+        else mm_to_vox(spacing_mm, voxel_size_mm, nifti_path)
+
+    cb_mask = create_checkerboard_mask(template_data.shape, box_vox, spc_vox, phase)
+    intersection = roi_mask * cb_mask
+
+    n_roi = int(roi_mask.sum())
+    n_intersection = int(intersection.sum())
+    pct_roi = n_intersection / n_roi * 100 if n_roi > 0 else 0.0
+    box_label = f"{box_vox}vox" if box_size_vox is not None else f"{box_size_mm}mm/{box_vox}vox"
+    spc_label = f"{spc_vox}vox" if spacing_vox is not None else f"{spacing_mm}mm/{spc_vox}vox"
+    print(f"Checkerboard GT: {n_intersection:,} voxels "
+          f"({pct_roi:.1f}% of full ROI mask, box={box_label}, spacing={spc_label}, phase={phase})")
+    return intersection
+
+
 def apply_roi_perturbation(
     X_data: np.ndarray,
     ages: np.ndarray,
@@ -339,7 +518,15 @@ def apply_roi_perturbation(
     severity_noise_std: float,
     severity_min: float,
     cn_fraction: float,
-    random_state: int
+    random_state: int,
+    perturbation_style: str = "blank",
+    checkerboard_box_size_mm: float = 10.0,
+    checkerboard_spacing_mm: float = 10.0,
+    checkerboard_voxel_size_mm: Optional[float] = None,
+    checkerboard_nifti_path: str = _DEFAULT_ROI_MAP,
+    checkerboard_phase: int = 0,
+    checkerboard_box_size_vox: Optional[int] = None,
+    checkerboard_spacing_vox: Optional[int] = None,
 ) -> Dict:
     """
     Create a semi-synthetic dataset: 50% real CN + 50% pseudo-patients.
@@ -382,6 +569,31 @@ def apply_roi_perturbation(
         Fraction of subjects kept as real CN (default: 0.50).
     random_state : int, optional
         Random seed for reproducibility (default: 42).
+    perturbation_style : str, optional
+        ``"blank"`` (default) applies existing direction-aware atrophy.
+        ``"checkerboard"`` zeroes only the ROI ∩ checkerboard-grid voxels,
+        leaving the remaining ROI voxels unchanged; all other logic is identical.
+    checkerboard_box_size_mm : float, optional
+        Tile edge length in mm for checkerboard pattern (default: 10.0).
+    checkerboard_voxel_size_mm : float, optional
+        Voxel size in mm used to convert box_size_mm to voxels (default: 1.0).
+    checkerboard_spacing_mm : float, optional
+        Gap between adjacent boxes in mm (default: 10.0).
+        Ignored when ``checkerboard_spacing_vox`` is provided.
+    checkerboard_voxel_size_mm : float, optional
+        Voxel size in mm for mm→vox conversion. When None (default),
+        read from the NIfTI header at ``checkerboard_nifti_path``.
+    checkerboard_nifti_path : str, optional
+        Path to a NIfTI file whose header supplies the voxel size.
+        Defaults to the project ROI template on the HPC server.
+    checkerboard_phase : int, optional
+        Which checkerboard phase is zeroed (0 or 1, default: 0).
+    checkerboard_box_size_vox : int, optional
+        Box edge length directly in voxels. When provided, takes priority
+        over ``checkerboard_box_size_mm`` / ``checkerboard_voxel_size_mm``.
+    checkerboard_spacing_vox : int, optional
+        Gap between boxes directly in voxels. When provided, takes priority
+        over ``checkerboard_spacing_mm`` / ``checkerboard_voxel_size_mm``.
 
     Returns
     ----------
@@ -452,9 +664,21 @@ def apply_roi_perturbation(
         target_roi_indices = filtered
 
     # --- Create ground truth mask ---
-    ground_truth_mask = create_perturbation_mask(template_data, target_roi_indices)
+    if perturbation_style == "checkerboard":
+        ground_truth_mask = create_checkerboard_perturbation_mask(
+            template_data, target_roi_indices,
+            box_size_mm=checkerboard_box_size_mm,
+            spacing_mm=checkerboard_spacing_mm,
+            voxel_size_mm=checkerboard_voxel_size_mm,
+            nifti_path=checkerboard_nifti_path,
+            phase=checkerboard_phase,
+            box_size_vox=checkerboard_box_size_vox,
+            spacing_vox=checkerboard_spacing_vox,
+        )
+    else:
+        ground_truth_mask = create_perturbation_mask(template_data, target_roi_indices)
 
-    # --- Sample per-ROI perturbation magnitudes ---
+    # --- Sample per-ROI perturbation magnitudes (used only for "blank" style) ---
     roi_atrophy_config = {}
     for roi_idx in target_roi_indices:
         mag = rng.uniform(atrophy_range[0], atrophy_range[1])
@@ -472,31 +696,41 @@ def apply_roi_perturbation(
           f"max={severity_pt.max():.3f}, mean={severity_pt.mean():.3f}")
     print(f"Distribution of severity index among perturbed subjects is: {sorted(float(x) for x in severity_pt)}")
 
-    # --- Apply direction-aware perturbation to pseudo-PTs ---
-    n_rois = len(roi_atrophy_config)
-    print(f"Applying direction-aware perturbation to {n_pt} pseudo-PT subjects "
-          f"across {n_rois} ROIs...")
+    # --- Apply perturbation to pseudo-PTs ---
     t_perturb = time.time()
 
-    for roi_count, (roi_idx, mag) in enumerate(roi_atrophy_config.items(), 1):
-        roi_mask = template_data == float(roi_idx)
-        if not roi_mask.any():
-            continue
-
-        sign = int(roi_correlation_signs.get(roi_idx, -1))
-
+    if perturbation_style == "checkerboard":
+        # Zero all GT (intersection) voxels unconditionally — severity not used
+        gt_mask_bool = ground_truth_mask.astype(bool)
+        print(f"Applying checkerboard perturbation (zero GT voxels) to {n_pt} pseudo-PT subjects...")
         for i in range(n_pt):
-            if sign not in (-1, 0, 1):
-                raise ValueError("signs must be either 1 or -1, please edit your config.")
-            if sign in (-1, 1):
-                scale_factor = 1.0 + sign * mag * severity_pt[i]
-                X_pt[i][roi_mask] *= scale_factor
-            elif sign == 0:
-                X_pt[i][roi_mask] *= 0
+            X_pt[i][gt_mask_bool] = 0.0
+        print(f"  Done in {time.time() - t_perturb:.1f}s")
+    else:
+        # Existing direction-aware, per-ROI perturbation loop
+        n_rois = len(roi_atrophy_config)
+        print(f"Applying direction-aware perturbation to {n_pt} pseudo-PT subjects "
+              f"across {n_rois} ROIs...")
 
-        if roi_count % 10 == 0 or roi_count == n_rois:
-            elapsed = time.time() - t_perturb
-            print(f"  ROI {roi_count}/{n_rois} done ({elapsed:.1f}s)")
+        for roi_count, (roi_idx, mag) in enumerate(roi_atrophy_config.items(), 1):
+            roi_mask = template_data == float(roi_idx)
+            if not roi_mask.any():
+                continue
+
+            sign = int(roi_correlation_signs.get(roi_idx, -1))
+
+            for i in range(n_pt):
+                if sign not in (-1, 0, 1):
+                    raise ValueError("signs must be either 1 or -1, please edit your config.")
+                if sign in (-1, 1):
+                    scale_factor = 1.0 + sign * mag * severity_pt[i]
+                    X_pt[i][roi_mask] *= scale_factor
+                elif sign == 0:
+                    X_pt[i][roi_mask] *= 0
+
+            if roi_count % 10 == 0 or roi_count == n_rois:
+                elapsed = time.time() - t_perturb
+                print(f"  ROI {roi_count}/{n_rois} done ({elapsed:.1f}s)")
 
     # --- Combine CN + pseudo-PT, then restore original subject ordering ---
     X_combined = np.concatenate([X_cn, X_pt], axis=0)

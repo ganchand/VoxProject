@@ -28,6 +28,7 @@ if str(_VOXEL_DIR) not in sys.path:
     sys.path.insert(0, str(_VOXEL_DIR))
 
 from simulation.perturbation import (
+    _DEFAULT_ROI_MAP,
     resolve_roi_indices,
     apply_roi_perturbation,
     save_experiment_data,
@@ -192,6 +193,10 @@ def main() -> int:
               file=sys.stderr)
         return 3
 
+    # --- Checkerboard config (optional; only used when perturbation_style="checkerboard") ---
+    cb_cfg = cfg.get('checkerboard', {})
+    perturbation_style = pert.get('perturbation_style', 'blank')
+
     # --- Perturb ---
     result = apply_roi_perturbation(
         X_data=X_data,
@@ -205,6 +210,14 @@ def main() -> int:
         severity_min=pert['severity_min'],
         cn_fraction=float(pert['cn_fraction']),
         random_state=int(pert['random_state']),
+        perturbation_style=perturbation_style,
+        checkerboard_box_size_mm=float(cb_cfg.get('box_size_mm', 10.0)),
+        checkerboard_spacing_mm=float(cb_cfg.get('spacing_mm', 10.0)),
+        checkerboard_voxel_size_mm=cb_cfg.get('voxel_size_mm', None),
+        checkerboard_nifti_path=data_paths.get('roi_map', _DEFAULT_ROI_MAP),
+        checkerboard_phase=int(cb_cfg.get('phase', 0)),
+        checkerboard_box_size_vox=(int(cb_cfg['box_size_vox']) if 'box_size_vox' in cb_cfg else None),
+        checkerboard_spacing_vox=(int(cb_cfg['spacing_vox']) if 'spacing_vox' in cb_cfg else None),
     )
 
     # --- Save ---

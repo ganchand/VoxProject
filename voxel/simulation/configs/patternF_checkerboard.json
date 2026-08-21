@@ -1,0 +1,57 @@
+{
+    "experiment_name": "patternF_checkerboard",
+    "output_dir": "/datastore1/chandgrp/NamHLe_projects/2_results/brainage_voxel/simulation",
+    "data_paths": {
+        "cn_volumes": "/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/derived/X_original__CN.npy",
+        "cn_ages": "/datastore1/chandgrp/NamHLe_projects/1_data/brainage_voxel/derived/ages__CN.npy",
+        "muse_roi": "/datastore1/chandgrp/NamHLe_projects/3_reference/MUSE_ROI.csv",
+        "roi_map": "/datastore1/chandgrp/NamHLe_projects/3_reference/roi_map.nii.gz"
+    },
+    "pattern_name": "F",
+    "pattern_regions": {
+        "Right Hippocampus": 0,
+        "Left Hippocampus": 0,
+        "Right Thalamus Proper": 0,
+        "Left Thalamus Proper": 0,
+        "frontal lobe WM right": 0,
+        "frontal lobe WM left": 0,
+        "occipital lobe WM right": 0,
+        "occipital lobe WM left": 0,
+        "parietal lobe WM right": 0,
+        "parietal lobe WM left": 0,
+
+
+        "temporal lobe WM right": 0,
+        "temporal lobe WM left": 0,
+        "Right AnG   angular gyrus": 0,
+        "Left AnG   angular gyrus": 0,
+        "Right Ent   entorhinal area": 0,
+        "Left Ent   entorhinal area": 0,
+        "Right MFC   medial frontal cortex": 0,
+        "Left MFC   medial frontal cortex": 0,
+        "Right PCgG  posterior cingulate gyrus": 0,
+        "Left PCgG  posterior cingulate gyrus": 0,
+        "Right Inf Lat Vent": 0,
+        "Left Inf Lat Vent": 0,
+        "Right Lateral Ventricle": 0,
+        "Left Lateral Ventricle": 0
+    },
+    "perturbation": {
+        "perturbation_style": "checkerboard",
+        "atrophy_range": [1.00, 1.00],
+        "severity_noise_std": 0.01,
+        "severity_min": 0.8,
+        "cn_fraction": 0.50,
+        "perturb_both_directions": true,
+        "random_state": 42
+    },
+    "checkerboard": {
+        "box_size_mm": 5,
+        "spacing_mm": 10,
+        "phase": 0
+    },
+    "cropping_bounds": {
+        "min": [0, 0, 0],
+        "max": [170, 208, 159]
+    }
+}
