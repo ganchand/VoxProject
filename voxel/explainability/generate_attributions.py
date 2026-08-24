@@ -13,7 +13,7 @@ import torch.nn.functional as F
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from .configs import config
+from simulation.configs import config
 
 from captum.attr import (
     LayerGradCam,
