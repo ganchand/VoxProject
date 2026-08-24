@@ -78,10 +78,10 @@ def cohens_d_maps(
     This is the canonical implementation; ``cohens_d`` delegates to this function
     for the pooled case.
     """
-    std_a64 = np.asarray(std_a, dtype=np.float64)
-    std_b64 = np.asarray(std_b, dtype=np.float64)
+    std_a = np.asarray(std_a, dtype=np.float64)
+    std_b = np.asarray(std_b, dtype=np.float64)
     pooled_std = np.sqrt(
-        ((n_a - 1) * std_a64 ** 2 + (n_b - 1) * std_b64 ** 2) / (n_a + n_b - 2)
+        ((n_a - 1) * std_a ** 2 + (n_b - 1) * std_b ** 2) / (n_a + n_b - 2)
     )
     diff = np.asarray(mean_b, dtype=np.float64) - np.asarray(mean_a, dtype=np.float64)
     d_map = np.where(pooled_std > 1e-10, diff / pooled_std, 0.0)

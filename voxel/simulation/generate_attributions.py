@@ -32,7 +32,7 @@ from captum.attr import (
 def normalize_volume(volume: np.ndarray) -> np.ndarray:
     """
     Normalize a single volume to zero mean and unit variance.
-
+    This is a z-score normalization.
     Matches the normalization in ``RAVENS3DDataset._normalize_volume()``.
 
     Parameters
@@ -255,194 +255,189 @@ def generate_attributions_single_method(
     return heatmap
 
 
-def generate_all_attributions(
-    experiment_name: str,
-    method_names: Optional[List[str]] = None,
-    target_layers: Optional[List[str]] = None,
-    n_subjects: int = config.N_ATTRIBUTION_SUBJECTS,
-    results_dir: Optional[str] = None,
-    device: str = 'cuda',
-    save_nifti: bool = True,
-    random_state: int = config.RANDOM_SEED
-) -> Dict[str, np.ndarray]:
-    """
-    Generate group-level attribution maps for all XAI methods on an experiment.
-
-    Loads the best fold model checkpoint, selects a subject subset, generates
-    per-subject attributions, averages |attribution| across subjects for each
-    method, and optionally saves as NIfTI.
-
-    Parameters
-    ----------
-    experiment_name : str
-        Name of the experiment (must have trained models and saved data).
-    method_names : List[str], optional
-        XAI methods to run. If None, uses all 9 methods from config.
-    target_layers : List[str], optional
-        Target layer names for layer-dependent methods (gradcam,
-        guided_gradcam). One attribution map is produced per (method, layer)
-        combination, keyed as ``f"{method}__{layer}"``. Layer-independent
-        methods are computed once and keyed by method name only.
-        If None, uses ``[config.XAI_TARGET_LAYER]``.
-    n_subjects : int, optional
-        Number of subjects for attribution (default: 200).
-    results_dir : str, optional
-        Base results directory. If None, uses ``config.RESULTS_BASE``.
-    device : str, optional
-        Compute device (default: 'cuda').
-    save_nifti : bool, optional
-        Whether to save group-level maps as NIfTI files (default: True).
-    random_state : int, optional
-        Random seed for subject selection (default: 42).
-
-    Returns
-    ----------
-    Dict[str, np.ndarray]
-        Mapping of method name to group-level attribution map,
-        each of shape (H, W, D) normalized to [0, 1].
-
-    Notes
-    ----------
-    This function can be very slow for computationally expensive methods
-    (occlusion, kernel_shap, smoothgrad). Consider running on GPU and/or
-    reducing ``n_subjects`` for initial testing.
-    """
-    from models.efficientnet3d import efficientnet_b1_3d
-    from simulation.legacy.train_perturbed import find_best_fold_checkpoint
-    from .perturbation import load_experiment_data
-
-    if method_names is None:
-        method_names = config.XAI_METHODS.copy()
-
-    if target_layers is None:
-        target_layers = [config.XAI_TARGET_LAYER]
-
-    layer_dependent_methods = {'gradcam', 'guided_gradcam'}
-
-    if results_dir is None:
-        results_dir = config.RESULTS_BASE
-
-    # Load experiment data
-    print(f"Loading experiment data: '{experiment_name}'...")
-    exp_data = load_experiment_data(experiment_name, input_dir=results_dir)
-    X_combined = exp_data['X_combined']
-
-    # Load best fold model
-    checkpoint_path = find_best_fold_checkpoint(experiment_name, results_dir)
-    model = efficientnet_b1_3d(in_channels=1, dropout_prob=0.3)
-    checkpoint = torch.load(checkpoint_path, map_location=device)
-    model.load_state_dict(checkpoint['model_state_dict'])
-    model = model.to(device)
-    model.eval()
-    print(f"Model loaded (epoch {checkpoint.get('epoch', 'N/A')}, "
-          f"MAE {checkpoint.get('val_mae', 'N/A')})")
-
-    # Select subject subset
-    rng = np.random.RandomState(random_state)
-    n_total = len(X_combined)
-    n_select = min(n_subjects, n_total)
-    selected_indices = rng.choice(n_total, size=n_select, replace=False)
-    selected_indices.sort()
-    print(f"Selected {n_select} subjects for attribution generation")
-
-    # Output directory for NIfTI files
-    attr_dir = Path(results_dir) / experiment_name / 'attributions'
-    attr_dir.mkdir(parents=True, exist_ok=True)
-
-    # Generate attributions for each method
-    group_attributions = {}
-
-    # Build (method, layer) job list — layer-independent methods run once
-    jobs: List[Tuple[str, Optional[str]]] = []
-    for method_name in method_names:
-        if method_name in layer_dependent_methods:
-            for layer in target_layers:
-                jobs.append((method_name, layer))
-        else:
-            jobs.append((method_name, None))
-
-    for method_name, layer in jobs:
-        job_key = f"{method_name}__{layer}" if layer is not None else method_name
-        print(f"\n--- {job_key} ---")
-        subject_heatmaps = []
-
-        for idx_count, subj_idx in enumerate(selected_indices):
-            volume = X_combined[subj_idx]
-            volume_norm = normalize_volume(volume.copy())
-            input_tensor = torch.from_numpy(volume_norm).float() \
-                .unsqueeze(0).unsqueeze(0)
-
-            with torch.set_grad_enabled(True):
-                heatmap = generate_attributions_single_method(
-                    model=model,
-                    method_name=method_name,
-                    input_tensor=input_tensor,
-                    device=device,
-                    target_layer_name=layer if layer is not None else config.XAI_TARGET_LAYER,
-                )
-            subject_heatmaps.append(heatmap)
-
-            if (idx_count + 1) % 20 == 0:
-                print(f"  Processed {idx_count + 1}/{n_select} subjects")
-
-            # Free GPU memory periodically
-            if device == 'cuda' and (idx_count + 1) % 10 == 0:
-                torch.cuda.empty_cache()
-
-        # Aggregate: mean |attribution| across subjects
-        group_map = np.mean(subject_heatmaps, axis=0)
-
-        # Re-normalize group map to [0, 1]
-        gmin, gmax = group_map.min(), group_map.max()
-        group_map = (group_map - gmin) / (gmax - gmin + 1e-8)
-
-        group_attributions[job_key] = group_map
-
-        if save_nifti:
-            from explainability.visualizations import save_heatmap_as_nifti
-            nifti_path = str(attr_dir / f'{job_key}_group.nii.gz')
-            save_heatmap_as_nifti(group_map, nifti_path)
-
-        print(f"  ✅ {job_key}: group map computed "
-              f"(mean={group_map.mean():.4f}, max={group_map.max():.4f})")
-
-    # Save all group attributions as numpy
-    np.savez(
-        str(attr_dir / 'all_group_attributions.npz'),
-        **group_attributions,
-    )
-    print(f"\n✅ All attributions saved to: {attr_dir}")
-
-    # Cleanup
-    del model
-    if device == 'cuda':
-        torch.cuda.empty_cache()
-
-    return group_attributions
+# def generate_all_attributions(
+#     experiment_name: str,
+#     method_names: Optional[List[str]] = None,
+#     target_layers: Optional[List[str]] = None,
+#     n_subjects: int = config.N_ATTRIBUTION_SUBJECTS,
+#     results_dir: Optional[str] = None,
+#     device: str = 'cuda',
+#     save_nifti: bool = True,
+#     random_state: int = config.RANDOM_SEED
+# ) -> Dict[str, np.ndarray]:
+#     """
+#     Generate group-level attribution maps for all XAI methods on an experiment.
+# 
+#     Loads the best fold model checkpoint, selects a subject subset, generates
+#     per-subject attributions, averages |attribution| across subjects for each
+#     method, and optionally saves as NIfTI.
+# 
+#     Parameters
+#     ----------
+#     experiment_name : str
+#         Name of the experiment (must have trained models and saved data).
+#     method_names : List[str], optional
+#         XAI methods to run. If None, uses all 9 methods from config.
+#     target_layers : List[str], optional
+#         Target layer names for layer-dependent methods (gradcam,
+#         guided_gradcam). One attribution map is produced per (method, layer)
+#         combination, keyed as ``f"{method}__{layer}"``. Layer-independent
+#         methods are computed once and keyed by method name only.
+#         If None, uses ``[config.XAI_TARGET_LAYER]``.
+#     n_subjects : int, optional
+#         Number of subjects for attribution (default: 200).
+#     results_dir : str, optional
+#         Base results directory. If None, uses ``config.RESULTS_BASE``.
+#     device : str, optional
+#         Compute device (default: 'cuda').
+#     save_nifti : bool, optional
+#         Whether to save group-level maps as NIfTI files (default: True).
+#     random_state : int, optional
+#         Random seed for subject selection (default: 42).
+# 
+#     Returns
+#     ----------
+#     Dict[str, np.ndarray]
+#         Mapping of method name to group-level attribution map,
+#         each of shape (H, W, D) normalized to [0, 1].
+# 
+#     Notes
+#     ----------
+#     This function can be very slow for computationally expensive methods
+#     (occlusion, kernel_shap, smoothgrad). Consider running on GPU and/or
+#     reducing ``n_subjects`` for initial testing.
+#     """
+#     from models.efficientnet3d import efficientnet_b1_3d
+#     from simulation.legacy.train_perturbed import find_best_fold_checkpoint
+#     from .perturbation import load_experiment_data
+# 
+# 
+#     layer_dependent_methods = {'gradcam', 'guided_gradcam'}
+# 
+#     if results_dir is None:
+#         results_dir = config.RESULTS_BASE
+# 
+#     # Load experiment data
+#     print(f"Loading experiment data: '{experiment_name}'...")
+#     exp_data = load_experiment_data(experiment_name, input_dir=results_dir)
+#     X_combined = exp_data['X_combined']
+# 
+#     # Load best fold model
+#     checkpoint_path = find_best_fold_checkpoint(experiment_name, results_dir)
+#     model = efficientnet_b1_3d(in_channels=1, dropout_prob=0.3)
+#     checkpoint = torch.load(checkpoint_path, map_location=device)
+#     model.load_state_dict(checkpoint['model_state_dict'])
+#     model = model.to(device)
+#     model.eval()
+#     print(f"Model loaded (epoch {checkpoint.get('epoch', 'N/A')}, "
+#           f"MAE {checkpoint.get('val_mae', 'N/A')})")
+# 
+#     # Select subject subset
+#     rng = np.random.RandomState(random_state)
+#     n_total = len(X_combined)
+#     n_select = min(n_subjects, n_total)
+#     selected_indices = rng.choice(n_total, size=n_select, replace=False)
+#     selected_indices.sort()
+#     print(f"Selected {n_select} subjects for attribution generation")
+# 
+#     # Output directory for NIfTI files
+#     attr_dir = Path(results_dir) / experiment_name / 'attributions'
+#     attr_dir.mkdir(parents=True, exist_ok=True)
+# 
+#     # Generate attributions for each method
+#     group_attributions = {}
+# 
+#     # Build (method, layer) job list — layer-independent methods run once
+#     jobs: List[Tuple[str, Optional[str]]] = []
+#     for method_name in method_names:
+#         if method_name in layer_dependent_methods:
+#             for layer in target_layers:
+#                 jobs.append((method_name, layer))
+#         else:
+#             jobs.append((method_name, None))
+# 
+#     for method_name, layer in jobs:
+#         job_key = f"{method_name}__{layer}" if layer is not None else method_name
+#         print(f"\n--- {job_key} ---")
+#         subject_heatmaps = []
+# 
+#         for idx_count, subj_idx in enumerate(selected_indices):
+#             volume = X_combined[subj_idx]
+#             volume_norm = normalize_volume(volume.copy())
+#             input_tensor = torch.from_numpy(volume_norm).float() \
+#                 .unsqueeze(0).unsqueeze(0)
+# 
+#             with torch.set_grad_enabled(True):
+#                 heatmap = generate_attributions_single_method(
+#                     model=model,
+#                     method_name=method_name,
+#                     input_tensor=input_tensor,
+#                     device=device,
+#                     target_layer_name=layer if layer is not None else config.XAI_TARGET_LAYER,
+#                 )
+#             subject_heatmaps.append(heatmap)
+# 
+#             if (idx_count + 1) % 20 == 0:
+#                 print(f"  Processed {idx_count + 1}/{n_select} subjects")
+# 
+#             # Free GPU memory periodically
+#             if device == 'cuda' and (idx_count + 1) % 10 == 0:
+#                 torch.cuda.empty_cache()
+# 
+#         # Aggregate: mean |attribution| across subjects
+#         group_map = np.mean(subject_heatmaps, axis=0)
+# 
+#         # Re-normalize group map to [0, 1]
+#         gmin, gmax = group_map.min(), group_map.max()
+#         group_map = (group_map - gmin) / (gmax - gmin + 1e-8)
+# 
+#         group_attributions[job_key] = group_map
+# 
+#         if save_nifti:
+#             from explainability.visualizations import save_heatmap_as_nifti
+#             nifti_path = str(attr_dir / f'{job_key}_group.nii.gz')
+#             save_heatmap_as_nifti(group_map, nifti_path)
+# 
+#         print(f"  ✅ {job_key}: group map computed "
+#               f"(mean={group_map.mean():.4f}, max={group_map.max():.4f})")
+# 
+#     # Save all group attributions as numpy
+#     np.savez(
+#         str(attr_dir / 'all_group_attributions.npz'),
+#         **group_attributions,
+#     )
+#     print(f"\n✅ All attributions saved to: {attr_dir}")
+# 
+#     # Cleanup
+#     del model
+#     if device == 'cuda':
+#         torch.cuda.empty_cache()
+# 
+#     return group_attributions
 
 
-def load_group_attributions(
-    experiment_name: str,
-    results_dir: Optional[str] = None
-) -> Dict[str, np.ndarray]:
-    """
-    Load previously saved group-level attribution maps.
-
-    Parameters
-    ----------
-    experiment_name : str
-        Name of the experiment.
-    results_dir : str, optional
-        Base results directory. If None, uses ``config.RESULTS_BASE``.
-
-    Returns
-    ----------
-    Dict[str, np.ndarray]
-        Mapping of method name to group-level attribution map.
-    """
-    if results_dir is None:
-        results_dir = config.RESULTS_BASE
-
-    attr_path = Path(results_dir) / experiment_name / 'attributions' / 'all_group_attributions.npz'
-    data = np.load(str(attr_path))
-    return {key: data[key] for key in data.files}
+# def load_group_attributions(
+#     experiment_name: str,
+#     results_dir: Optional[str] = None
+# ) -> Dict[str, np.ndarray]:
+#     """
+#     Load previously saved group-level attribution maps.
+# 
+#     Parameters
+#     ----------
+#     experiment_name : str
+#         Name of the experiment.
+#     results_dir : str, optional
+#         Base results directory. If None, uses ``config.RESULTS_BASE``.
+# 
+#     Returns
+#     ----------
+#     Dict[str, np.ndarray]
+#         Mapping of method name to group-level attribution map.
+#     """
+#     if results_dir is None:
+#         results_dir = config.RESULTS_BASE
+# 
+#     attr_path = Path(results_dir) / experiment_name / 'attributions' / 'all_group_attributions.npz'
+#     data = np.load(str(attr_path))
+#     return {key: data[key] for key in data.files}
