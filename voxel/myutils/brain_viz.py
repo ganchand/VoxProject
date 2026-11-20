@@ -1,4 +1,6 @@
 """
+Author: Hoang Nam Le, PhD
+Email: le.h@wustl.edu
 Brain visualization utilities for projecting ROI-level values onto a brain
 template and plotting slices using nilearn.
 
@@ -7,13 +9,14 @@ and plotter.py — kept here so VoxProject has no cross-project dependency.
 """
 
 from pathlib import Path
-from typing import Optional, Tuple, Union
+from typing import Dict, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
 import nibabel as nib
 import matplotlib.pyplot as plt
 from matplotlib import cm
+from matplotlib.lines import Line2D
 from nilearn import plotting
 
 
@@ -220,6 +223,13 @@ def plot_brain_slices_tight(
         slice_height: float = 2.5,
         alpha: float = 0.85,
         label_fontsize: int = 8,
+        roi_label_volume: Optional[np.ndarray] = None,
+        outline_rois: Optional[Sequence[int]] = None,
+        roi_name_map: Optional[dict] = None,
+        outline_cmap: str = 'tab10',
+        outline_linewidth: float = 1.0,
+        legend_ncol: Optional[int] = None,
+        legend_fontsize: int = 9,
 ) -> None:
     """
     Plot brain slices in a single tight row, cropped to brain extent per slice.
@@ -267,6 +277,29 @@ def plot_brain_slices_tight(
         Transparency of the stat map overlay (default: 0.85).
     label_fontsize : int, optional
         Font size for the Z-coordinate label above each slice (default: 8).
+    roi_label_volume : np.ndarray, optional
+        Integer ROI label volume (H, W, D) on the **same voxel grid** as
+        ``brain_img`` — e.g. ``template_data`` from ``load_muse_roi_template``.
+        Required to draw ROI outlines; ignored when ``outline_rois`` is None.
+    outline_rois : sequence of int, optional
+        ROI indices to outline. Each gets its own colour and a legend entry.
+        Keep this short (roughly 10 or fewer) — many overlapping contours on a
+        single slice become unreadable.
+    roi_name_map : dict, optional
+        Mapping of ROI index to anatomical name, used for the legend labels.
+        Indices absent from the map fall back to ``'ROI {index}'``.
+    outline_cmap : str, optional
+        Matplotlib colormap supplying the outline colours (default: ``'tab10'``).
+        Qualitative maps (``'tab10'``, ``'tab20'``, ``'Set1'``) are sampled
+        discretely; continuous maps are sampled evenly across their range.
+        Once the palette's colours are exhausted it repeats, with the line
+        style switching to dashed and then dotted so repeats stay distinct.
+    outline_linewidth : float, optional
+        Contour line width for ROI outlines (default: 1.0).
+    legend_ncol : int, optional
+        Number of legend columns. Defaults to ``min(4, n_outlined_rois)``.
+    legend_fontsize : int, optional
+        Font size for the ROI legend (default: 9).
 
     Returns
     -------
@@ -279,6 +312,21 @@ def plot_brain_slices_tight(
     ...     brain_mask=template_data > 0,
     ...     title="Voxel Cohen's d (CN − PT)",
     ... )
+
+    >>> # Same map, with the top 8 ROIs outlined and named in a legend
+    >>> plot_brain_slices_tight(
+    ...     d_nifti, cmap='bwr', vmin=-0.5, vmax=0.5,
+    ...     brain_mask=template_data > 0,
+    ...     roi_label_volume=template_data,
+    ...     outline_rois=roi_summary_df['roi_index'].head(8),
+    ...     roi_name_map=roi_name_map,
+    ... )
+
+    Notes
+    -----
+    Outlines are drawn per slice, so an ROI contributes a contour only on the
+    slices it actually intersects; an ROI listed in ``outline_rois`` but absent
+    from every displayed slice still appears in the legend.
     """
     from nilearn import datasets, image as nlimg
 
@@ -331,9 +379,55 @@ def plot_brain_slices_tight(
     # so the panel width/height ratio = (rmax-rmin) / (cmax-cmin).
     aspect_ratios = [(rmax - rmin) / max(cmax - cmin, 1)
                      for _, rmin, rmax, cmin, cmax in crops]
-    colorbar_height = 0.4 if show_colorbar else 0.0
+    # Resolve which ROIs to outline and give each a distinct colour
+    roi_outline_colors: Dict[int, tuple] = {}
+    roi_outline_styles: Dict[int, str] = {}
+    roi_outline_labels: Dict[int, str] = {}
+    roi_label_data = None
+
+    if outline_rois is not None and len(list(outline_rois)) > 0:
+        if roi_label_volume is None:
+            raise ValueError('outline_rois requires roi_label_volume '
+                             '(the integer ROI label volume, e.g. template_data).')
+        roi_label_data = np.round(np.asarray(roi_label_volume)).astype(np.int64)
+        if roi_label_data.shape != data.shape:
+            raise ValueError(
+                f'roi_label_volume shape {roi_label_data.shape} does not match '
+                f'brain_img shape {data.shape}; both must be on the same voxel grid.'
+            )
+
+        outline_indices = [int(roi) for roi in outline_rois]
+        palette = plt.get_cmap(outline_cmap)
+        line_styles = ('-', '--', ':')
+        for position, roi_index in enumerate(outline_indices):
+            if hasattr(palette, 'colors'):          # qualitative ListedColormap
+                n_palette = len(palette.colors)
+                color = tuple(palette.colors[position % n_palette])
+                style = line_styles[(position // n_palette) % len(line_styles)]
+            else:                                   # continuous colormap
+                color = palette(position / max(len(outline_indices) - 1, 1))
+                style = '-'
+            roi_outline_colors[roi_index] = color
+            roi_outline_styles[roi_index] = style
+            roi_outline_labels[roi_index] = (
+                roi_name_map.get(roi_index,
+                                 roi_name_map.get(float(roi_index), f'ROI {roi_index}'))
+                if roi_name_map else f'ROI {roi_index}'
+            )
+
+    n_outlined = len(roi_outline_colors)
+    if n_outlined:
+        legend_ncols  = legend_ncol or min(4, n_outlined)
+        legend_rows   = int(np.ceil(n_outlined / legend_ncols))
+        legend_height = legend_rows * 0.24 + 0.18
+    else:
+        legend_ncols, legend_height = 1, 0.0
+
+    # 0.4 in is enough when the colorbar label may overflow the figure edge
+    # (bbox_inches='tight' recovers it); with a legend underneath it must fit.
+    colorbar_height = (0.80 if n_outlined else 0.40) if show_colorbar else 0.0
     title_height    = 0.8 if title else 0.0
-    fig_height = slice_height + colorbar_height + title_height
+    fig_height = slice_height + colorbar_height + title_height + legend_height
     fig_width  = sum(ar * slice_height for ar in aspect_ratios)
 
     fig, axes = plt.subplots(
@@ -371,13 +465,28 @@ def plot_brain_slices_tight(
         stat_rgba[..., 3] = np.where(np.abs(stat_slice) > 1e-10, alpha, 0.0)
         ax.imshow(stat_rgba, origin='upper', interpolation='nearest', aspect='auto')
 
+        # ROI outlines — contour of each selected region on this slice.
+        # Drawn in (col, row) data coords, which imshow(origin='upper') already
+        # aligns to, so no extra transform is needed.
+        if roi_label_data is not None:
+            label_slice = _extract(roi_label_data)
+            for roi_index, outline_color in roi_outline_colors.items():
+                roi_slice_mask = (label_slice == roi_index)
+                if roi_slice_mask.any():
+                    ax.contour(
+                        roi_slice_mask.astype(float), levels=[0.5],
+                        colors=[outline_color], linewidths=outline_linewidth,
+                        linestyles=roi_outline_styles[roi_index],
+                    )
+
         ax.set_title(f'Z = {z_mni}', fontsize=12, pad=3)
         ax.axis('off')
 
     # Tight layout: no gaps between panels, room for colorbar below and title above
     cbar_frac   = colorbar_height / fig_height
     title_frac  = title_height / fig_height
-    bottom_edge = cbar_frac + 0.02 if show_colorbar else 0.01
+    legend_frac = legend_height / fig_height
+    bottom_edge = legend_frac + (cbar_frac + 0.02 if show_colorbar else 0.01)
     top_edge    = 1.0 - title_frac - 0.01 if title else 0.99
 
     plt.subplots_adjust(
@@ -391,12 +500,30 @@ def plot_brain_slices_tight(
                      y=top_edge + (1.0 - top_edge) * 0.5)
 
     if show_colorbar:
-        cbar_ax = fig.add_axes([0.15, 0.01, 0.70, cbar_frac * 0.55])
+        cbar_bottom = (legend_frac + cbar_frac * 0.58) if n_outlined else 0.01
+        cbar_ax = fig.add_axes([
+            0.15, cbar_bottom, 0.70,
+            cbar_frac * (0.28 if n_outlined else 0.55),
+        ])
         sm = cm.ScalarMappable(cmap=cmap, norm=norm)
         sm.set_array([])
         cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
         cbar.set_label("Cohen's d effect size", fontsize=12, labelpad=3)
         cbar.ax.tick_params(labelsize=11)
+
+    if n_outlined:
+        legend_handles = [
+            Line2D([0], [0], color=outline_color, lw=2.0,
+                   linestyle=roi_outline_styles[roi_index],
+                   label=roi_outline_labels[roi_index])
+            for roi_index, outline_color in roi_outline_colors.items()
+        ]
+        fig.legend(
+            handles=legend_handles,
+            loc='lower center', bbox_to_anchor=(0.5, 0.0),
+            ncol=legend_ncols, frameon=False, fontsize=legend_fontsize,
+            handlelength=1.8, columnspacing=1.6, borderaxespad=0.3,
+        )
 
     if output_path:
         plt.savefig(output_path, dpi=1200, bbox_inches='tight', facecolor='white')

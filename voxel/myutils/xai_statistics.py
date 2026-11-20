@@ -611,3 +611,268 @@ def plot_roi_stats_bar(
     plt.savefig(output_path, dpi=1200, bbox_inches='tight')
     plt.show()
     print(f'Saved -> {output_path}')
+
+
+# ---------------------------------------------------------------------------
+# Approach 2 helper — label voxel-level significant findings with MUSE ROI names
+# ---------------------------------------------------------------------------
+
+def summarize_sig_voxels_by_roi(
+        d_map_sig: np.ndarray,
+        sig_mask: np.ndarray,
+        template_data: np.ndarray,
+        roi_name_map: Optional[dict] = None,
+        min_sig_voxels: int = 1,
+) -> pd.DataFrame:
+    """
+    Attribute voxel-level Cohen's d findings to named MUSE ROIs.
+
+    Takes the outputs of ``calculate_voxel_statistics`` (Approach 2) and asks,
+    for every anatomical region in the MUSE template, how many of its voxels
+    survived FDR correction and in which direction they point. This turns an
+    unlabelled significance volume into a ranked, human-readable table.
+
+    Sign convention follows ``calculate_voxel_statistics``:
+    positive d = CN attribution higher, negative d = PT attribution higher.
+
+    Parameters
+    ----------
+    d_map_sig : np.ndarray
+        Signed Cohen's d map, shape (H, W, D), with non-significant voxels
+        already zeroed. Second-to-last return value of
+        ``calculate_voxel_statistics``.
+    sig_mask : np.ndarray
+        Boolean mask of FDR-significant voxels, same shape.
+    template_data : np.ndarray
+        MUSE ROI label volume, same shape, where each voxel holds an integer
+        ROI index and 0 is background. From ``load_muse_roi_template``.
+    roi_name_map : dict, optional
+        Mapping of ROI index to anatomical name (e.g. ``roi_name_map`` built
+        from ``muse_df``). Indices absent from the map fall back to
+        ``'ROI {index}'``.
+    min_sig_voxels : int, optional
+        Drop ROIs with fewer than this many significant voxels (default: 1,
+        i.e. keep every ROI containing at least one significant voxel).
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per ROI, sorted by ``pct_sig`` descending. Columns:
+        ``roi_index``, ``roi_name``, ``n_voxels_roi``, ``n_sig``, ``pct_sig``,
+        ``n_sig_cn_higher``, ``n_sig_pt_higher``, ``pct_cn_higher``,
+        ``pct_pt_higher``, ``mean_d_sig``, ``mean_abs_d_sig``, ``max_abs_d``,
+        ``direction``.
+
+    Examples
+    --------
+    >>> d_map_sig, sig_mask = calculate_voxel_statistics(...)
+    >>> roi_summary = summarize_sig_voxels_by_roi(
+    ...     d_map_sig=d_map_sig,
+    ...     sig_mask=sig_mask,
+    ...     template_data=template_data,
+    ...     roi_name_map=roi_name_map,
+    ... )
+    >>> roi_summary.head()
+
+    Notes
+    -----
+    ``pct_sig`` is the percentage of that ROI's own voxels that are significant,
+    so it is comparable across regions of very different size — unlike the raw
+    count ``n_sig``, which favours large ROIs. ``direction`` is ``'CN higher'``
+    or ``'PT higher'`` according to which direction holds the majority of the
+    ROI's significant voxels.
+    """
+    roi_labels = np.round(np.asarray(template_data)).astype(np.int64)
+    significant = np.asarray(sig_mask).astype(bool)
+
+    labels_at_sig = roi_labels[significant]
+    d_at_sig = np.asarray(d_map_sig, dtype=np.float64)[significant]
+
+    n_bins = int(roi_labels.max()) + 1
+    count_per_roi = np.bincount(roi_labels.ravel(), minlength=n_bins)
+    count_sig_per_roi = np.bincount(labels_at_sig, minlength=n_bins)
+
+    is_cn_higher = d_at_sig > 0
+    count_cn_higher = np.bincount(labels_at_sig[is_cn_higher], minlength=n_bins)
+    count_pt_higher = np.bincount(labels_at_sig[~is_cn_higher], minlength=n_bins)
+
+    sum_d_per_roi = np.bincount(labels_at_sig, weights=d_at_sig, minlength=n_bins)
+    sum_abs_d_per_roi = np.bincount(labels_at_sig, weights=np.abs(d_at_sig), minlength=n_bins)
+
+    max_abs_d_per_roi = np.zeros(n_bins, dtype=np.float64)
+    np.maximum.at(max_abs_d_per_roi, labels_at_sig, np.abs(d_at_sig))
+
+    keep = (
+        (np.arange(n_bins) > 0)
+        & (count_per_roi > 0)
+        & (count_sig_per_roi >= min_sig_voxels)
+    )
+    roi_index = np.arange(n_bins)[keep]
+
+    if roi_name_map is None:
+        roi_name_map = {}
+    roi_name = [
+        roi_name_map.get(int(i), roi_name_map.get(float(i), f'ROI {int(i)}'))
+        for i in roi_index
+    ]
+
+    n_voxels_roi = count_per_roi[keep]
+    n_sig = count_sig_per_roi[keep]
+
+    summary_df = pd.DataFrame({
+        'roi_index': roi_index,
+        'roi_name': roi_name,
+        'n_voxels_roi': n_voxels_roi,
+        'n_sig': n_sig,
+        'pct_sig': 100.0 * n_sig / n_voxels_roi,
+        'n_sig_cn_higher': count_cn_higher[keep],
+        'n_sig_pt_higher': count_pt_higher[keep],
+        'pct_cn_higher': 100.0 * count_cn_higher[keep] / n_voxels_roi,
+        'pct_pt_higher': 100.0 * count_pt_higher[keep] / n_voxels_roi,
+        'mean_d_sig': sum_d_per_roi[keep] / np.maximum(n_sig, 1),
+        'mean_abs_d_sig': sum_abs_d_per_roi[keep] / np.maximum(n_sig, 1),
+        'max_abs_d': max_abs_d_per_roi[keep],
+    })
+    summary_df['direction'] = np.where(
+        summary_df['n_sig_cn_higher'] >= summary_df['n_sig_pt_higher'],
+        'CN higher', 'PT higher',
+    )
+
+    return summary_df.sort_values('pct_sig', ascending=False).reset_index(drop=True)
+
+
+def plot_sig_voxel_roi_butterfly(
+        roi_summary_df: pd.DataFrame,
+        method: str,
+        output_path: Path,
+        top_n: int = 25,
+        use_percent: bool = True,
+        fdr_alpha: float = 0.05,
+        cn_color: str = '#c0392b',
+        pt_color: str = '#2471a3',
+        annotate: bool = True,
+        dpi: int = 300,
+) -> pd.DataFrame:
+    """
+    Back-to-back bar chart naming the ROIs that hold the significant voxels.
+
+    Each ROI gets one row. Voxels where CN attribution is higher (d > 0) extend
+    to the right in red; voxels where PT attribution is higher (d < 0) extend to
+    the left in blue. ROI names sit on the y-axis, so the figure answers
+    "which regions are these voxels in, and which group drives them?" directly.
+
+    Parameters
+    ----------
+    roi_summary_df : pd.DataFrame
+        Output of ``summarize_sig_voxels_by_roi``.
+    method : str
+        XAI method name, used in the plot title and nothing else.
+    output_path : Path
+        Full path to save the figure.
+    top_n : int, optional
+        Number of ROIs to display, ranked by total significant extent
+        (default: 25).
+    use_percent : bool, optional
+        If True (default) bars show the percentage of each ROI's voxels that are
+        significant, which is comparable across regions of different size.
+        If False, bars show raw significant voxel counts.
+    fdr_alpha : float, optional
+        FDR threshold, shown in the title (default: 0.05).
+    cn_color : str, optional
+        Bar color for the CN-higher side (default: ``'#c0392b'``).
+    pt_color : str, optional
+        Bar color for the PT-higher side (default: ``'#2471a3'``).
+    annotate : bool, optional
+        If True (default) print the voxel count at the end of each bar.
+    dpi : int, optional
+        Figure resolution (default: 300).
+
+    Returns
+    -------
+    pd.DataFrame
+        The ``top_n`` rows actually plotted, in display order (largest last).
+
+    Examples
+    --------
+    >>> plotted = plot_sig_voxel_roi_butterfly(
+    ...     roi_summary_df=roi_summary,
+    ...     method='occlusion',
+    ...     output_path=OUTPUT_DIR / 'voxel_sig_roi_butterfly_occlusion.png',
+    ...     top_n=25,
+    ... )
+
+    Notes
+    -----
+    An ROI with bars on both sides contains significant voxels pointing in both
+    directions — common in large regions, and a reason to prefer this split view
+    over a single signed summary that would average the two away.
+    """
+    cn_column = 'pct_cn_higher' if use_percent else 'n_sig_cn_higher'
+    pt_column = 'pct_pt_higher' if use_percent else 'n_sig_pt_higher'
+    rank_column = 'pct_sig' if use_percent else 'n_sig'
+
+    plotted_df = (
+        roi_summary_df
+        .nlargest(top_n, rank_column)
+        .sort_values(rank_column)
+        .reset_index(drop=True)
+    )
+
+    if len(plotted_df) == 0:
+        print(f'{method}: no significant voxels in any ROI — nothing to plot')
+        return plotted_df
+
+    y_positions = np.arange(len(plotted_df))
+    cn_values = plotted_df[cn_column].values
+    pt_values = plotted_df[pt_column].values
+
+    fig, ax = plt.subplots(figsize=(11, max(5, len(plotted_df) * 0.34)))
+    ax.barh(y_positions, cn_values, color=cn_color,
+            label='CN attribution higher  (d > 0)')
+    ax.barh(y_positions, -pt_values, color=pt_color,
+            label='PT attribution higher  (d < 0)')
+
+    ax.set_yticks(y_positions)
+    ax.set_yticklabels(plotted_df['roi_name'].values, fontsize=9)
+    ax.axvline(0, color='black', linewidth=0.9)
+
+    axis_limit = max(cn_values.max(), pt_values.max(), 1e-6) * 1.22
+    ax.set_xlim(-axis_limit, axis_limit)
+
+    # Mirror the left half of the axis back to positive numbers
+    ax.xaxis.set_major_formatter(
+        plt.FuncFormatter(lambda value, _: f'{abs(value):.0f}')
+    )
+    ax.set_xlabel(
+        'Significant voxels within ROI (%)' if use_percent
+        else 'Significant voxels within ROI (count)'
+    )
+    ax.set_title(
+        f"{method} — ROI location of FDR-significant voxels "
+        f"(voxel-wise Cohen's d, q < {fdr_alpha})",
+        fontsize=13,
+    )
+    ax.legend(loc='lower right', fontsize=9, framealpha=0.9)
+    ax.grid(axis='x', linestyle=':', alpha=0.4)
+    ax.set_axisbelow(True)
+
+    if annotate:
+        offset = axis_limit * 0.012
+        for y, cn_value, pt_value, cn_count, pt_count in zip(
+                y_positions, cn_values, pt_values,
+                plotted_df['n_sig_cn_higher'].values,
+                plotted_df['n_sig_pt_higher'].values,
+        ):
+            if cn_count > 0:
+                ax.text(cn_value + offset, y, f'{cn_count:,}',
+                        va='center', ha='left', fontsize=7, color=cn_color)
+            if pt_count > 0:
+                ax.text(-pt_value - offset, y, f'{pt_count:,}',
+                        va='center', ha='right', fontsize=7, color=pt_color)
+
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
+    plt.show()
+    print(f'Saved -> {output_path}')
+
+    return plotted_df

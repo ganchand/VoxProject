@@ -11,18 +11,21 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Literal, Optional, Tuple
 
 from simulation.configs import config
 
 from captum.attr import (
     LayerGradCam,
+    LayerGradientXActivation,
     GuidedBackprop,
     GuidedGradCam,
     InputXGradient,
     Saliency,
     NoiseTunnel,
     IntegratedGradients,
+    GradientShap,
+    DeepLiftShap,
     Occlusion,
     KernelShap,
     Saliency
@@ -50,6 +53,264 @@ def normalize_volume(volume: np.ndarray) -> np.ndarray:
     if std > 0:
         return (volume - mean) / std
     return volume - mean
+
+
+def build_baseline_distribution(
+    cn_volumes: np.ndarray,
+    n_baselines: int = 16,
+    ages: Optional[np.ndarray] = None,
+    candidate_indices: Optional[np.ndarray] = None,
+    exclude_index: Optional[int] = None,
+    random_state: int = 42
+) -> torch.Tensor:
+    """
+    Build a reference baseline distribution from cognitively normal volumes.
+
+    Expected Gradients and DeepLiftShap attribute relative to a *distribution*
+    of references rather than a single baseline. Sampling references from the
+    CN population makes attributions answer "how does this brain differ from a
+    typical healthy brain" instead of "how does it differ from empty space".
+
+    Parameters
+    ----------
+    cn_volumes : np.ndarray
+        Volume array, shape (N, H, W, D). Raw (un-normalized); each selected
+        volume is z-scored internally via ``normalize_volume``. Safe to pass
+        a memmap: only the selected volumes are read into memory.
+    n_baselines : int, optional
+        Number of reference volumes to draw (default: 16). DeepLiftShap
+        requires at least 2.
+    ages : np.ndarray, optional
+        Subject ages, shape (N,), aligned with ``cn_volumes``. When provided,
+        references are drawn one per age quantile so the distribution spans
+        the age range rather than clustering near the population mean.
+    candidate_indices : np.ndarray, optional
+        Rows of ``cn_volumes`` eligible for selection. Use this to restrict
+        sampling to the unperturbed CN subjects of a mixed CN/pseudo-PT array.
+        Defaults to all rows.
+    exclude_index : int, optional
+        Row of ``cn_volumes`` to drop from the candidate pool, normally the
+        subject currently being explained. Attributing a subject against a
+        reference set that contains that same subject leaks the explained
+        volume into its own baseline and shrinks the (input - baseline) term
+        toward zero for one reference out of ``n_baselines``.
+    random_state : int, optional
+        Seed for reproducible selection (default: 42).
+
+    Returns
+    ----------
+    torch.Tensor
+        Baseline tensor, shape (n_baselines, 1, H, W, D), float32, on CPU.
+
+    Examples
+    ----------
+    >>> X_cn = np.load('X_original__CN.npy', mmap_mode='r')
+    >>> ages = np.load('ages__CN.npy')
+    >>> baselines = build_baseline_distribution(X_cn, n_baselines=16, ages=ages)
+    >>> baselines.shape
+    torch.Size([16, 1, 170, 208, 159])
+
+    Notes
+    ----------
+    Memory scales linearly with ``n_baselines``. At 170x208x159 each volume is
+    roughly 22 MB in float32, so 16 references occupy about 360 MB before the
+    attribution method expands them. Reduce ``n_baselines`` if the GPU runs out
+    of memory during DeepLiftShap.
+    """
+    rng = np.random.default_rng(random_state)
+
+    if candidate_indices is None:
+        candidates = np.arange(len(cn_volumes))
+    else:
+        candidates = np.asarray(candidate_indices)
+
+    if exclude_index is not None:
+        candidates = candidates[candidates != int(exclude_index)]
+
+    if len(candidates) < n_baselines:
+        raise ValueError(
+            f"Cannot draw {n_baselines} references from a candidate pool of "
+            f"{len(candidates)}. Lower n_baselines or widen candidate_indices."
+        )
+
+    if ages is not None:
+        candidate_ages = np.asarray(ages)[candidates]
+        edges = np.percentile(
+            candidate_ages, np.linspace(0, 100, n_baselines + 1)
+        )
+        selected = []
+        for lo, hi in zip(edges[:-1], edges[1:]):
+            in_bin = candidates[(candidate_ages >= lo) & (candidate_ages <= hi)]
+            if len(in_bin) > 0:
+                selected.append(rng.choice(in_bin))
+        selected = np.array(selected)
+    else:
+        selected = rng.choice(candidates, size=n_baselines, replace=False)
+
+    stacked = np.stack([
+        normalize_volume(np.asarray(cn_volumes[i], dtype=np.float32))
+        for i in selected
+    ])
+    return torch.from_numpy(stacked).float().unsqueeze(1)
+
+
+def gaussian_blur_3d(
+    volume_tensor: torch.Tensor,
+    blur_sigma: float = 4.0,
+    truncate_radii: float = 3.0
+) -> torch.Tensor:
+    """
+    Apply an isotropic Gaussian blur to a 3D volume tensor.
+
+    Implemented as three successive 1D convolutions (one per spatial axis),
+    which is mathematically identical to a single 3D Gaussian convolution but
+    costs O(k) rather than O(k^3) multiplications per voxel.
+
+    Parameters
+    ----------
+    volume_tensor : torch.Tensor
+        Volume to blur, shape (1, 1, H, W, D).
+    blur_sigma : float, optional
+        Gaussian standard deviation in voxels (default: 4.0). At 1 mm
+        isotropic RAVENS resolution this is a 4 mm kernel, wide enough to pull
+        surrounding tissue into a blanked ROI of typical size.
+    truncate_radii : float, optional
+        Kernel half-width in units of ``blur_sigma`` (default: 3.0), matching
+        the ``truncate`` convention of ``scipy.ndimage.gaussian_filter``.
+
+    Returns
+    ----------
+    torch.Tensor
+        Blurred volume, same shape, device and dtype as the input, detached
+        from the autograd graph.
+
+    Examples
+    ----------
+    >>> blurred = gaussian_blur_3d(input_tensor, blur_sigma=4.0)
+    >>> blurred.shape == input_tensor.shape
+    True
+
+    Notes
+    ----------
+    Edges use replicate padding so the volume border is not darkened toward
+    zero, which would reintroduce a zero-valued baseline exactly where the
+    skull-stripped background already sits at zero.
+    """
+    if volume_tensor.dim() != 5:
+        raise ValueError(
+            f"Expected a 5D tensor (1, 1, H, W, D), got shape "
+            f"{tuple(volume_tensor.shape)}."
+        )
+    if blur_sigma <= 0:
+        raise ValueError(f"blur_sigma must be positive, got {blur_sigma}.")
+
+    kernel_radius = int(max(1, round(truncate_radii * blur_sigma)))
+    offsets = torch.arange(
+        -kernel_radius, kernel_radius + 1,
+        dtype=volume_tensor.dtype, device=volume_tensor.device
+    )
+    kernel_1d = torch.exp(-(offsets ** 2) / (2.0 * blur_sigma ** 2))
+    kernel_1d = kernel_1d / kernel_1d.sum()
+
+    with torch.no_grad():
+        blurred = volume_tensor.detach()
+        for axis in range(3):
+            kernel_shape = [1, 1, 1, 1, 1]
+            kernel_shape[2 + axis] = kernel_1d.numel()
+            pad_widths = [0, 0, 0, 0, 0, 0]
+            # F.pad orders pairs last-axis-first: (D_lo, D_hi, W_lo, W_hi, H_lo, H_hi)
+            pad_widths[2 * (2 - axis)] = kernel_radius
+            pad_widths[2 * (2 - axis) + 1] = kernel_radius
+            blurred = F.conv3d(
+                F.pad(blurred, pad_widths, mode='replicate'),
+                kernel_1d.view(kernel_shape),
+            )
+
+    return blurred
+
+
+def resolve_baseline(
+    input_tensor: torch.Tensor,
+    baseline_mode: Literal['zero', 'blur', 'mean_cn'] = 'zero',
+    baseline_dist: Optional[torch.Tensor] = None,
+    blur_sigma: float = 4.0
+) -> torch.Tensor:
+    """
+    Build the single reference volume used by baseline-referenced methods.
+
+    Integrated Gradients, DeepLIFT, Occlusion and KernelSHAP each take one
+    reference per input example rather than a distribution, so the reference
+    pool from ``build_baseline_distribution`` has to be collapsed to a single
+    volume (``'mean_cn'``) or replaced by a self-referential one (``'blur'``).
+
+    Parameters
+    ----------
+    input_tensor : torch.Tensor
+        The volume being explained, shape (1, 1, H, W, D). Supplies the
+        target shape, device and dtype, and is itself the source for
+        ``'blur'``.
+    baseline_mode : {'zero', 'blur', 'mean_cn'}, optional
+        Reference to construct (default: 'zero').
+
+        - ``'zero'``: an all-zero volume. Degenerate against blank-ground-truth
+          simulations; retained only to reproduce published results.
+        - ``'blur'``: a Gaussian-blurred copy of ``input_tensor``. Needs no
+          reference population, and is non-zero inside a blanked ROI because
+          blurring pulls surrounding tissue inward.
+        - ``'mean_cn'``: the voxel-wise mean of ``baseline_dist``, i.e. an
+          average cognitively normal brain.
+    baseline_dist : torch.Tensor, optional
+        Reference pool, shape (N, 1, H, W, D), from
+        ``build_baseline_distribution``. Required for ``'mean_cn'``, unused
+        otherwise.
+    blur_sigma : float, optional
+        Gaussian standard deviation in voxels for ``'blur'`` (default: 4.0).
+
+    Returns
+    ----------
+    torch.Tensor
+        Reference volume, shape (1, 1, H, W, D), on the same device as
+        ``input_tensor`` and detached from the autograd graph.
+
+    Examples
+    ----------
+    >>> reference = resolve_baseline(input_tensor, baseline_mode='blur')
+    >>> reference.shape
+    torch.Size([1, 1, 170, 208, 159])
+
+    Notes
+    ----------
+    ``'mean_cn'`` averages volumes that ``build_baseline_distribution`` has
+    already z-scored individually, so the mean is on the same scale as a
+    normalized input. The mean is *not* re-normalized: doing so would rescale
+    the (input - baseline) term and change attribution magnitudes.
+    """
+    if baseline_mode == 'zero':
+        return torch.zeros_like(input_tensor).detach()
+
+    if baseline_mode == 'blur':
+        return gaussian_blur_3d(input_tensor, blur_sigma=blur_sigma)
+
+    if baseline_mode == 'mean_cn':
+        if baseline_dist is None:
+            raise ValueError(
+                "baseline_mode='mean_cn' requires baseline_dist; build one "
+                "with build_baseline_distribution(X_cn, ages=ages_cn)."
+            )
+        if baseline_dist.shape[1:] != input_tensor.shape[1:]:
+            raise ValueError(
+                f"baseline_dist spatial shape {tuple(baseline_dist.shape[1:])} "
+                f"does not match input {tuple(input_tensor.shape[1:])}."
+            )
+        mean_reference = baseline_dist.mean(dim=0, keepdim=True)
+        return mean_reference.to(
+            device=input_tensor.device, dtype=input_tensor.dtype
+        ).detach()
+
+    raise ValueError(
+        f"Unknown baseline_mode: '{baseline_mode}'. "
+        f"Valid modes: 'zero', 'blur', 'mean_cn'."
+    )
 
 
 def create_supervoxel_mask(
@@ -93,7 +354,12 @@ def generate_attributions_single_method(
     input_tensor: torch.Tensor,
     device: str = 'cuda',
     target_layer_name: str = config.XAI_TARGET_LAYER,
-    volume_shape: Optional[Tuple[int, int, int]] = None
+    volume_shape: Optional[Tuple[int, int, int]] = None,
+    baseline_dist: Optional[torch.Tensor] = None,
+    baseline_mode: Literal['zero', 'blur', 'mean_cn'] = 'zero',
+    blur_sigma: float = 4.0,
+    n_samples_shap: int = 32,
+    shap_chunk_size: int = 4
 ) -> np.ndarray:
     """
     Generate attribution map for a single input using a specified XAI method.
@@ -103,9 +369,10 @@ def generate_attributions_single_method(
     model : nn.Module
         Trained model in eval mode.
     method_name : str
-        XAI method name. One of: 'gradcam', 'guided_backprop',
+        XAI method name. One of: 'gradcam', 'hirescam', 'guided_backprop',
         'guided_gradcam', 'grad_x_input', 'smoothgrad',
-        'integrated_gradients', 'lrp', 'occlusion', 'kernel_shap'.
+        'integrated_gradients', 'expected_gradients', 'deeplift_shap',
+        'lrp', 'occlusion', 'kernel_shap'.
     input_tensor : torch.Tensor
         Input volume tensor, shape (1, 1, H, W, D).
     device : str, optional
@@ -115,6 +382,28 @@ def generate_attributions_single_method(
         (default: 'efficientnet._blocks.6').
     volume_shape : Tuple[int, int, int], optional
         Spatial shape for interpolation. If None, inferred from input.
+    baseline_dist : torch.Tensor, optional
+        Reference distribution, shape (N, 1, H, W, D), from
+        ``build_baseline_distribution``. Required for 'expected_gradients'
+        and 'deeplift_shap', and for any method when
+        ``baseline_mode='mean_cn'``; ignored otherwise.
+    baseline_mode : {'zero', 'blur', 'mean_cn'}, optional
+        Reference volume for the single-baseline methods
+        'integrated_gradients', 'lrp', 'occlusion' and 'kernel_shap'
+        (default: 'zero'). See ``resolve_baseline``. Has no effect on
+        'expected_gradients' and 'deeplift_shap', which consume
+        ``baseline_dist`` directly, nor on the baseline-free methods
+        ('gradcam', 'hirescam', 'guided_backprop', 'guided_gradcam',
+        'grad_x_input', 'smoothgrad', 'saliency').
+    blur_sigma : float, optional
+        Gaussian standard deviation in voxels when
+        ``baseline_mode='blur'`` (default: 4.0).
+    n_samples_shap : int, optional
+        Number of (baseline, interpolation) draws for 'expected_gradients'
+        (default: 32).
+    shap_chunk_size : int, optional
+        Draws or baselines processed per forward pass (default: 4). Lower
+        this if the GPU runs out of memory; results are unaffected.
 
     Returns
     ----------
@@ -123,8 +412,29 @@ def generate_attributions_single_method(
 
     Notes
     ----------
-    All methods follow the same post-processing: abs -> normalize to [0, 1],
-    matching the individual XAI notebooks (xai_01 through xai_09).
+    Most methods follow the same post-processing: abs -> normalize to [0, 1],
+    matching the individual XAI notebooks (xai_01 through xai_09). 'gradcam'
+    and 'hirescam' are exceptions where the defining paper specifies a signed
+    rectification.
+
+    The single-baseline methods ('integrated_gradients', 'lrp', 'occlusion',
+    'kernel_shap') are degenerate against blank-ground-truth simulations when
+    ``baseline_mode='zero'``: the perturbation sets ground-truth voxels to
+    zero, so the term (input - baseline) is identically zero there and
+    attribution vanishes regardless of what the model learned. The signature
+    is a zero-class Dice of 1.00 +/- 0.00 in the pseudo-PT group. Two fixes:
+
+    - ``baseline_mode='blur'`` or ``'mean_cn'`` keeps these four methods but
+      supplies a reference that is non-zero inside the blanked region, at the
+      same compute cost as 'zero'.
+    - 'expected_gradients' and 'deeplift_shap' attribute against the whole
+      reference distribution, at ``n_samples_shap`` / ``N`` times the cost.
+
+    ``baseline_mode`` cannot repair the baseline-free methods ('gradcam',
+    'guided_backprop', 'guided_gradcam' and the other gradient variants).
+    Those have no reference term; their near-zero response inside a blanked
+    region comes from texture and edge sensitivity, since a uniform block of
+    zeros has no gradient structure to detect.
     """
     if volume_shape is None:
         volume_shape = input_tensor.shape[2:]
@@ -141,6 +451,18 @@ def generate_attributions_single_method(
         attribution = method.attribute(input_tensor, target=0)
         # Interpolate to input size (GradCAM produces smaller spatial map)
         heatmap = attribution.abs()
+        heatmap = F.interpolate(
+            heatmap, size=volume_shape, mode='trilinear', align_corners=False
+        )
+        heatmap = heatmap.squeeze().detach().cpu().numpy()
+
+    elif method_name == 'hirescam':
+        target_layer = dict(model.named_modules())[target_layer_name]
+        method = LayerGradientXActivation(model, target_layer)
+        attribution = method.attribute(input_tensor, target=0)
+        # Draelos & Carin define HiResCAM with ReLU over the channel sum;
+        # unlike GradCAM there is no spatial averaging of the gradients.
+        heatmap = torch.relu(attribution.sum(dim=1, keepdim=True))
         heatmap = F.interpolate(
             heatmap, size=volume_shape, mode='trilinear', align_corners=False
         )
@@ -185,7 +507,12 @@ def generate_attributions_single_method(
 
     elif method_name == 'integrated_gradients':
         method = IntegratedGradients(model)
-        baseline = torch.zeros_like(input_tensor).to(device)
+        baseline = resolve_baseline(
+            input_tensor,
+            baseline_mode=baseline_mode,
+            baseline_dist=baseline_dist,
+            blur_sigma=blur_sigma,
+        ).to(device)
         attribution = method.attribute(
             input_tensor,
             baselines=baseline,
@@ -196,24 +523,91 @@ def generate_attributions_single_method(
         heatmap = attribution.squeeze().detach().cpu().numpy()
         heatmap = np.abs(heatmap)
 
+    elif method_name == 'expected_gradients':
+        if baseline_dist is None:
+            raise ValueError(
+                "'expected_gradients' requires baseline_dist; build one with "
+                "build_baseline_distribution(X_cn, ages=ages_cn)."
+            )
+        method = GradientShap(model)
+        baselines = baseline_dist.to(device)
+        # stdevs=0.0 reduces Captum's GradientShap to Expected Gradients
+        # exactly (Erion et al. 2021); any noise breaks that equivalence.
+        total = torch.zeros_like(input_tensor)
+        drawn = 0
+        while drawn < n_samples_shap:
+            k = min(shap_chunk_size, n_samples_shap - drawn)
+            total = total + method.attribute(
+                input_tensor,
+                baselines=baselines,
+                n_samples=k,
+                stdevs=0.0,
+                target=0,
+            ) * k
+            drawn += k
+        attribution = total / n_samples_shap
+        heatmap = attribution.squeeze().detach().cpu().numpy()
+        heatmap = np.abs(heatmap)
+
+    elif method_name == 'deeplift_shap':
+        if baseline_dist is None:
+            raise ValueError(
+                "'deeplift_shap' requires baseline_dist; build one with "
+                "build_baseline_distribution(X_cn, ages=ages_cn)."
+            )
+        if baseline_dist.shape[0] < 2:
+            raise ValueError(
+                "'deeplift_shap' requires at least 2 baselines, got "
+                f"{baseline_dist.shape[0]}."
+            )
+        method = DeepLiftShap(model)
+        n_base = baseline_dist.shape[0]
+        chunk_size = max(2, shap_chunk_size)
+        total = torch.zeros_like(input_tensor)
+        used = 0
+        while used < n_base:
+            chunk = baseline_dist[used:used + chunk_size].to(device)
+            if chunk.shape[0] < 2:
+                break
+            total = total + method.attribute(
+                input_tensor, baselines=chunk, target=0
+            ) * chunk.shape[0]
+            used += chunk.shape[0]
+        attribution = total / used
+        heatmap = attribution.squeeze().detach().cpu().numpy()
+        heatmap = np.abs(heatmap)
+
     elif method_name == 'lrp':
-        # LRP may fail on EfficientNet; fall back to DeepLift
-        try:
-            from captum.attr import LRP
-            method = LRP(model)
-            attribution = method.attribute(input_tensor, target=0)
-            heatmap = attribution.squeeze().detach().cpu().numpy()
-            heatmap = np.abs(heatmap)
-        except Exception:
+        # Captum's LRP has no rule for EfficientNet's SiLU/squeeze-excite
+        # blocks and raises; DeepLift is the fallback. True LRP ignores
+        # `baselines` entirely, so a non-zero baseline_mode would be silently
+        # discarded -- go straight to DeepLift in that case.
+        used_deeplift = baseline_mode != 'zero'
+        if not used_deeplift:
+            try:
+                from captum.attr import LRP
+                method = LRP(model)
+                attribution = method.attribute(input_tensor, target=0)
+                heatmap = attribution.squeeze().detach().cpu().numpy()
+                heatmap = np.abs(heatmap)
+            except Exception:
+                used_deeplift = True
+                print("  (LRP failed, used DeepLift fallback)")
+
+        if used_deeplift:
             from captum.attr import DeepLift
             dl = DeepLift(model)
-            baseline = torch.zeros_like(input_tensor).to(device)
+            baseline = resolve_baseline(
+                input_tensor,
+                baseline_mode=baseline_mode,
+                baseline_dist=baseline_dist,
+                blur_sigma=blur_sigma,
+            ).to(device)
             attribution = dl.attribute(
                 input_tensor, baselines=baseline, target=0
             )
             heatmap = attribution.squeeze().detach().cpu().numpy()
             heatmap = np.abs(heatmap)
-            print("  (LRP failed, used DeepLift fallback)")
 
     elif method_name == 'occlusion':
         method = Occlusion(model)
@@ -222,7 +616,12 @@ def generate_attributions_single_method(
             sliding_window_shapes=(1, 16, 16, 16),
             strides=(1, 8, 8, 8),
             target=0,
-            baselines=0.0,
+            baselines=resolve_baseline(
+                input_tensor,
+                baseline_mode=baseline_mode,
+                baseline_dist=baseline_dist,
+                blur_sigma=blur_sigma,
+            ).to(device),
         )
         heatmap = attribution.squeeze().detach().cpu().numpy()
         heatmap = np.abs(heatmap)
@@ -234,7 +633,12 @@ def generate_attributions_single_method(
         ).to(device)
         attribution = method.attribute(
             input_tensor,
-            baselines=torch.zeros_like(input_tensor),
+            baselines=resolve_baseline(
+                input_tensor,
+                baseline_mode=baseline_mode,
+                baseline_dist=baseline_dist,
+                blur_sigma=blur_sigma,
+            ).to(device),
             target=0,
             feature_mask=feature_mask,
             n_samples=200,

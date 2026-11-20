@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-from torch.utils.data import Dataset, DataLoader, SubsetRandomSampler
+from torch.utils.data import Dataset, DataLoader, Subset, SubsetRandomSampler
 from torch.utils.tensorboard import SummaryWriter
 from sklearn.model_selection import KFold
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -819,6 +819,14 @@ class KFoldCrossValidator:
         - ``predictions.json``: list of
           ``{subject_idx, true_age, pred_age, abs_error}``
         - ``summary.json``: ``{mae, rmse, r2, n_subjects}``
+
+        The validation subset is iterated in ``val_idx`` order (no shuffling)
+        so that each prediction row can be labelled with its dataset index.
+        An earlier version used ``SubsetRandomSampler`` here, which shuffled
+        the iteration order while ``subject_idx`` was still taken from
+        ``val_idx`` in its original order. Files written by that version have
+        correctly paired ``true_age``/``pred_age`` values (so MAE, RMSE and R²
+        are valid) but wrong ``subject_idx`` labels.
         """
         from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
@@ -833,8 +841,10 @@ class KFoldCrossValidator:
         model = model.to(device)
         model.eval()
 
-        val_sampler = SubsetRandomSampler(val_idx)
-        val_loader = DataLoader(dataset, batch_size=batch_size, sampler=val_sampler,
+        # Iterate in val_idx order so subject_indices below stays aligned with
+        # the predictions (a random sampler would shuffle the rows).
+        val_subset = Subset(dataset, [int(index) for index in val_idx])
+        val_loader = DataLoader(val_subset, batch_size=batch_size, shuffle=False,
                                 num_workers=num_workers,
                                 pin_memory=(device == 'cuda'))
 
@@ -1038,9 +1048,9 @@ class KFoldCrossValidator:
                     if fold == fold_idx:
                         break
 
-            # Create validation dataloader
-            val_sampler = SubsetRandomSampler(val_idx)
-            val_loader = DataLoader(dataset, batch_size=batch_size, sampler=val_sampler,
+            # Create validation dataloader (deterministic val_idx order)
+            val_subset = Subset(dataset, [int(index) for index in val_idx])
+            val_loader = DataLoader(val_subset, batch_size=batch_size, shuffle=False,
                                     num_workers=num_workers, pin_memory=True)
 
             # Generate predictions
