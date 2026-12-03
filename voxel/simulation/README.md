@@ -8,7 +8,7 @@ Semi-synthetic XAI validation framework. Perturbs real CN brain volumes with kno
 |-----------------|----------------------------|---------------------------------------------------------------|
 | 1. Perturbation | `run_perturbation.py`      | Apply ROI perturbations, save experiment data + k-fold splits |
 | 2. Training     | `train_perturbed.py`       | Train EfficientNet-B1 on perturbed data                       |
-| 3. Attribution  | `generate_attributions.py` | Run XAI methods on trained model                              |
+| 3. Attribution  | `../explainability/generate_attributions.py` | Run XAI methods on trained model                              |
 | 4. Evaluation   | `evaluate.py`              | Compare attributions against ground truth mask                |
 
 ---
